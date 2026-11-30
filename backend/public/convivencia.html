@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convivencia universitaria · Objeto de práctica</title>
+<!--
+  Objeto registrable de práctica (diplomado IA y TD, 2026).
+  Funciona solo, sin registrar nada. Está preparado para la habilidad "conecta-tu-interactivo":
+  declara sus preguntas en el bloque "objeto-registrable" y llama a window.anotar / mostrarPregunta /
+  anotarRespuesta si existen. Si no existen, no pasa nada.
+-->
+<script type="application/json" id="objeto-registrable">
+{
+  "nombre": "Convivencia universitaria: mirar más allá de la conducta",
+  "preguntas": {
+    "pregunta-1": { "opciones": ["A", "B", "C", "D"], "correcta": "B" },
+    "pregunta-2": { "opciones": ["A", "B", "C", "D"], "correcta": "A" }
+  },
+  "pantallas": ["caso", "pregunta-1", "pregunta-2", "cierre"],
+  "ayudas": ["pista-1", "pista-2"],
+  "reintentos": true
+}
+</script>
+<style>
+  :root { --tinta:#1f2a37; --suave:#5b6776; --marca:#1d4ed8; --fondo:#f4f6fa; --tarjeta:#ffffff; --borde:#d6dce6; --ok:#166534; --okf:#e8f5ec; --mal:#9a3412; --malf:#fdf0e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; }
+  .etiqueta { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--marca); text-transform: uppercase; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 8px 0 4px; }
+  .pasos { display: flex; gap: 6px; margin: 16px 0 20px; }
+  .pasos span { flex: 1; height: 6px; border-radius: 3px; background: var(--borde); }
+  .pasos span.hecho { background: var(--marca); }
+  section { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 22px; }
+  section[hidden] { display: none; }
+  h2 { font-size: 20px; margin: 0 0 12px; }
+  .caso { background: #eef3fd; border-left: 4px solid var(--marca); padding: 14px 16px; border-radius: 8px; margin: 12px 0; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-weight: 700; margin-bottom: 10px; }
+  .opcion { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--borde); border-radius: 10px; padding: 12px; margin: 8px 0; cursor: pointer; }
+  .opcion:has(input:checked) { border-color: var(--marca); background: #f1f5ff; }
+  .opcion input { margin-top: 4px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  button { font: inherit; font-weight: 600; border-radius: 10px; padding: 10px 16px; border: 1px solid var(--marca); background: var(--marca); color: #fff; cursor: pointer; }
+  button.secundario { background: #fff; color: var(--marca); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button:focus-visible, .opcion:focus-within { outline: 3px solid #93b4f5; outline-offset: 2px; }
+  .pista { background: #fff8e6; border: 1px solid #f0d58a; border-radius: 10px; padding: 12px; margin-top: 12px; }
+  .retro { border-radius: 10px; padding: 12px; margin-top: 12px; }
+  .retro.ok { background: var(--okf); color: var(--ok); border: 1px solid #b7dfc4; }
+  .retro.mal { background: var(--malf); color: var(--mal); border: 1px solid #f1c7a8; }
+  .nota { color: var(--suave); font-size: 14px; margin-top: 18px; }
+  @media (prefers-reduced-motion: no-preference) { section { animation: entra .25s ease-out; } @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } } }
+</style>
+</head>
+<body>
+<main>
+  <span class="etiqueta">Objeto de práctica · Convivencia universitaria</span>
+  <h1>Mirar más allá de la conducta</h1>
+  <div class="pasos" aria-hidden="true"><span id="b1"></span><span id="b2"></span><span id="b3"></span><span id="b4"></span></div>
+
+  <section id="caso" aria-labelledby="t-caso">
+    <h2 id="t-caso">¿Qué ocurre detrás de la baja participación?</h2>
+    <div class="caso">Durante una clase, una docente observa que varios estudiantes participan poco y mantienen sus cámaras apagadas. En el chat aparecen comentarios sobre agotamiento, sobrecarga académica y dificultades para combinar estudios y trabajo. Más tarde, un estudiante comenta en redes sociales que la universidad "solo exige rendimiento y no se preocupa por el bienestar".</div>
+    <p>Lee la situación con calma. Después vas a tomar dos decisiones.</p>
+    <div class="acciones"><button id="comenzar">Comenzar</button></div>
+  </section>
+
+  <section id="pregunta-1" hidden aria-labelledby="t-p1">
+    <h2 id="t-p1">Decisión 1 de 2</h2>
+    <fieldset>
+      <legend>¿Qué está en juego en este caso?</legend>
+      <label class="opcion"><input type="radio" name="pregunta-1" value="A"> Solo la motivación de algunos estudiantes que no se conectan.</label>
+      <label class="opcion"><input type="radio" name="pregunta-1" value="B"> El bienestar, la sobrecarga y las condiciones para participar.</label>
+      <label class="opcion"><input type="radio" name="pregunta-1" value="C"> La disciplina en clase, que se corrige exigiendo las cámaras.</label>
+      <label class="opcion"><input type="radio" name="pregunta-1" value="D"> La imagen de la universidad, por el comentario en redes sociales.</label>
+    </fieldset>
+    <div class="pista" id="texto-pista-1" hidden>Pista: vuelve a leer qué aparece en el chat. ¿Habla de una sola causa o de varias?</div>
+    <div class="retro" id="retro-1" hidden aria-live="polite"></div>
+    <div class="acciones">
+      <button class="secundario" id="pista-1">Ver pista</button>
+      <button id="responder-1">Responder</button>
+      <button id="seguir-1" hidden>Seguir</button>
+    </div>
+  </section>
+
+  <section id="pregunta-2" hidden aria-labelledby="t-p2">
+    <h2 id="t-p2">Decisión 2 de 2</h2>
+    <fieldset>
+      <legend>¿Qué respuesta es más coherente con un enfoque formativo?</legend>
+      <label class="opcion"><input type="radio" name="pregunta-2" value="A"> Conversar con el curso y revisar las condiciones para participar.</label>
+      <label class="opcion"><input type="radio" name="pregunta-2" value="B"> Exigir cámaras encendidas y descontar puntaje a quien no participe.</label>
+      <label class="opcion"><input type="radio" name="pregunta-2" value="C"> Seguir con la planificación y no comentar lo que surgió en el chat.</label>
+      <label class="opcion"><input type="radio" name="pregunta-2" value="D"> Pedir a cada estudiante un justificativo por su agotamiento.</label>
+    </fieldset>
+    <div class="pista" id="texto-pista-2" hidden>Pista: una respuesta formativa mira la situación antes de exigir o sancionar.</div>
+    <div class="retro" id="retro-2" hidden aria-live="polite"></div>
+    <div class="acciones">
+      <button class="secundario" id="pista-2">Ver pista</button>
+      <button id="responder-2">Responder</button>
+      <button id="seguir-2" hidden>Terminar</button>
+    </div>
+  </section>
+
+  <section id="cierre" hidden aria-labelledby="t-cierre">
+    <h2 id="t-cierre">Lo que te llevas</h2>
+    <p>La convivencia integra bienestar, salud mental, participación y contexto. Una respuesta formativa mira la situación antes de actuar: conversa, revisa las condiciones y orienta hacia apoyos.</p>
+    <p id="resumen"></p>
+    <div class="acciones"><button class="secundario" id="otra-vez">Volver a empezar</button></div>
+  </section>
+
+  <p class="nota">Adaptación de práctica de un módulo de autoaprendizaje sobre convivencia universitaria. No pide datos personales.</p>
+</main>
+<script>
+(function () {
+  var cfg = JSON.parse(document.getElementById("objeto-registrable").textContent);
+  // Puntos de registro: existen solo si el objeto fue conectado. Si no, no hacen nada.
+  function marcar(tipo, datos) { if (typeof window.anotar === "function") window.anotar(tipo, datos); }
+  function marcarPregunta(id) { if (typeof window.mostrarPregunta === "function") window.mostrarPregunta(id); }
+  function marcarRespuesta(id, valor) { if (typeof window.anotarRespuesta === "function") window.anotarRespuesta(id, valor); }
+
+  var orden = cfg.pantallas, intentos = {}, aciertos = {};
+  function mostrar(id) {
+    orden.forEach(function (p, i) {
+      document.getElementById(p).hidden = p !== id;
+      document.getElementById("b" + (i + 1)).className = i <= orden.indexOf(id) ? "hecho" : "";
+    });
+    marcar("pantalla", { objeto: id });
+    if (cfg.preguntas[id]) marcarPregunta(id);
+    var t = document.querySelector("#" + id + " h2"); if (t) { t.setAttribute("tabindex", "-1"); t.focus(); }
+  }
+
+  document.getElementById("comenzar").onclick = function () { marcar("inicio"); mostrar("pregunta-1"); };
+
+  ["1", "2"].forEach(function (n) {
+    var id = "pregunta-" + n, correcta = cfg.preguntas[id].correcta;
+    document.getElementById("pista-" + n).onclick = function () {
+      document.getElementById("texto-pista-" + n).hidden = false;
+      marcar("ayuda", { objeto: "pista-" + n });
+    };
+    document.getElementById("responder-" + n).onclick = function () {
+      var marcada = document.querySelector('input[name="' + id + '"]:checked');
+      var retro = document.getElementById("retro-" + n);
+      if (!marcada) { retro.hidden = false; retro.className = "retro mal"; retro.textContent = "Elige una alternativa antes de responder."; return; }
+      intentos[id] = (intentos[id] || 0) + 1;
+      marcarRespuesta(id, marcada.value);
+      retro.hidden = false;
+      if (marcada.value === correcta) {
+        aciertos[id] = intentos[id];
+        retro.className = "retro ok";
+        retro.textContent = intentos[id] === 1 ? "Correcto, al primer intento." : "Correcto. Lo lograste en el intento " + intentos[id] + ".";
+        document.getElementById("responder-" + n).hidden = true;
+        document.getElementById("pista-" + n).hidden = true;
+        document.getElementById("seguir-" + n).hidden = false;
+        document.querySelectorAll('input[name="' + id + '"]').forEach(function (r) { r.disabled = true; });
+      } else {
+        retro.className = "retro mal";
+        retro.textContent = "Todavía no. Revisa el caso" + (cfg.reintentos ? ", elige otra alternativa y vuelve a responder." : ".");
+      }
+    };
+    document.getElementById("seguir-" + n).onclick = function () {
+      if (n === "1") { mostrar("pregunta-2"); return; }
+      mostrar("cierre");
+      document.getElementById("resumen").textContent = "Decisión 1: lograda en el intento " + aciertos["pregunta-1"] + ". Decisión 2: lograda en el intento " + aciertos["pregunta-2"] + ".";
+      marcar("final");
+    };
+  });
+
+  document.getElementById("otra-vez").onclick = function () { location.reload(); };
+  mostrar("caso");
+})();
+</script>
+</body>
+</html>
