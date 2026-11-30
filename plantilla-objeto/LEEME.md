@@ -5,7 +5,7 @@ Objeto de 21 pantallas "¿Por qué la IA inventa respuestas?". Registra cada acc
 ## Práctica (IA web + conector Cloudflare)
 
 1. **Cuenta**: crea tu cuenta gratuita en cloudflare.com y confirma el correo.
-2. **Conector**: en tu IA web, conecta la app oficial de Cloudflare (directorio de apps o conectores) y autoriza tu cuenta.
+2. **Conector**: en tu IA web, agrega un conector MCP nuevo con la URL `https://mcp.cloudflare.com/mcp` y autoriza tu cuenta de Cloudflare cuando lo pida.
 3. **Publicar**: pega en el chat el contenido de `PROMPT-PUBLICAR.txt`. La IA publica y te entrega tres enlaces: objeto, tablero y MCP.
 4. **Probar**: abre el objeto, usa un nombre ficticio, responde, corrige una respuesta y termina. Recarga el tablero: tu recorrido tiene que aparecer.
 5. **MCP**: en tu IA web, agrega un conector nuevo con el enlace `/mcp` que te entregó (sin autenticación). Luego pregúntale: "Con el conector de mi objeto, dame el resumen de la actividad y la estadística de cada pregunta. Distingue uso, desempeño y aprendizaje."
