@@ -24,22 +24,20 @@ async function existe(p) {
   try { await access(p, constants.R_OK); return true; } catch { return false; }
 }
 
-if (!(await existe(origenPublico)) || !(await existe(origenConfig))) {
-  console.error('No encuentro las fuentes compartidas en backend/.');
-  console.error('Ejecuta este script desde una copia completa del repositorio (no desde una carpeta suelta).');
-  process.exit(1);
-}
-
 const destinoPublico = join(raizVariante, 'public');
 const destinoConfig = join(raizVariante, 'lib', 'actividad.mjs');
 
-if (modoVerificar) {
+const fuentesDisponibles = (await existe(origenPublico)) && (await existe(origenConfig));
+
+// Despliegue directo desde una carpeta autónoma preparada a partir del ZIP.
+// No sobrescribir activos personalizados si las fuentes compartidas no están presentes.
+if (modoVerificar || !fuentesDisponibles) {
   const faltan = [];
   if (!(await existe(destinoPublico))) faltan.push('public/');
   if (!(await existe(join(destinoPublico, 'ia-inventa', 'index.html')))) faltan.push('public/ia-inventa/index.html');
   if (!(await existe(join(destinoPublico, 'resultados.html')))) faltan.push('public/resultados.html');
   if (!(await existe(destinoConfig))) faltan.push('lib/actividad.mjs');
-  if (faltan.length) { console.error('Faltan archivos preparados: ' + faltan.join(', ')); process.exit(1); }
+  if (faltan.length) { console.error('Faltan archivos preparados: ' + faltan.join(', ') + '. Ejecuta npm run preparar desde el ZIP completo y copia la carpeta resultante.'); process.exit(1); }
   console.log('Verificación OK: activos y configuración preparados.');
   process.exit(0);
 }
