@@ -6,6 +6,12 @@ Instrucciones completas: [guía del agente](../guia/GUIA-AGENTE.md), [adaptació
 
 Esta es la ruta **solo Cloudflare**. Si elegiste Vercel, no uses esta carpeta: ve a [`variantes/vercel/`](../variantes/vercel/README.md).
 
+## Publicación directa desde ZIP (sin GitHub)
+
+Extrae la carpeta `plantilla/`, verifica cuenta Cloudflare Free y nombre propio en `wrangler.jsonc`, instala dependencias con `npm ci` y publica mediante `npm run deploy` con acceso autorizado. El Worker sirve sus propios assets y almacena en Durable Object SQLite: no necesita Pages ni repositorio. Abre la URL HTTPS devuelta, comprueba el objeto que realmente contiene la plantilla, realiza un recorrido ficticio, consulta `/resultados` y el MCP del proyecto. Si tu asistente no puede ejecutar Wrangler o una herramienta equivalente, deja la carpeta lista y el paso exacto pendiente. La plantilla conserva objetos anteriores al ejemplo de 21 pantallas del autor; no afirmar que son idénticos.
+
+## Pruebas técnicas opcionales (desarrollo y diagnóstico)
+
 Los cupos y la fecha de cierre de la demo del autor **no están en esta plantilla**: revisa `wrangler.jsonc`
 y `src/core.mjs`. Por defecto la plantilla no tiene fecha de corte y usa topes de práctica.
 
