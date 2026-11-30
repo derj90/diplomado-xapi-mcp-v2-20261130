@@ -2,14 +2,16 @@ import {DurableObject} from 'cloudflare:workers';
 import {McpServer} from '@modelcontextprotocol/server';
 import {createMcpHandler} from 'agents/mcp/server';
 import {z} from 'zod';
-import {init,record,summary,breakdown,questionStatistics} from './core.mjs';
+import {init,record,summary,breakdown,questionStatistics,effectiveLimits} from './core.mjs';
 import {activity,projects} from './activity.mjs';
 export class EventStore extends DurableObject {
- constructor(ctx,env){super(ctx,env);const sql=ctx.storage.sql;this.db={exec:s=>sql.exec(s),all:(s,...a)=>sql.exec(s,...a).toArray(),run:(s,...a)=>sql.exec(s,...a)};init(this.db)}
- record(b,origin,project){return this.ctx.storage.transactionSync(()=>record(this.db,b,origin,projects[project]));}
+ constructor(ctx,env){super(ctx,env);this.cap=env.LAB_MAX_EVENTS;const sql=ctx.storage.sql;this.db={exec:s=>sql.exec(s),all:(s,...a)=>sql.exec(s,...a).toArray(),run:(s,...a)=>sql.exec(s,...a)};init(this.db)}
+ record(b,origin,project){return this.ctx.storage.transactionSync(()=>record(this.db,b,origin,effectiveLimits(projects[project],this.cap)));}
  read(kind,project){const readers={summary,breakdown,questions:questionStatistics};return readers[kind](this.db,projects[project]);}
 }
 const json=(v,status=200,corsOrigin=null)=>Response.json(v,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff',...(corsOrigin?{'access-control-allow-origin':corsOrigin,'vary':'Origin'}:{})}});
+// Supresión básica por isolate, sin guardar IPs. No es tope global ni garantía de gasto.
+let rateWindow=0,rateCount=0;
 const output=z.object({project:z.string(),data_type:z.literal('synthetic-laboratory'),source:z.string(),generated_at:z.string(),note:z.string()}).passthrough();
 function server(store,project){
  const s=new McpServer({name:'educativo-'+project,version:'2.0.0'},{instructions:'Solo datos sintéticos de '+project+'. Consultas agregadas, nunca personas. Finalizar no demuestra aprendizaje. No existen herramientas de escritura o borrado.'});
@@ -21,6 +23,7 @@ async function bounded(req,max){const reader=req.body?.getReader();if(!reader)re
 export default {async fetch(req,env,ctx){
  const u=new URL(req.url),project=u.searchParams.get('project')||activity.project;
  if(!Object.hasOwn(projects,project))return json({error:'Proyecto no disponible'},404);
+ if((u.pathname.startsWith('/api/')||u.pathname==='/mcp')&&env.LAB_READS_PER_MINUTE){const win=Math.floor(Date.now()/60000);if(win!==rateWindow){rateWindow=win;rateCount=0}if(++rateCount>Number(env.LAB_READS_PER_MINUTE))return json({error:'Límite temporal de la demostración'},429);}
  const origin=req.headers.get('origin'),cfg=projects[project],store=env.EVENTS.getByName('v2:'+project);
  // Origin no es autenticación. La demo admite clientes HTTP sin Origin en MCP, no en escritura.
  const allowed=origin===u.origin||(env.PAGES_PROJECT===project&&origin===env.PAGES_ORIGIN);
@@ -41,6 +44,7 @@ export default {async fetch(req,env,ctx){
   if(req.method!=='POST')return json({error:'Usa POST'},405);
   if(!origin||!allowed)return json({error:'Origen no permitido'},403);
   const reply=(v,s=200)=>json(v,s,origin);
+  if(env.LAB_WRITE_UNTIL&&!(Date.now()<Date.parse(env.LAB_WRITE_UNTIL)))return reply({error:'La ventana de escritura del laboratorio terminó'},410);
   if(!req.headers.get('content-type')?.toLowerCase().startsWith('application/json'))return reply({error:'Se requiere JSON'},415);
   let b;try{b=JSON.parse(await bounded(req,2048))}catch(e){return reply({error:e.message==='too-large'?'Solicitud grande':'JSON inválido'},e.message==='too-large'?413:400)}
   const r=await store.record(b,u.origin,project);return reply(r,r.ok?200:r.status||400);

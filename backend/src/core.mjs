@@ -1,5 +1,7 @@
 import {activity} from './activity.mjs';
 export const steps=['initialized','answered','completed','experienced','interacted'];
+// Límite más estricto opcional para una demostración remota aislada.
+export function effectiveLimits(cfg,cap){if(cap==null)return cfg;const parsed=Number(cap),n=Number.isInteger(parsed)&&parsed>0?parsed:0;return {...cfg,totalLimit:Math.min(cfg.totalLimit,n),dailyLimit:Math.min(cfg.dailyLimit,n)};}
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const fail=(error,status=400)=>({ok:false,error,status});
 export function init(db){db.exec(`CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY,project TEXT NOT NULL,session TEXT NOT NULL,actor TEXT,step TEXT NOT NULL,item TEXT,answer TEXT,score REAL,ordinal INTEGER,at TEXT NOT NULL,payload TEXT NOT NULL,statement TEXT NOT NULL); CREATE INDEX IF NOT EXISTS by_attempt ON events(project,session,step);`);if(!db.all('PRAGMA table_info(events)').some(c=>c.name==='actor'))db.exec('ALTER TABLE events ADD COLUMN actor TEXT');}

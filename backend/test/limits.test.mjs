@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {effectiveLimits} from '../src/core.mjs';import {activity} from '../src/activity.mjs';
+test('límite remoto explícito inválido falla cerrado, no recupera 3000 escrituras',()=>{for(const bad of [0,-1,'bad']){const cfg=effectiveLimits(activity,bad);assert.equal(cfg.totalLimit,0);assert.equal(cfg.dailyLimit,0)}});
+test('cap remoto no aumenta límite original y default sin env conserva config',()=>{assert.equal(effectiveLimits(activity,50).totalLimit,50);assert.equal(effectiveLimits(activity,99999).totalLimit,3000);assert.equal(effectiveLimits(activity,undefined).totalLimit,3000)});
