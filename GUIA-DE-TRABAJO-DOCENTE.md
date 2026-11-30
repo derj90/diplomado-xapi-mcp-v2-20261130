@@ -24,7 +24,7 @@ la actividad y lees el tablero.
 **Qué tener a mano.**
 - La actividad: la de ejemplo (incluida) o una propia.
 - Una cuenta gratuita de publicación, según la ruta que elijas.
-- Un asistente de IA que acepte conectores.
+- Un asistente de IA que acepte conectores si está disponible; en caso contrario, el tablero basta para la práctica inicial.
 - Tiempo: 30–40 minutos para recorrer la actividad como participante; 20 minutos para el tablero.
 
 **Dos ideas, en una frase cada una.**
@@ -78,7 +78,7 @@ Al terminar deberías poder decir, con evidencia:
 
 ## 0. Qué es y qué no es este sistema
 
-- Guarda **eventos con estructura xAPI 1.0.3** en un almacén propio (Cloudflare Durable Object con SQLite).
+- Guarda **eventos con estructura xAPI 1.0.3** en un almacén propio (Cloudflare Durable Object con SQLite o Vercel Blob privado, según ruta).
 - **No es un LRS conforme.** No implementa la API completa de xAPI, ni validación de perfiles, ni autenticación de personas, ni políticas de retención.
 - **No es seguimiento de estudiantes reales.** Todo el material usa alias y datos ficticios. Autoidentificarse no es autenticarse.
 - **No es integración con Moodle.** Si tu curso vive en Moodle o en un SCORM, esta capa va al costado; no reemplaza la plataforma.
@@ -89,7 +89,7 @@ Usa el subconjunto con honestidad: verbos `initialized`, `answered`, `completed`
 
 **Objeto de la clase:** [¿Por qué la IA inventa respuestas?](https://diplomado-xapi-mcp-v2-20261130.david-reyes-j.workers.dev/ia-inventa/) — 21 pantallas: situación inicial, explicaciones, ejemplos contrastados, decisiones con feedback, aplicación y cierre.
 
-1. Abre el objeto y usa la entrada **«Nombre o alias de práctica»** con un alias ficticio (por ejemplo `Luna`). No necesitas código ni contraseña.
+1. Observa el objeto público sin crear registros en la demo del autor. Para recorrerlo y registrar acciones, utiliza tu copia publicada, con **«Nombre o alias de práctica»** ficticio (por ejemplo `Luna`). No necesitas código ni contraseña.
 2. Recórrelo como estudiante: intuición inicial → contenido explicado → aplicación del criterio → error y feedback → reintento → cierre.
 3. Distingue tres cosas que suelen confundirse:
    - **objeto completo**: enseña un contenido y guía su aplicación con feedback y cierre;
