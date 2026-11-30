@@ -26,16 +26,19 @@ Repositorio ≠ sitio publicado ≠ API ≠ tablero ≠ MCP: son cinco cosas dis
 
 **El laboratorio del ejemplo es compartido y tiene cupos pequeños.** No hagas que tu clase escriba ahí: cada persona duplica y publica **su** proyecto.
 
-## Empieza por la guía
+## Orden de lectura: README → guía → prompts → skills
 
-1. **[GUIA-DE-TRABAJO-DOCENTE.md](GUIA-DE-TRABAJO-DOCENTE.md)** — recorrido completo: objeto correcto, registro por nombre, análisis de grupo e individuo, qué registrar, cómo adaptar tu proyecto desde cero o desde un HTML/SCORM, y cómo consultar por MCP.
-2. **[guia/](guia/)** — documentos de apoyo: contrato de eventos, identidad, adaptación a GitHub Pages, vista docente, costos, estado real probado/pendiente, fuentes oficiales y guion de dos horas.
-3. **[skills/](skills/)** — al final: cuatro skills (orquestador, diseño de objetos, instrumentación xAPI, MCP educativo) que transfieren el procedimiento a tu propio agente.
+1. **Este README** — qué es, enlaces reales y cómo duplicarlo en tu cuenta.
+2. **[GUIA-DE-TRABAJO-DOCENTE.md](GUIA-DE-TRABAJO-DOCENTE.md)** — el recorrido pedagógico completo: objeto correcto, registro por nombre, análisis de grupo e individuo, qué registrar, cómo adaptar tu proyecto desde cero o desde un HTML/SCORM, y cómo consultar por MCP.
+3. **[prompts/](prompts/)** — instrucciones listas para copiar y pegar en tu agente: un **[prompt de inicio](prompts/00-PROMPT-DE-INICIO.md)** y prompts breves por etapa (diagnóstico, diseño, registro xAPI, tablero, MCP, prueba integral, resolución de problemas). Incluye cómo usarlos si tu agente lee el repositorio y si solo cargas el ZIP.
+4. **[guia/](guia/)** — documentación de apoyo: contrato de eventos, identidad, adaptación a GitHub Pages, vista docente, costos, estado real probado/pendiente, fuentes oficiales y guion de dos horas.
+5. **[skills/](skills/)** — al final: cuatro skills (orquestador, diseño de objetos, instrumentación xAPI, MCP educativo) que transfieren el procedimiento a tu propio agente.
 
 ## Qué hay en el repositorio
 
 ```
 GUIA-DE-TRABAJO-DOCENTE.md   guía principal
+prompts/                     prompt de inicio y prompts por etapa, listos para copiar
 guia/                        documentación de apoyo
 plantilla/                   plantilla replicable: Worker, Durable Object SQLite, MCP y frontend
 docs/                        sitio publicado del ejemplo (GitHub Pages)

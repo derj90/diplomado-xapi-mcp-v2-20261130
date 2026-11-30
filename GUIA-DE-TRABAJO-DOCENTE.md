@@ -141,7 +141,9 @@ Entrega: URL del repositorio, URL del sitio, URL del tablero y del MCP; capturas
 - No se necesita ninguna API de IA de pago: el MCP consulta datos, no razona con un modelo.
 - Detalle y fuentes: `guia/COSTOS-Y-REPLICACION.md`.
 
-## Al final · Transfiere el procedimiento con las cuatro skills
+## Al final · Transfiere el procedimiento con los prompts y las cuatro skills
+
+Para ejecutar el trabajo, la carpeta **[prompts/](prompts/)** trae el **[prompt de inicio](prompts/00-PROMPT-DE-INICIO.md)** (cópialo y pégalo tal cual) y un prompt breve por etapa: diagnóstico, diseño y adaptación, registro xAPI, tablero docente, MCP, prueba integral y resolución de problemas. Cada uno declara qué entregar al agente y cómo saber si el resultado sirve.
 
 Las skills son archivos de instrucciones, no bots ni credenciales. Se cargan cuando corresponda; no hace falta instalar cuatro herramientas.
 
