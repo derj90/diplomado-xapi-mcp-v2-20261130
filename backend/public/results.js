@@ -396,7 +396,22 @@ function timelineIntento(it) {
 function iniciar() {
   const sel = $('project');
   const pedido = new URLSearchParams(location.search).get('project');
-  if (pedido && [...sel.options].some(o => o.value === pedido)) sel.value = pedido; else sel.value = 'ia-inventa-v1';
+  const ACTIVIDAD = 'ia-inventa-v1';
+  const HEREDADOS = { 'integridad-v3': 'IA e integridad académica · grupo en curso' };
+  const campoProyecto = sel.closest('.campo');
+  if (pedido && pedido !== ACTIVIDAD) {
+    // Acceso directo heredado (por ejemplo ?project=integridad-v3): se conserva sin publicitarlo en el recorrido actual.
+    if (![...sel.options].some(o => o.value === pedido)) {
+      const opt = document.createElement('option');
+      opt.value = pedido; opt.textContent = HEREDADOS[pedido] || pedido;
+      sel.append(opt);
+    }
+    sel.value = pedido;
+  } else {
+    // Esta actividad tiene un único tablero: no se ofrecen otras actividades en el selector.
+    sel.value = ACTIVIDAD;
+    if (campoProyecto) campoProyecto.style.display = 'none';
+  }
   sel.addEventListener('change', () => {
     const url = new URL(location.href); url.searchParams.set('project', sel.value); history.replaceState(null, '', url);
     cargar(sel.value);
