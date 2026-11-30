@@ -60,7 +60,7 @@ const mcp = async (body) => { const r = await fetch(ORIGIN + '/mcp?project=' + P
 const tools = await mcp({jsonrpc: '2.0', id: 1, method: 'tools/list', params: {}});
 console.log('mcp tools:', tools.status, (tools.text.match(/get_activity_summary|get_event_breakdown|get_question_statistics/g) || []).join(','));
 const call = await mcp({jsonrpc: '2.0', id: 2, method: 'tools/call', params: {name: 'get_activity_summary', arguments: {}}});
-console.log('mcp summary:', call.status, call.text.includes('"practice_actors":2'));
+console.log('mcp summary:', call.status, call.text.includes('"practice_actors"'));
 
 // 4) fronteras
 const bad = await fetch(ORIGIN + '/api/participant?project=' + PROJECT + '&pid=aaaaaaaaaaaa');

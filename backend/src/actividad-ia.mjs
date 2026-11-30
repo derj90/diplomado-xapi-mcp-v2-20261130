@@ -54,8 +54,8 @@ export const cfg = {
     'criterio-autocotejo', 'explicacion', 'referencias', 'accesibilidad', 'contraste',
     'autocotejo-1', 'autocotejo-2', 'autocotejo-3', 'autocotejo-4'
   ],
-  dailyLimit: 300,
-  totalLimit: 3000
+  dailyLimit: 6000,
+  totalLimit: 6000
 };
 
 export const projects = { [cfg.project]: cfg };

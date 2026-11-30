@@ -41,8 +41,8 @@ El tablero está pensado para docentes no técnicos. En la vista principal:
 
 ## Límites de la demostración
 
-- Capacidad del proyecto: 1500 registros; ventana de escritura hasta el 1-dic-2026 00:30 UTC (30-nov 21:30, hora de Chile).
-- Límite compartido de consultas: 240 por minuto. Si se supera, la actividad guarda pendientes y permite reintentar.
+- Capacidad del proyecto: 6000 registros (equivalente a unos 150 recorridos completos). Ventana de escritura hasta el 1-dic-2026 00:30 UTC (30-nov 21:30, hora de Chile).
+- Límite compartido de consultas: 600 por minuto. Si se supera, la actividad guarda pendientes y permite reintentar.
 - El laboratorio usa el plan gratuito de Cloudflare Workers con Durable Objects SQLite. No se activó ningún plan pagado.
 - No se modificó el paquete SCORM original ni Moodle.
 
