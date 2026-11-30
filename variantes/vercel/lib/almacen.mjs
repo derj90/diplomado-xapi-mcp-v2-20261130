@@ -19,7 +19,8 @@ function almacenBlob() {
     async leer(pathname) {
       const r = await get(pathname, { access: 'private', useCache: false });
       if (!r || r.statusCode !== 200) return null;
-      return { texto: await new Response(r.stream).text(), etag: r.blob.etag };
+      // Blob puede devolver ETag débil (W/"...") al leer; ifMatch exige el fuerte.
+      return { texto: await new Response(r.stream).text(), etag: String(r.blob.etag || "").replace(/^W\//, "") };
     },
     async poner(pathname, texto, etag) {
       try {
