@@ -14,7 +14,7 @@
 <main id="principal">
 
   <header class="cabecera">
-    <p class="marca-sup">Laboratorio docente · Diplomado IA y Tecnologías Digitales</p>
+    <p class="marca-sup">Laboratorio docente · registro de práctica</p>
     <h1 id="titulo-objeto">Tablero de seguimiento</h1>
     <p class="objetivo" id="objetivo-objeto">Cargando la descripción del objeto…</p>
 
@@ -227,7 +227,7 @@
       </header>
       <p class="pregunta-guia">¿Qué evidencia tengo de una persona? Esta página pública no la responde, y no debe hacerlo.</p>
       <p>El tablero público solo entrega agregados. Para mirar un intento, comparar primer y último intento o leer la secuencia de evidencias de un participante se necesita una
-        <strong>vista docente autenticada</strong>: acceso con identidad institucional, permiso mínimo por asignatura, registro de auditoría y datos servidos desde el servidor.
+        <strong>vista docente autenticada</strong> (fuera de este ejercicio): acceso con identidad verificada por el proveedor del curso, permiso mínimo por asignatura, registro de auditoría y datos servidos desde el servidor.
         Nunca desde un listado público, un enlace con token ni un identificador persistente en la URL.</p>
       <p class="nota-fuerte">En este laboratorio esa vista privada <strong>no está implementada</strong>. Publicar alias o historiales en abierto permitiría reidentificar participantes y expondría datos de práctica sin consentimiento.</p>
       <div class="enlaces">
@@ -237,10 +237,10 @@
         <summary>Qué exigiría la vista privada (contrato mínimo)</summary>
         <div class="contenido">
           <ul>
-            <li><strong>Autenticación</strong> de docente o tutor con la identidad institucional; sin cuentas compartidas.</li>
+            <li><strong>Autenticación</strong> de docente o tutor con identidad verificada; sin cuentas compartidas.</li>
             <li><strong>Autorización por objeto y cohorte</strong>: cada consulta valida que quien pregunta tiene ese curso asignado.</li>
             <li><strong>Servidor como única puerta</strong>: la tabla por participante se sirve desde el Worker con la sesión validada, nunca desde HTML estático ni con token en la URL.</li>
-            <li><strong>Seudónimos estables</strong> por cohorte (no el alias elegido ni el identificador interno), o identidad institucional cuando el curso lo declare y lo autorice.</li>
+            <li><strong>Seudónimos estables</strong> por cohorte (no el alias elegido ni el identificador interno), o identidad verificada cuando el curso lo declare y lo autorice.</li>
             <li><strong>Alcance mínimo</strong>: solo los campos necesarios para acompañar; sin texto libre ni datos de contacto.</li>
             <li><strong>Auditoría y caducidad</strong>: registro de accesos, retención declarada y borrado al cerrar la cohorte.</li>
           </ul>
@@ -256,8 +256,8 @@
         <p id="mcp"></p>
         <p>Vista agregada de los registros guardados en el almacenamiento del Worker. No publica códigos de práctica, alias ni historiales individuales.
           Un almacén con estructura xAPI no es un LRS conforme ni acredita aprendizaje.</p>
-        <p>El laboratorio compartido tiene cupo y caducidad de escritura limitados. Para pruebas extensas, replica el kit en tu propio proyecto.</p>
-        <p><a href="/">Volver al objeto mínimo</a> · <a href="/resultados?project=integridad-ia-v2">IA e integridad académica</a> · <a href="/convivencia.html">Adaptación de Convivencia</a></p>
+        <p>Los topes de eventos y el cierre de escritura (si lo hay) son los que configures en <strong>tu</strong> proyecto. Los de la demo del autor no se heredan.</p>
+        <p><a href="/">Volver al objeto mínimo</a> · <a href="/resultados">Tablero del proyecto</a> · <a href="/convivencia.html">Adaptación de Convivencia</a></p>
       </div>
     </section>
   </div>

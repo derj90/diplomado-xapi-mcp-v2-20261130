@@ -1,6 +1,6 @@
 # Tu objeto educativo, sus registros y tu MCP
 
-**Guía de trabajo autónomo · Diplomado IA y Tecnologías Digitales · Módulo 3, Parte C · edición 30-nov-2026.**
+**Guía de trabajo autónomo · objeto educativo, registros xAPI y consulta MCP.**
 
 Esta guía acompaña al repositorio-plantilla y al ejemplo en vivo. No es un curso de programación: es el recorrido para que tengas **tu** recurso publicado, **tus** registros guardados y **tu** conector MCP consultando esos mismos registros, sin depender del entorno de otra persona.
 
@@ -37,12 +37,19 @@ resumen a tu asistente, responde con las cifras del grupo, no con una historia i
 
 | Ruta | Cuándo conviene | Dónde están las instrucciones |
 |---|---|---|
-| **Cloudflare** (la del ejemplo) | Ya está publicada y funciona; quieres reproducirla tal cual | [`plantilla/README.md`](plantilla/README.md) |
-| **Vercel** (variante nueva) | Quieres una sola cuenta y que el almacenamiento se active dentro del mismo proyecto | [`variantes/vercel/README.md`](variantes/vercel/README.md) |
+| **Cloudflare** | Tienes (o abres) una cuenta de Cloudflare y quieres tu propio Worker | [`plantilla/README.md`](plantilla/README.md) |
+| **Vercel** | Tienes (o abres) una cuenta de Vercel y quieres todo dentro del mismo proyecto | [`variantes/vercel/README.md`](variantes/vercel/README.md) |
 
-Las dos rutas muestran las mismas 21 pantallas, el mismo tablero y las mismas reglas de registro.
+Las dos rutas muestran las mismas pantallas, el mismo tablero y las mismas reglas de registro.
 Cambia dónde se guardan los datos, no lo que aprende la persona. Publicar en una **no altera** la
-otra: el ejemplo en línea sigue intacto.
+otra.
+
+**Elige una y quédate en ella.** Si ya dijiste «tengo Vercel», no se propone Cloudflare, y al revés.
+No se mezclan plataformas, no se usa el backend del autor y no se buscan cuentas ajenas.
+
+**Esto es práctica.** Usa un nombre inventado y avanza: no tienes que decidir si usarás datos
+reales, ni pedir autorizaciones, ni explicar fines institucionales. El agente solo se detiene ante un
+gasto, una acción irreversible o un acceso que no tiene.
 
 ### Si ya tienes un objeto, o si no lo tienes
 
@@ -70,7 +77,7 @@ Al terminar deberías poder decir, con evidencia:
 ## 0. Qué es y qué no es este sistema
 
 - Guarda **eventos con estructura xAPI 1.0.3** en un almacén propio (Cloudflare Durable Object con SQLite).
-- **No es un LRS conforme.** No implementa la API completa de xAPI, ni validación de perfiles, ni autenticación de personas, ni retención institucional.
+- **No es un LRS conforme.** No implementa la API completa de xAPI, ni validación de perfiles, ni autenticación de personas, ni políticas de retención.
 - **No es seguimiento de estudiantes reales.** Todo el material usa alias y datos ficticios. Autoidentificarse no es autenticarse.
 - **No es integración con Moodle.** Si tu curso vive en Moodle o en un SCORM, esta capa va al costado; no reemplaza la plataforma.
 

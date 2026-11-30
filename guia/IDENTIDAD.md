@@ -15,9 +15,9 @@ En IA e integridad `data-resume="true"` retoma un intento abierto al recargar; a
 Tablero y MCP solo muestran agregados: no alias, identificadores, registros crudos ni filtro individual. La cuenta de alias es de participantes de práctica, no estudiantes únicos.
 
 ## Ruta real separada — no implementada
-Con estudiantes reales: autenticación institucional; autorización docente/curso en API y MCP; mapeo privado identidad↔pseudónimo; consentimiento/información aplicable, minimización, retención y retirada; acceso protegido a historial. No basta un input de nombre, CORS o token estático público.
+Con datos de personas reales: identidad verificada por el proveedor del curso; autorización docente/curso en API y MCP; mapeo privado identidad↔pseudónimo; información y consentimiento aplicables, minimización, retención y retirada; acceso protegido al historial. No basta un input de nombre, CORS o token estático público. Todo esto queda fuera del ejercicio de práctica con nombres inventados.
 
-Una consulta individual opcional exigiría OAuth, scopes y rol/curso verificados en servidor, referencia opaca, salida mínima, auditoría protegida y denegación entre cursos. No existe esa tool en el MCP público. Tests de 401/403 y políticas reales quedan pendientes de esa implementación, fuera del taller sintético.
+Una consulta individual opcional exigiría OAuth, scopes y rol/curso verificados en servidor, referencia opaca, salida mínima, auditoría protegida y denegación entre cursos. No existe esa tool en el MCP público. Tests de 401/403 y políticas reales quedan pendientes de esa implementación, fuera de este ejercicio sintético.
 
 ## Pruebas
 `npm test` separa actores/intentos, reabre SQLite y rechaza cambios/PII directa. `node test/authentic-browser.mjs` prueba reingreso al mismo intento, texto y alias no transmitidos, contenido antes de aplicar y MCP igual a API. `test/public-browser.mjs` prueba entrada natural, dos alias normalizados y repetición con un mínimo de registros; solo se ejecuta con autorización explícita en laboratorio público.

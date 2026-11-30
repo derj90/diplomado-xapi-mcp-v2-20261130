@@ -50,7 +50,7 @@ export default {async fetch(req,env,ctx){
   if(req.method!=='POST')return json({error:'Usa POST'},405);
   if(!origin||!allowed)return json({error:'Origen no permitido'},403);
   const reply=(v,s=200)=>json(v,s,origin);
-  if(env.LAB_WRITE_UNTIL&&!(Date.now()<Date.parse(env.LAB_WRITE_UNTIL)))return reply({error:'La ventana de escritura del laboratorio terminó'},410);
+  if(env.LAB_WRITE_UNTIL&&!(Date.now()<Date.parse(env.LAB_WRITE_UNTIL)))return reply({error:'La recepción de registros de este proyecto está cerrada (LAB_WRITE_UNTIL)'},410);
   if(!req.headers.get('content-type')?.toLowerCase().startsWith('application/json'))return reply({error:'Se requiere JSON'},415);
   let b;try{b=JSON.parse(await bounded(req,2048))}catch(e){return reply({error:e.message==='too-large'?'Solicitud grande':'JSON inválido'},e.message==='too-large'?413:400)}
   const r=await store.record(b,u.origin,project);return reply(r,r.ok?200:r.status||400);

@@ -19,7 +19,7 @@ persona». Son vistas distintas, con permisos distintos y con datos distintos:
 
 ## 2. Condiciones no negociables
 
-1. **Autenticación** con identidad institucional (OIDC). Sin cuentas compartidas ni contraseñas locales.
+1. **Autenticación** con un proveedor de identidad del curso o de la plataforma donde se publique. Sin cuentas compartidas ni contraseñas locales. Esto es una extensión fuera del ejercicio de práctica.
    En Cloudflare, una Access Application sobre `/docente/*` con JWT verificada en el Worker.
 2. **Autorización por objeto y cohorte.** El permiso no es «es docente» sino «es docente de este
    grupo en este proyecto». Se resuelve en servidor contra una tabla de asignaciones, no con un
@@ -28,7 +28,7 @@ persona». Son vistas distintas, con permisos distintos y con datos distintos:
    validada. Nunca HTML estático, nunca un JSON público, nunca un token en la URL.
 4. **Seudónimos.** El alias que escribe la persona no se publica ni se devuelve al docente. Se usa un
    seudónimo estable por cohorte (`P-01`, `P-02`…), calculado en servidor con una clave del proyecto
-   y ordenado por primera aparición. Si el curso declara y autoriza identidad institucional, puede
+   y ordenado por primera aparición. Si el curso declara y autoriza identidad verificada, puede
    mostrarse el nombre real al docente asignado; esa decisión no se toma por defecto.
 5. **Alcance mínimo.** El servidor devuelve solo campos necesarios para acompañar: seudónimo,
    intentos, marcas de tiempo, respuestas cerradas, aciertos, reintentos, pantallas y ayudas.
@@ -139,4 +139,4 @@ Requiere dos estructuras nuevas, ninguna pública: `cohorte` (proyecto, cohorte,
 - No se publicará una tabla de participantes en el sitio estático ni en GitHub Pages.
 - No se usará un enlace con token, ni un `?seudonimo=` como autorización.
 - No se mezclarán fixtures de demostración con métricas públicas reales.
-- No se habilitará la vista privada dentro de esta ventana de laboratorio ni con costo adicional.
+- La vista privada no forma parte de este ejercicio: queda como extensión documentada y no se habilita con costo adicional.

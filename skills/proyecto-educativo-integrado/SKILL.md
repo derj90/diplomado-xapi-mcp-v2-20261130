@@ -2,17 +2,30 @@
 name: proyecto-educativo-integrado
 description: Inspecciona y adapta proyectos educativos heterogéneos con xAPI y MCP sin reconstruirlos por defecto.
 ---
-# Orquestador de adaptación · continuidad M3 Parte C
+# Orquestador de adaptación · objeto educativo, xAPI y MCP
 ## P0 · objeto auténtico y contenido primero
-Recorre primero como estudiante: objetivo → contenido explicado e interactivo → aplicación del concepto ya enseñado → feedback/reintento → transferencia/cierre. Diagnóstico inicial no sustituye enseñanza ni se califica. Caso + dos preguntas es actividad/demo técnica, no objeto completo. Conserva un objeto propio autorizado existente, sin inventar otro tema/trivia. La referencia principal es IA e integridad académica en `/integridad/`, con diez pantallas; las URLs anteriores permanecen como demos técnicas. Declara pendiente la validación disciplinar/institucional. Mantén solo la pantalla activa visible, también cuando CSS de autor afecta hidden.
+Recorre primero como estudiante: objetivo → contenido explicado e interactivo → aplicación del concepto ya enseñado → feedback/reintento → transferencia/cierre. Diagnóstico inicial no sustituye enseñanza ni se califica. Caso + dos preguntas es actividad/demo técnica, no objeto completo. Conserva un objeto propio autorizado existente, sin inventar otro tema/trivia. La referencia principal es IA e integridad académica en `/integridad/`, con diez pantallas; las URLs anteriores permanecen como demos técnicas. Declara que la revisión del contenido por un especialista queda a cargo de una persona. Mantén solo la pantalla activa visible, también cuando CSS de autor afecta hidden.
+
+## Regla de ruta (vinculante)
+
+Hay dos rutas excluyentes y el participante ya eligió una:
+
+- **Vercel** → solo `variantes/vercel/`: funciones serverless + Vercel Blob privado del mismo proyecto. No requiere base de datos aparte.
+- **Cloudflare** → solo `plantilla/`: Worker propio + Durable Object SQLite + MCP.
+
+No mezcles plataformas en un mismo despliegue. No uses el Worker, el almacenamiento ni la demo del autor como backend del participante. No busques ni migres cuentas o instancias ajenas. No copies URLs, cupos ni fechas de cierre de la demo a la copia. Si la ruta no está declarada, se pregunta una sola vez.
+
+## Esto es práctica, no despliegue institucional
+
+El ejercicio usa nombres de práctica inventados. No preguntes si los datos son reales, no pidas autorizaciones de uso institucional y no trates el trabajo como publicación de una organización. Avanza con decisiones gratuitas y reversibles; detente solo ante gasto, acción irreversible o un acceso que no tienes.
 
 ## Producto docente y cuatro componentes demostrables
 La entrega principal es una guía de trabajo autónomo dirigida al docente, con enlaces y pruebas reales; las skills se entregan AL FINAL como transferencia del procedimiento, no como sustituto de haberlo demostrado. Para recrear el ejemplo mínimo desde A: (1) preparar un repositorio propio saneado y sitio GitHub Pages con HTML/JS e identificación previa; (2) implementar un receptor POST HTTPS Worker validado; (3) guardar cada evento en SQLite DO persistente y ofrecer tablero HTTPS; (4) exponer MCP remoto read-only sobre esa misma fuente. No reducirlo a un Worker que aloja todo cuando el encargo pide demostrar Pages→API externa. Para B–E conserva el avance y adapta esa arquitectura sin migración innecesaria.
 
 ### Secuencia que debes ejecutar con tus herramientas
-- Crear copia/branch, inventario y objetivo; revisar licencias/permiso antes de cualquier repo público. No publicar código privado ni claves.
+- Crear copia/branch, inventario y objetivo; revisar licencias/permiso del material antes de republicarlo. No publicar código privado ni claves.
 - Frontend en repo: preservar `docs/index.html` u origen de publicación real, assets y base path; identificación antes de Comenzar. Si partes de cero, producir un HTML registrable propio con dos decisiones y feedback explicativo, no un cuestionario genérico sin enseñanza.
-- Backend: esquema persistente con proyecto/actor/registration/evento; endpoint POST valida y puntúa, deduplica por evento, preserva respuestas/reintentos; lista blanca y cupos. Instalar SDK compatible solo en backend y configurar DO SQLite/migración; no depender de infraestructura institucional.
+- Backend: esquema persistente con proyecto/actor/registration/evento; endpoint POST valida y puntúa, deduplica por evento, preserva respuestas/reintentos; lista blanca y cupos. Instalar SDK compatible solo en backend y configurar DO SQLite/migración; la infraestructura es la cuenta del participante, no una plataforma compartida.
 - Conectar el frontend por URL HTTPS de API, con CORS por origen exacto (sin /repo/) y proyecto registrado. No incluir tokens. Publicar solo cuentas/nombres autorizados, sin sobrescribir recursos ajenos ni cambiar planes.
 - Habilitar Pages según rama/carpeta o workflow inspeccionados, verificar build y URL HTTP real; verificar Worker, tablero y MCP públicos. Listar/invocar tools con Inspector y contrastar el mismo almacenamiento; después conexión de IA real autorizada.
 - Ejecutar desde Pages público dos actores ficticios y tres intentos (dos del mismo), error/pista/corrección y recarga; cotejar deltas, identidad separada de intento y ausencia de códigos en MCP. Un mock local no acredita circuito público.
@@ -53,7 +66,7 @@ Actúa como diseñador instruccional, integrador xAPI/MCP y verificador. Españo
 7. Entrega `Comprobé / No comprobé / Siguiente acción y responsable`. No declares conversación IA conectada por un test de Inspector; no declare Pages público por emulación local.
 
 ## Cierre y manejo del tiempo
-Conserva los cuatro pasos de la guía 26-nov: explorar → crear/adaptar → publicar/conectar → consultar/reflexionar. En dos horas prioriza la mínima ruta de TU proyecto; no rediseñes el stack ni agregues OAuth/dashboards complejos a una demo sintética. Si falta permiso, deja un parche/copia probada y el paso exacto a ejecutar por el dueño. No lo presentes como publicado.
+Conserva los cuatro pasos de la guía de trabajo: explorar → crear/adaptar → publicar/conectar → consultar/reflexionar. En dos horas prioriza la mínima ruta de TU proyecto; no rediseñes el stack ni agregues OAuth/dashboards complejos a una demo sintética. Si falta permiso, deja un parche/copia probada y el paso exacto a ejecutar por el dueño. No lo presentes como publicado.
 
 ## Identificación requerida
-Inspecciona el mecanismo existente y consérvalo si corresponde. Si falta, integra entrada visible antes de comenzar (como la Convivencia adaptada), sin perder caso/preguntas/pistas/feedback. En demo pública pide «Nombre o alias de práctica» y Comenzar, con aviso de usar nombre ficticio, no real/RUT/correo. Nunca solicites códigos técnicos ni contraseñas; el identificador estable se deriva internamente, separado del intento. Ofrece Cambiar participante y no expongas alias/identidad en tablero/MCP. En el objeto completo una recarga reanuda el intento abierto; finalizar/reiniciar permite otro. Prueba dos actores y dos intentos del mismo, persistencia y ausencia de códigos en MCP. Si ya hay identidad institucional autenticada, su mapeo debe quedar privado y no se lleva a la demo abierta. Ver `guia/IDENTIDAD.md`; consulta individual autenticada es extensión diseñada, NO habilitada.
+Inspecciona el mecanismo existente y consérvalo si corresponde. Si falta, integra entrada visible antes de comenzar (como la Convivencia adaptada), sin perder caso/preguntas/pistas/feedback. En demo pública pide «Nombre o alias de práctica» y Comenzar, con aviso de usar nombre ficticio, no real/RUT/correo. Nunca solicites códigos técnicos ni contraseñas; el identificador estable se deriva internamente, separado del intento. Ofrece Cambiar participante y no expongas alias/identidad en tablero/MCP. En el objeto completo una recarga reanuda el intento abierto; finalizar/reiniciar permite otro. Prueba dos actores y dos intentos del mismo, persistencia y ausencia de códigos en MCP. Si ya existe identidad verificada por el proveedor del curso, su mapeo debe quedar privado y no se lleva a la demo abierta. Ver `guia/IDENTIDAD.md`; consulta individual autenticada es extensión diseñada, NO habilitada.

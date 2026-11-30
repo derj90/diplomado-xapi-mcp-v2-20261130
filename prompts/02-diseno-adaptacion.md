@@ -20,9 +20,9 @@ Diseña (o adapta) el objeto educativo y su matriz de registro. No escribas toda
 4. Matriz: acción del estudiante | verbo xAPI | objeto | resultado | decisión docente que habilita. Máximo una fila por acción significativa.
 5. Di explícitamente qué NO se registrará (datos personales, texto libre, puntaje del navegador, clics sin valor) y por qué.
 6. Revisa accesibilidad mínima: teclado, foco, etiquetas, texto además de color, 320 px, movimiento reducido.
-7. Señala qué validación disciplinar o institucional queda pendiente y no puede resolver el agente.
+7. Señala qué revisión del contenido queda a mi cargo y no puede resolver el agente.
 
-Entrega la propuesta en una página, con la matriz en tabla. Espera mi visto bueno antes de implementar.
+Entrega la propuesta en una página, con la matriz en tabla. Si no hay cambios de contenido que consultarme, sigue con la implementación en una copia local y muéstrame el resultado; solo detente si hay que gastar o algo irreversible.
 ```
 
 ## Entregable esperado
@@ -34,4 +34,4 @@ Objetivo, secuencia, matriz acción→verbo→objeto→resultado→decisión, li
 - No se inventó contenido, tema ni preguntas que no existían ni fueron autorizadas.
 - Cada acción registrada habilita una decisión docente concreta; no hay eventos decorativos.
 - La matriz cabe en una tabla legible y no incluye datos personales.
-- Está claro qué falta validar con un especialista o con la institución.
+- Está claro qué revisión del contenido queda en manos de una persona.

@@ -5,8 +5,22 @@ con su tablero docente y su servidor de consultas para asistentes de IA, usando 
 **Vercel** y nada más. No necesitas base de datos ni otra cuenta externa: los registros se guardan
 en el almacenamiento privado del propio proyecto de Vercel.
 
-La versión Cloudflare que ya está publicada **no cambia**: mismas pantallas, mismo tablero y las
-mismas reglas de registro. Solo cambia dónde vive.
+La versión Cloudflare **no cambia**: mismas pantallas, mismo tablero y las mismas reglas de
+registro. Solo cambia dónde vive.
+
+**Esta carpeta es la ruta Vercel y no se mezcla con la otra.** Si elegiste Vercel, trabajas solo aquí:
+funciones serverless y frontend estático en el mismo proyecto, con Vercel Blob privado. No se crea
+ninguna base de datos, no se abre una cuenta de Cloudflare y no se usa el Worker, el almacenamiento ni
+la demo del autor como backend. Si alguien propone «Vercel para el frontend y el Worker que ya existe
+para los datos», está mezclando rutas: no se hace.
+
+Es un **ejercicio de práctica** con nombres inventados. No es un despliegue institucional y no
+necesita autorizaciones: el agente avanza con decisiones gratuitas y reversibles y se detiene solo
+ante un gasto, una acción irreversible o un acceso que no tiene.
+
+**La demo del autor y tu copia son cosas distintas.** De la demo se mira cómo funciona; no se copian
+sus URLs, sus cupos ni su fecha de cierre. Tu copia arranca sin fecha de corte y con los topes por
+defecto de esta carpeta.
 
 ## Antes de comenzar / ¿Qué haremos hoy?
 
@@ -53,7 +67,8 @@ en un espacio privado del mismo proyecto. Las dos rutas hacen lo mismo para quie
 - `api/` — las funciones que reciben los registros y responden al tablero y al asistente de IA.
 - `lib/` — la lógica del registro, las lecturas y el acceso al almacenamiento privado.
 - `public/` — se genera al preparar el proyecto: trae las 21 pantallas, los estilos y el tablero
-  desde `backend/` del repositorio. No se edita a mano.
+  desde el código fuente compartido del repositorio (`backend/public`), no desde la demo desplegada.
+  No se edita a mano.
 - `scripts/` — preparación, servidor local de prueba y prueba integral.
 - `docs/` — arquitectura, resultados de la prueba local y límites.
 
@@ -104,11 +119,15 @@ Están explicadas en `.env.example`. Ninguna es obligatoria para publicar:
 - `MAX_INTENTOS_DIA` — cuántos por día (por defecto 40).
 - `MAX_EVENTOS_INTENTO` — tope de acciones por recorrido (por defecto 70).
 - `ALLOWED_ORIGINS` — otros sitios autorizados a enviar registros (por ejemplo Moodle o GitHub Pages).
-- `ESCRITURA_HASTA` — fecha y hora en que se cierra la recepción de registros.
+- `ESCRITURA_HASTA` — opcional. Fecha y hora en que se cierra la recepción de registros. **Vacía por
+  defecto: tu copia no hereda ninguna fecha de corte.** Si la dejas vacía, se aceptan registros hasta
+  que se agoten los cupos del plan.
 
 ## Cuánto alcanza en el plan gratuito (Hobby)
 
-Datos oficiales revisados el 30 de noviembre de 2026 en la documentación de Vercel:
+Datos de la documentación pública de Vercel al momento de escribir esta guía. **Verifícalos en tu
+cuenta antes de usarlo con un grupo**: los límites de un plan cambian y la demo del autor no es tu
+proyecto.
 
 - **2.000 operaciones avanzadas al mes.** Cada acción registrada en la actividad (entrar,
   responder, ver una pantalla, abrir una ayuda, terminar) es **una** operación avanzada. Listar los
@@ -122,9 +141,9 @@ Si necesitas más, sube el cupo del plan o reduce las pantallas que se registran
 promete coste cero en todos los casos: si superas lo incluido, Vercel pausa el uso hasta el mes
 siguiente en Hobby, y cualquier plan pagado debe decidirlo una persona, nunca el agente.
 
-> El plan Hobby es gratuito y está pensado para uso personal y no comercial. Si la actividad se
-> usará institucionalmente de forma sostenida, revisa las condiciones vigentes de Vercel y decide
-> el plan con la persona responsable; esta variante no contrata nada por su cuenta.
+> El plan Hobby es gratuito y está pensado para uso personal y no comercial. Para una práctica
+> docente alcanza de sobra. Si más adelante lo usas de forma sostenida con grupos grandes, revisa las
+> condiciones vigentes de Vercel y decide el plan tú; esta variante no contrata nada por su cuenta.
 
 ## Cómo se guardan los datos (para el agente)
 
@@ -160,10 +179,12 @@ del repositorio.
   funciona sin sesión: cada consulta es independiente.
 - La prueba incluida se ejecuta en tu computador con almacenamiento local equivalente; **no se
   desplegó a ninguna cuenta** ni se creó ningún proyecto facturable.
+- No hay fecha de corte configurada por defecto. Si quieres cerrar la recepción, define
+  `ESCRITURA_HASTA`; si no, la copia sigue abierta hasta agotar los cupos del plan.
 
 ## Enlaces
 
-- Actividad de ejemplo (variante Cloudflare, ya publicada): https://diplomado-xapi-mcp-v2-20261130.david-reyes-j.workers.dev/ia-inventa/
+- **Demo del autor (solo para mirar, no es tu copia):** https://diplomado-xapi-mcp-v2-20261130.david-reyes-j.workers.dev/ia-inventa/ — sirve para ver cómo se comporta la actividad. No escribas ahí, no la uses como backend y no copies sus cupos ni fechas.
 - Documentación de Vercel Blob privado: https://vercel.com/docs/vercel-blob/private-storage
 - Uso y precios de Vercel Blob: https://vercel.com/docs/vercel-blob/usage-and-pricing
 - Novedad de tiendas ilimitadas (23 de septiembre de 2026): https://vercel.com/changelog/unlimited-vercel-blob-stores-on-every-plan

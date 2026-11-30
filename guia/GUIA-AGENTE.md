@@ -1,5 +1,8 @@
 # Ejecución técnica asistida, sin pedir al docente que programe
 
+Esta guía describe la ruta **Cloudflare**. Si el participante eligió Vercel, la referencia es
+[`variantes/vercel/README.md`](../variantes/vercel/README.md) y no se mezclan plataformas.
+
 ## Para quien ya tiene proyecto
 Empezar con diagnóstico del orquestador y conservar pipeline. El backend de este kit puede vivir separado del frontend Pages. No copiar package.json/archivos de esta referencia encima de un proyecto existente. Mantener los pasos comunicados el 26-nov.
 
@@ -30,7 +33,7 @@ Prueba B/Pages con dos orígenes: comandos de `ADAPTAR-PAGES.md`. `test/browser.
 - A: el agente edita contenido de `src/activity.mjs`, preguntas/opciones/claves/feedback/pistas y objetivo con fuente docente. Si cambia project, actualizar sus referencias en `public/index.html`, `adapter.js` (fallback), `resultados.html`, tests/fixtures y enlaces. No cambiar solo colores/título.
 - B: mantener HTML/JS/assets existentes, configurarlos en servidor y añadir un solo adaptador. En esta referencia hay dos demos; para entrega individual se puede conservar solo la propia ajustando registro/tests. No reutilizar el Worker del profesor.
 - Cambiar nombre único en wrangler.jsonc antes de publicar. No cambiar class/binding ni borrar migraciones sobre almacenamiento ya creado. El esquema v2 no migra datos del ZIP original: usa namespace/Worker nuevo, no reutilizar storage viejo sin migración explícita.
-- `cloudflare.config.ts` y CLI cf del ZIP original se sustituyen en ESTA referencia por Wrangler probado. No es obligación migrar proyectos que ya funcionan con cf ni una regla institucional de arquitectura.
+- `cloudflare.config.ts` y CLI cf del ZIP original se sustituyen en ESTA referencia por Wrangler probado. No es obligación migrar proyectos que ya funcionan con cf: es una decisión técnica de esta plantilla, no una norma.
 
 ## Inspector CLI probado (sin interfaz ni API de IA)
 Con Node compatible:
@@ -46,7 +49,7 @@ npm exec --package=node@22.23.4 -- node node_modules/@modelcontextprotocol/inspe
 ```
 Para Inspector web, `npx inspector` y usar su URL local/token de proxy sin compartirlo. No deshabilitar autenticación del proxy del Inspector para simplificar.
 
-## Publicación individual autorizada (no se ejecutó en esta revisión)
+## Publicación individual en tu propia cuenta (no se ejecutó en esta revisión)
 1. Comprobar cuenta/plan/cuotas con herramientas autorizadas, sin mostrar tokens. Workers Free admite DO SQLite; las cuotas de eventos del kit no sustituyen límites/costos del proveedor. No activar Paid ni aceptar checkout. El agente hace los comandos si tiene acceso; no exige al docente copiar código.
 2. Comprobar nombre Worker libre (sin modificar uno existente); configurar origen Pages exacto si corresponde.
 3. `npm run deploy` solo tras autorización y verificación de cuenta apropiada. Está explícito workers_dev:true y migración new_sqlite_classes EventStore.

@@ -261,7 +261,7 @@ function renderFicha(codigo) {
   ];
   for (const [k, val] of pares) { const d = el('div'); d.append(el('dt', null, k), el('dd', null, val)); datos.append(d); }
   cab.append(datos);
-  const nota = el('p', 'nota', 'Datos ficticios con semilla fija. En una vista autorizada, este encabezado mostraría el seudónimo de cohorte o la identidad institucional que el curso haya declarado.');
+  const nota = el('p', 'nota', 'Datos ficticios con semilla fija. En una vista autorizada, este encabezado mostraría el seudónimo de cohorte o la identidad verificada que el curso haya declarado.');
   cab.append(nota);
   v.append(cab);
 

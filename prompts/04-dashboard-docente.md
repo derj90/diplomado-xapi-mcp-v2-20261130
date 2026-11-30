@@ -15,7 +15,7 @@ Construye un tablero docente único sobre la misma base de eventos. No crees tab
 
 1. Tres vistas: Resumen (inicios, respuestas, cierres, finalización y promedio final con denominadores), Participantes por nombre de práctica (lista con intentos y estado) y Ficha individual (detalle de un nombre de práctica: intentos, respuestas, errores, reintentos y corrección).
 2. Lenguaje claro para docentes: sin jerga xAPI en la interfaz, sin porcentajes sin denominador, sin calificar aprendizaje. «Intento», no «estudiante».
-3. Vista pública: si el tablero queda abierto, no muestre identificadores internos y explique que los datos son ficticios. Si se requiere acceso con identidad institucional, dilo como pendiente en vez de inventar un login.
+3. Vista pública: si el tablero queda abierto, no muestre identificadores internos y explique que los datos son ficticios. Si más adelante se usan datos de personas reales, ofrece una protección docente simple (acceso restringido) y explícala en una frase; no inventes un login ni bloquees la prueba con nombres de práctica.
 4. Accesible y legible: contraste, tablas con encabezados, funcionamiento en 320 px, sin depender solo del color.
 5. Prueba: con dos nombres de práctica y tres intentos, muestra el resumen y ambas fichas; verifica que las cifras coincidan con la API.
 
@@ -31,4 +31,4 @@ Tablero con tres vistas funcionales, cifras coincidentes con la API y evidencia 
 - Las cifras del tablero y de la API coinciden exactamente, con denominadores visibles.
 - No hay identificadores internos ni datos personales expuestos.
 - Se puede pasar de grupo a individuo sin adivinar.
-- No se afirma autenticación ni privacidad que no existan.
+- No se afirma autenticación ni privacidad que no existan, y queda dicho que los datos de la prueba son de práctica.

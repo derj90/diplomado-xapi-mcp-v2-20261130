@@ -4,6 +4,11 @@ No copies esta carpeta encima de un proyecto existente: primero usa el orquestad
 
 Instrucciones completas: [guía del agente](../guia/GUIA-AGENTE.md), [adaptación Pages](../guia/ADAPTAR-PAGES.md), [identidad](../guia/IDENTIDAD.md) y [contrato](../guia/CONTRATO-EVENTOS.md).
 
+Esta es la ruta **solo Cloudflare**. Si elegiste Vercel, no uses esta carpeta: ve a [`variantes/vercel/`](../variantes/vercel/README.md).
+
+Los cupos y la fecha de cierre de la demo del autor **no están en esta plantilla**: revisa `wrangler.jsonc`
+y `src/core.mjs`. Por defecto la plantilla no tiene fecha de corte y usa topes de práctica.
+
 ```sh
 npm ci
 npm test

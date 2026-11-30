@@ -16,7 +16,7 @@ export default async function handler(req, res) {
   const responder = (v, s = 200) => json(res, s, v, origin);
 
   if (process.env.ESCRITURA_HASTA && !(Date.now() < Date.parse(process.env.ESCRITURA_HASTA))) {
-    return responder({ error: 'La ventana de escritura del laboratorio terminó' }, 410);
+    return responder({ error: 'La recepción de registros de este proyecto está cerrada (ESCRITURA_HASTA)' }, 410);
   }
   if (!String(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) {
     return responder({ error: 'Se requiere JSON' }, 415);

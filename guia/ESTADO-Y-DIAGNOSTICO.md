@@ -1,12 +1,14 @@
 # Dictamen de revisión y diagnóstico de cambios
 
-**Estado verificado: OPERATIVO DEMO PÚBLICA**, con datos sintéticos. GitHub Pages sirve el objeto completo, un Worker con Durable Object SQLite persiste los eventos y un MCP HTTPS de solo lectura consulta la misma base. No es un LRS conforme, un sistema institucional ni evidencia de uso por estudiantes reales.
+> Este documento describe **la demo del autor**, no tu copia. Los enlaces, topes y fechas que aparecen aquí son de esa demo y no se heredan al replicar el kit.
+
+**Estado verificado: OPERATIVO DEMO PÚBLICA**, con datos sintéticos. GitHub Pages sirve el objeto completo, un Worker con Durable Object SQLite persiste los eventos y un MCP HTTPS de solo lectura consulta la misma base. No es un LRS conforme, ni una plataforma oficial de ninguna organización, ni evidencia de uso por estudiantes reales.
 
 ## Insumos recuperados
 - ZIP exacto conservado fuera del kit como `kit-original.zip`. SHA256 `fc6673cc40432a4814bc7ec30f8f17bcba897babca94b79e98f43f40d3762ded`.
 - Guía completa 26-nov (tres páginas como texto), dos skills previas y HTML Convivencia local.
 - README y Worker del laboratorio del commit indicado; cuatro repos propios revisados selectivamente para reutilizar criterios. No se redistribuyen sus fuentes privadas.
-- Objeto educativo completo «IA e integridad académica» producido por David, recuperado de `~/Downloads/umce-oa-ia-integridad-academica/prototipo` (FICHA, GUION-INTERACTIVO, EVIDENCIAS). Se publica una copia adaptada con su autorización; no se modifica el original.
+- Objeto educativo completo «IA e integridad académica» producido por el autor del kit, conservado en su carpeta local de trabajo (FICHA, GUION-INTERACTIVO, EVIDENCIAS). Se publica una copia adaptada con su autorización; no se modifica el original.
 - TXT adjunto independiente y paquete íntegro E-Virtual/recursos adicionales: **no verificados**. El prompt completo está recuperado de la página 2 de la guía. Ver matriz de continuidad.
 
 ## Qué cambió y por qué
@@ -56,11 +58,11 @@ Logs exactos y manifest en `evidencias/`. Los conteos acumulados cambian con cad
 
 ## Límites y pendientes explícitos
 1. **Conversación real de ChatGPT con el kit nuevo:** no verificada. Inspector/SDK sí; conectar la cuenta autorizada (incluida gratuita con la función) sin descartarla de antemano. Requiere seleccionar el conector y comprobar llamada/JSON.
-2. **Validación disciplinar e institucional del objeto:** pendiente. El objeto es un prototipo demostrativo; no es normativa institucional. Revisar contenido y tono antes de uso con estudiantes reales.
+2. **Revisión del contenido por un especialista:** pendiente. El objeto es un prototipo demostrativo, no una norma. Revisar contenido y tono antes de usarlo con datos de personas reales.
 3. **Permiso de difusión:** se publica la copia adaptada por autorización de David; no se redistribuyen fuentes privadas ni assets con licencia incierta. Ilustraciones uDraw citadas con su licencia.
-4. No se probaron proyectos reales de cada docente, autenticación institucional, consulta individual, LRS pleno, todos los tipos xAPI, carga productiva ni restauración del avance completo en cada UI. La cola persiste envíos, no sustituye el estado propio del recurso.
-5. El tope de 100 eventos y la ventana de escritura son de la demo compartida; no sirven para una clase completa. Cada docente replica su propio proyecto y revisa sus límites.
+4. No se probaron proyectos reales de cada docente, autenticación de personas, consulta individual, LRS pleno, todos los tipos xAPI, carga productiva ni restauración del avance completo en cada UI. La cola persiste envíos, no sustituye el estado propio del recurso.
+5. El tope de 100 eventos y la ventana de escritura son de la demo del autor; no se copian al replicar. Cada docente replica su propio proyecto, configura sus límites y, por defecto, su copia no tiene fecha de corte.
 
-El HTML fuente Convivencia del curso y la copia de esta plantilla tienen SHA256 idéntico `12aadf1dff4c823f743eef963fd1013a8d28f95d0bfa18c088b49f68113a6279`: la integración y entrada se insertan al servir la nueva copia. El objeto de integridad se publica como copia adaptada; el original en `~/Downloads` no se modifica.
+El HTML fuente Convivencia del curso y la copia de esta plantilla tienen SHA256 idéntico `12aadf1dff4c823f743eef963fd1013a8d28f95d0bfa18c088b49f68113a6279`: la integración y entrada se insertan al servir la nueva copia. El objeto de integridad se publica como copia adaptada; el original del autor no se modifica.
 
-**Siguiente acción verificable:** conectar el MCP público en la cuenta de IA autorizada y capturar una llamada real con su JSON; en paralelo, validar el contenido del objeto con el área disciplinar. Responsable de ejecución: agente autorizado; validación disciplinar: David/equipo. No declarar la conexión IA como hecha sin esa captura.
+**Siguiente acción verificable:** conectar el MCP público en la cuenta de IA autorizada y capturar una llamada real con su JSON; en paralelo, validar el contenido del objeto con el área disciplinar. Responsable de ejecución: el agente del participante; revisión de contenido: una persona del equipo. No declarar la conexión IA como hecha sin esa captura.

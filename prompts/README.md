@@ -2,6 +2,8 @@
 
 Instrucciones listas para copiar y pegar en tu agente de desarrollo (Codex, Claude Code, Cursor, Copilot, Gemini u otro). No son un curso aparte: son el mismo procedimiento de [la guía](../GUIA-DE-TRABAJO-DOCENTE.md), dividido por etapas para que no se pierda nada importante.
 
+Es un ejercicio de práctica con nombres inventados. No es un despliegue institucional y no necesita autorizaciones de nadie: el agente avanza con decisiones gratuitas y reversibles y solo se detiene ante un gasto, una acción irreversible o un acceso que no tiene.
+
 ## Orden de lectura del repositorio
 
 1. `README.md` — qué es esto y cómo se duplica.
@@ -25,7 +27,9 @@ No es un bloqueo: el agente puede preparar todo y dejar el último paso (conecta
 - **No inventar datos, resultados, métricas ni contenidos.** Lo que no se haya comprobado se declara pendiente.
 - **No inventar un objeto nuevo** si ya existe tu material: conservar tema, diseño, assets, navegación y stack.
 - **No exponer** nombres reales, RUT, correos, tokens, claves ni datos de estudiantes.
-- **No desplegar, publicar ni contratar servicios** sin autorización explícita de tu parte.
+- **No pedir permiso dos veces por lo mismo.** Si ya elegiste la ruta y la cuenta, el agente ejecuta lo gratuito y reversible y se detiene solo ante un gasto, una acción irreversible o un acceso que no tiene.
+- **Una sola ruta.** Si elegiste Vercel, no se propone Cloudflare, y al revés. No se usa el backend del autor ni se buscan cuentas ajenas.
+- **No heredar la demo.** Las URLs, cupos y fechas de cierre de la demo del autor no se copian a tu copia.
 - **No declarar «publicado», «guardado» o «conectado»** sin una prueba real que lo muestre.
 - **Entregar evidencia**: ruta de archivo, comando ejecutado, salida, URL y resultado esperado.
 

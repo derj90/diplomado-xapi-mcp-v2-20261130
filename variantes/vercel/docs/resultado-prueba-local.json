@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-11-30T20:09:25.968Z",
+  "fecha": "2026-11-30T20:16:53.063Z",
   "variante": "vercel · Vercel Blob privado (archivos de intento)",
   "entorno": "Prueba local: servidor HTTP propio + almacenamiento de archivos que replica el control por ETag. Sin despliegue real ni servicios externos.",
   "total": 28,

@@ -1,14 +1,16 @@
-# Diplomado · objeto educativo + xAPI + MCP
+# Objeto educativo + xAPI + MCP
 
-Plantilla replicable del taller **Módulo 3, Parte C** del Diplomado IA y Tecnologías Digitales (UMCE · UDFV): un recurso educativo publicado que **registra** las acciones de práctica de quien lo usa y un **MCP** que permite consultar esos registros desde tu propio asistente.
+Plantilla replicable para docentes: un recurso educativo publicado que **registra** las acciones de práctica de quien lo usa y un **MCP** que permite consultar esos registros desde tu propio asistente.
 
-Está pensada para que cada docente la **duplique en su propia cuenta**. El ejemplo publicado es del autor del taller: sirve para mirar, no para escribir encima.
+Está pensada para que cada docente la **duplique en su propia cuenta**. El ejemplo publicado es del autor de la plantilla: sirve para mirar, no para escribir encima ni para alojar tu trabajo.
+
+No es un despliegue institucional ni una plataforma de la universidad: es un **prototipo de aprendizaje**. Sirve para entender el circuito completo con datos de práctica y, si más adelante lo necesitas, para adaptarlo a tu propio contexto.
 
 ## Antes de comenzar / ¿Qué haremos hoy?
 
 **Para qué.** Publicar una actividad breve de práctica docente y, al mismo tiempo, poder ver qué
-hizo cada persona: quién entró, qué respondió, qué corrigió y quién terminó. Es la Parte C del
-Módulo 3: pasar de «tengo un recurso» a «tengo un recurso con evidencia de uso».
+hizo cada persona: quién entró, qué respondió, qué corrigió y quién terminó. Es el paso de
+«tengo un recurso» a «tengo un recurso con evidencia de uso».
 
 **Qué lograrás.** Tres enlaces tuyos al terminar:
 
@@ -37,20 +39,45 @@ qué se pregunta y qué se registra.
 registrada». Al final hay cierre. En el tablero aparece esa persona con sus respuestas y su avance.
 Si le pides un resumen a tu asistente, responde con las cifras reales del grupo.
 
-### Elige tu ruta: Cloudflare o Vercel
+### Elige una ruta: Cloudflare o Vercel (y no las mezcles)
 
-| Si tu situación es… | Ruta |
-|---|---|
-| Quieres seguir el ejemplo ya publicado y no tocar nada | **Cloudflare** (lo que ya existe) |
-| Quieres una sola cuenta, sin crear base de datos, con vista previa de cada cambio | **Vercel** ([`variantes/vercel/`](variantes/vercel/README.md)) |
-| Harás varias jornadas al mes con grupos grandes | Revisa «Cuánto alcanza» en la ruta elegida antes de decidir |
+| Si tu situación es… | Ruta | Dónde están las instrucciones |
+|---|---|---|
+| Tienes (o abres) una cuenta de Cloudflare | **Cloudflare**: tu propio Worker + Durable Object | [`plantilla/README.md`](plantilla/README.md) |
+| Tienes (o abres) una cuenta de Vercel | **Vercel**: tu propio proyecto + Vercel Blob privado | [`variantes/vercel/README.md`](variantes/vercel/README.md) |
 
-En palabras simples: **Cloudflare** guarda los registros dentro del propio sitio publicado;
-**Vercel** los guarda en un espacio privado del mismo proyecto. Para quien participa, la
-experiencia es idéntica: mismas 21 pantallas, mismo tablero, mismas reglas.
+**La ruta que elijas es vinculante.** Si dices «tengo Vercel», se trabaja solo con `variantes/vercel/`;
+si dices «tengo Cloudflare», se trabaja solo con `plantilla/`. No se propone una arquitectura mixta,
+no se usa el Worker ni el almacenamiento del autor y no se buscan ni migran cuentas o instancias ajenas.
 
-La versión Cloudflare que ya está en línea **no se modifica** al usar la variante Vercel: son dos
-caminos separados, cada uno con sus propias instrucciones.
+En palabras simples: **Cloudflare** guarda los registros dentro de tu propio Worker;
+**Vercel** los guarda en un espacio privado de tu propio proyecto. Para quien participa, la
+experiencia es idéntica: las mismas pantallas, el mismo tablero, las mismas reglas.
+
+Las dos rutas son caminos separados. Publicar en una **no** modifica la otra ni el ejemplo del autor.
+
+### Esto es práctica, no un trámite institucional
+
+- El ejercicio se hace con un **nombre de práctica** inventado (`Luna`, `Prueba1`). No hace falta
+  decidir si usarás datos reales, ni pedir autorizaciones, ni declarar para qué institución trabajas.
+- Las decisiones del camino son **gratuitas y reversibles**: crear un proyecto, publicar en tu cuenta,
+  borrarlo después. Por eso el agente avanza sin pedir permiso en cada paso.
+- Solo se detiene ante un **gasto**, una acción **irreversible** o un acceso que no tiene.
+- Si más adelante usas datos de personas reales, ahí sí corresponde proteger el acceso. Mientras
+  pruebes con nombres de práctica, no hay datos personales que proteger.
+
+### Qué es la demo y qué es tu copia
+
+| | Demo pública del autor | Tu copia |
+|---|---|---|
+| Para qué | mirar cómo funciona | publicar tu propia actividad |
+| Se escribe en ella | solo el autor | solo tú |
+| Cupos y fechas | los de la demo | los que define **tu** plan |
+| URLs | las del autor | las que devuelve **tu** despliegue |
+
+No copies a tu copia las URLs, los cupos ni las fechas de cierre de la demo: son valores de la demo
+ajena y no describen tu proyecto. Tu copia arranca con valores por defecto razonables y sin fecha de
+corte.
 
 ### Si ya tienes un objeto, y si no lo tienes
 
@@ -89,7 +116,7 @@ Autoidentificación no autentica. Actor estable distinto del UUID de intento. Si
 
 Repositorio ≠ sitio publicado ≠ API ≠ tablero ≠ MCP: son cinco cosas distintas y se configuran en lugares distintos. Pages no ejecuta base de datos; el MCP no guarda una segunda copia.
 
-**El laboratorio del ejemplo es compartido y tiene cupos pequeños.** No hagas que tu clase escriba ahí: cada persona duplica y publica **su** proyecto.
+**La demo del autor es compartida y tiene cupos pequeños.** No hagas que tu grupo escriba ahí: cada persona duplica y publica **su** proyecto. Los cupos y la vigencia de la demo no se heredan: tu copia usa los tuyos.
 
 ## Orden de lectura: README → guía → prompts → skills
 
@@ -136,9 +163,13 @@ desplegada del autor: **no la despliegues encima**.
 - Necesitas **tu** cuenta de GitHub y **tu** cuenta de Cloudflare. No uses la de otra persona ni pidas sus claves.
 - **Nunca** pegues tokens, contraseñas ni claves en el repositorio, en el HTML o en el chat. Este proyecto no las necesita: no hay credenciales en el código ni en el ZIP.
 - No actives planes de pago para completar el ejercicio y no modifiques Workers ajenos.
-- Los datos son **ficticios**. Es un prototipo de demostración: la validación disciplinar e institucional está pendiente y no sustituye una plataforma de curso.
+- Los datos son **ficticios**. Es un prototipo de aprendizaje: la revisión del contenido por un especialista queda a tu cargo y no sustituye una plataforma de curso.
 
 ## Límites y costos
+
+Cada ruta tiene su propio plan gratuito y sus propios topes. Los números están en el README de
+cada ruta (`plantilla/` para Cloudflare, `variantes/vercel/` para Vercel). Verifica siempre el plan
+y las cuotas vigentes en **tu** cuenta: las cifras de la demo no son tuyas.
 
 - Worker, Static Assets y Durable Objects SQLite están disponibles en **Workers Free**. Los límites del plan se aplican: al excederlos la petición falla, no se cobra automáticamente. Verifica plan, cuotas y precios vigentes en tu cuenta.
 - El ejemplo trae topes de aplicación (eventos por día y por proyecto, tamaño de payload, cola de navegador). Son **topes de demostración**, no cuotas de facturación ni promesa de costo cero.
@@ -148,7 +179,7 @@ desplegada del autor: **no la despliegues encima**.
 
 ## Qué NO es
 
-- **No es un LRS conforme.** Guarda statements con estructura xAPI 1.0.3 y un subconjunto de verbos; no implementa la API completa de xAPI, ni perfiles, ni autenticación, ni retención institucional.
+- **No es un LRS conforme.** Guarda statements con estructura xAPI 1.0.3 y un subconjunto de verbos; no implementa la API completa de xAPI, ni perfiles, ni autenticación de personas, ni políticas de retención.
 - **No autentica personas.** El alias de práctica genera un identificador estable; dos personas con el mismo alias se confunden y un hash no garantiza anonimato.
 - **No es seguimiento de estudiantes reales** ni instrumento de calificación.
 - **No es integración con Moodle.** Un SCORM existente sigue en su plataforma; esta capa se suma al costado.
@@ -158,7 +189,7 @@ desplegada del autor: **no la despliegues encima**.
 - Solo se registran acciones cerradas de la actividad: verbo, objeto, opción elegida, resultado y tiempos medidos. No se envían nombres reales, RUT, correos ni texto libre.
 - El alias no viaja a la API; el tablero público muestra agregados y nombres de práctica (alias), y el MCP no expone identificadores en ninguna consulta.
 - No hay datos de estudiantes, registros de QA de terceros ni credenciales versionadas en este repositorio.
-- El contenido del ejemplo es material propio del taller; las ilustraciones provienen de unDraw y respetan su licencia. Este repositorio no declara una licencia nueva: si vas a reutilizar o redistribuir el material, consulta antes con UDFV y con el autor del contenido de origen.
+- El contenido del ejemplo es material propio del autor de la plantilla; las ilustraciones provienen de unDraw y respetan su licencia. Este repositorio no declara una licencia nueva: si vas a reutilizar o redistribuir el material, consulta antes con el autor del contenido de origen.
 
 ## Estado verificado (30-nov-2026)
 
@@ -166,4 +197,4 @@ desplegada del autor: **no la despliegues encima**.
 - Tres herramientas MCP contrastadas con la API y el tablero: **verificada**.
 - Recorrido completo con dos alias y tres intentos en el ejemplo: **verificado**.
 - Conexión efectiva del MCP dentro de una conversación de IA: **verificada por Inspector/cliente MCP**, no como conversación publicada.
-- Validación disciplinar e institucional: **pendiente**.
+- Revisión del contenido por un especialista: **a tu cargo** (no bloquea la práctica con datos ficticios).
