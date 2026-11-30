@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>¿Por qué la IA inventa respuestas?</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="base-v06.css">
+  <link rel="stylesheet" href="direccion.css?v=20261109-scorm">
+  <script src="seguimiento.js?v=20261109-scorm" defer></script>
+  <script src="instrumentacion.js" defer></script>
+  <script src="app.js?v=20261109-scorm" defer></script>
+</head>
+<body>
+  <a class="salto" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="cabecera" role="banner">
+    <div class="marca">
+      <span class="sello" aria-hidden="true">TIC</span>
+      <span class="curso-etiqueta">TIC para Educación Básica, módulo 2</span>
+    </div>
+    <div class="acciones-cabecera">
+      <button type="button" class="btn btn-secundario" id="btn-referencias" aria-haspopup="dialog" aria-expanded="false">
+        Referencias científicas
+      </button>
+      <button type="button" class="btn btn-secundario" id="btn-accesibilidad" aria-expanded="false" aria-controls="ajustes-panel">
+        Accesibilidad
+      </button>
+    </div>
+  </header>
+
+  <aside class="ajustes-panel" id="ajustes-panel" aria-label="Opciones de accesibilidad" hidden>
+    <label class="casilla" for="chk-contraste">
+      <input type="checkbox" id="chk-contraste"> Usar contraste alto
+    </label>
+    <p style="font-size: 0.85rem; color: var(--text-light);">
+      Puedes ampliar con el zoom de tu navegador (Ctrl / Cmd +). Objeto sin audio automático ni límites de tiempo.
+    </p>
+  </aside>
+
+  <div class="contenedor-principal">
+    <aside class="ruta-lateral" aria-label="Recorrido del objeto">
+      <p class="ruta-meta">Objeto autoguiado, 35 a 45 minutos</p>
+      <h2 class="ruta-titulo">¿Por qué la IA inventa respuestas?</h2>
+      
+      <div class="barra-avance-wrap">
+        <div class="barra-avance-etiqueta">
+          <span>Avance general</span>
+          <span id="txt-progreso">Pantalla 1 de 21</span>
+        </div>
+        <progress id="barra-progreso" max="21" value="1">Pantalla 1 de 21</progress>
+      </div>
+
+      <nav aria-label="Partes de la experiencia">
+        <ul class="lista-bloques" id="lista-bloques">
+          <li><a href="#p-0" class="item-bloque" data-pantalla="0" aria-current="true"><span class="icono-bloque">0</span> Apertura</a></li>
+          <li><a href="#p-1" class="item-bloque" data-pantalla="1"><span class="icono-bloque">1</span> 1. Respuesta convincente</a></li>
+          <li><a href="#p-4" class="item-bloque" data-pantalla="4"><span class="icono-bloque">2</span> 2. Mecanismo de generación</a></li>
+          <li><a href="#p-10" class="item-bloque" data-pantalla="10"><span class="icono-bloque">3</span> 3. Datos, sesgos y ausencias</a></li>
+          <li><a href="#p-13" class="item-bloque" data-pantalla="13"><span class="icono-bloque">4</span> 4. Lectura lateral y fuentes</a></li>
+          <li><a href="#p-17" class="item-bloque" data-pantalla="17"><span class="icono-bloque">5</span> 5. Uso y mediación didáctica</a></li>
+          <li><a href="#p-20" class="item-bloque" data-pantalla="20"><span class="icono-bloque">6</span> Cierre</a></li>
+        </ul>
+      </nav>
+      <p style="font-size: 0.8rem; color: var(--text-light); margin-top: auto;">
+        Consulta el estado de guardado sobre el contenido.
+      </p>
+    </aside>
+
+    <main class="area-contenido" id="contenido-principal" tabindex="-1">
+      <div class="estado-guardado" id="estado-guardado" role="status" aria-live="polite">
+        <span class="icono-guardado" aria-hidden="true">●</span> <span id="txt-estado-guardado">Cargando estado...</span>
+      </div>
+
+      <!-- PANTALLAS (0 a 20) -->
+      <div id="contenedor-pantallas" style="width: 100%; display: flex; justify-content: center;"></div>
+
+      <!-- Barra de navegación inferior -->
+      <nav class="barra-navegacion-pantalla" aria-label="Navegación entre pantallas" style="width: 100%; max-width: var(--max-content-width);">
+        <button type="button" class="btn btn-secundario" id="btn-anterior" disabled>
+          Anterior
+        </button>
+        <span id="indicador-paso" style="font-size: 0.875rem; color: var(--text-light); font-weight: 600;">
+          1 / 21
+        </span>
+        <button type="button" class="btn btn-primario" id="btn-siguiente">
+          Siguiente
+        </button>
+      </nav>
+    </main>
+  </div>
+
+  <!-- Modal Accesible de Referencias Científicas -->
+  <div class="modal-telon" id="modal-referencias" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-caja">
+      <div class="modal-cabecera">
+        <h3 id="modal-titulo" style="font-size: 1.15rem; font-weight: 700; color: var(--primary);">
+          Dossier Académico: Fuentes de Evidencia (2020–2026)
+        </h3>
+        <button type="button" class="modal-cierre" id="btn-cerrar-modal" aria-label="Cerrar modal">×</button>
+      </div>
+      <div class="modal-cuerpo" id="modal-cuerpo-referencias">
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.95rem;">
+          Evidencias técnicas, empíricas y marcos institucionales que sustentan este objeto de aprendizaje. Puedes acceder directamente a cada publicación original mediante su enlace DOI o repositorio oficial:
+        </p>
+
+        <ul class="lista-referencias-modal" role="list">
+          <!-- E01 -->
+          <li class="item-referencia" id="ref-e01" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E01</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Estudio empírico · Caso de aula</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Powell, W., y Courchesne, S. (2024).</strong> Opportunities and risks involved in using ChatGPT to create first grade science lesson plans. <em>PLOS ONE</em>, 19(6), e0305337.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Fundamenta el caso del libro inventado de evolución atribuido a Mary Kay Carson para 1° básico (Apartado 1).
+            </p>
+            <a href="https://doi.org/10.1371/journal.pone.0305337" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Ver artículo completo en PLOS ONE (DOI: 10.1371/journal.pone.0305337) ↗
+            </a>
+          </li>
+
+          <!-- E02 -->
+          <li class="item-referencia" id="ref-e02" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E02</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Investigación técnica · Modelos de lenguaje</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Brown, T. B., et al. (2020).</strong> Language Models are Few-Shot Learners. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 33, 1877–1901.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Explica la base del mecanismo generativo autorregresivo y la predicción secuencial de tokens por probabilidad contextual (Apartado 2).
+            </p>
+            <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Ver preprint y actas en arXiv / NeurIPS (arXiv:2005.14165) ↗
+            </a>
+          </li>
+
+          <!-- E03 -->
+          <li class="item-referencia" id="ref-e03" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E03</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Investigación técnica · Alineación y RLHF</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Ouyang, L., et al. (2022).</strong> Training language models to follow instructions with human feedback. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 35, 27730–27744.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Explica por qué el ajuste con retroalimentación humana prioriza respuestas serviciales y fluidas sin garantizar verdad objetiva (Apartado 2).
+            </p>
+            <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Ver artículo en arXiv / NeurIPS (arXiv:2203.02155) ↗
+            </a>
+          </li>
+
+          <!-- E04 -->
+          <li class="item-referencia" id="ref-e04" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E04</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Investigación técnica · Recuperación externa (RAG)</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Lewis, P., et al. (2020).</strong> Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 33, 9459–9474.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Distingue el conocimiento intrínseco de los parámetros del modelo de la información externa consultada dinámicamente mediante búsqueda (Apartado 2).
+            </p>
+            <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Ver artículo en arXiv / NeurIPS (arXiv:2005.11401) ↗
+            </a>
+          </li>
+
+          <!-- E05 -->
+          <li class="item-referencia" id="ref-e05" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E05</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Auditoría empírica · Verificabilidad</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Liu, N. F., Zhang, T., y Liang, P. (2023).</strong> Evaluating Verifiability in Generative Search Engines. <em>Findings of the Association for Computational Linguistics: EMNLP 2023</em>, 7001–7025.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Demuestra que citas y enlaces reales en buscadores generativos no siempre respaldan la afirmación específica que acompañan (Apartados 2 y 4).
+            </p>
+            <a href="https://aclanthology.org/2023.findings-emnlp.467/" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Ver publicación en ACL Anthology (EMNLP 2023) ↗
+            </a>
+          </li>
+
+          <!-- E06 -->
+          <li class="item-referencia" id="ref-e06" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E06</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Estudio empírico · Referencias bibliográficas</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Walters, W. H., y Wilder, E. I. (2023).</strong> Fabrication and errors in the bibliographic citations generated by ChatGPT. <em>Scientific Reports</em>, 13, 14045.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Permite separar dos problemas distintos: citas totalmente fabricadas frente a obras reales citadas con autores o años erróneos (Apartados 1 y 3).
+            </p>
+            <a href="https://doi.org/10.1038/s41598-023-41032-5" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Ver artículo en Nature Scientific Reports (DOI: 10.1038/s41598-023-41032-5) ↗
+            </a>
+          </li>
+
+          <!-- E07 -->
+          <li class="item-referencia" id="ref-e07" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E07</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Estudio empírico · Sesgo cultural</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Naous, T., Ryan, M. J., Ritter, A., y Xu, W. (2024).</strong> Having Beer after Prayer? Measuring Cultural Bias in Large Language Models. <em>Proceedings of ACL 2024</em>, 62(1), 16366–16393.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Aporta evidencia cuantitativa sobre asimetrías culturales y generalizaciones no representativas en modelos de lenguaje (Apartado 3).
+            </p>
+            <a href="https://aclanthology.org/2024.acl-long.862/" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Ver publicación en ACL Anthology (ACL 2024) ↗
+            </a>
+          </li>
+
+          <!-- E08 -->
+          <li class="item-referencia" id="ref-e08" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E08</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Marco conceptual · Ética y datos de escala</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Bender, E. M., Gebru, T., McMillan-Major, A., y Shmitchell, S. (2021).</strong> On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? <em>Proceedings of FAccT 2021</em>, 610–623.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Analiza por qué un volumen masivo de datos web no asegura diversidad y suele sobre-representar puntos de vista dominantes (Apartado 3).
+            </p>
+            <a href="https://doi.org/10.1145/3442188.3445922" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Ver artículo en ACM Digital Library (DOI: 10.1145/3442188.3445922) ↗
+            </a>
+          </li>
+
+          <!-- E09 -->
+          <li class="item-referencia" id="ref-e09" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E09</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Estudio de expertos · Lectura lateral</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Wineburg, S., y McGrew, S. (2019).</strong> Lateral Reading and the Nature of Expertise: Reading Less and Learning More When Evaluating Digital Information. <em>Teachers College Record</em>, 121(11), 1–40.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Fundamenta la técnica de contrastar afirmaciones abriendo pestañas externas en lugar de confiar en la apariencia del propio texto (Apartado 4).
+            </p>
+            <a href="https://doi.org/10.1177/016146811912101102" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Ver artículo en SAGE Journals (DOI: 10.1177/016146811912101102) ↗
+            </a>
+          </li>
+
+          <!-- E10 -->
+          <li class="item-referencia" id="ref-e10" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E10</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Intervención educativa · Verificación web</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>McGrew, S., Smith, M., Breakstone, J., Ortega, T., y Wineburg, S. (2019).</strong> Improving university students’ web savvy: An intervention study. <em>British Journal of Educational Psychology</em>, 89(3), 485–500.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Evidencia empírica de que las habilidades de lectura lateral pueden enseñarse y aprenderse explícitamente en la educación superior (Apartado 4).
+            </p>
+            <a href="https://doi.org/10.1111/bjep.12279" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Ver artículo en Wiley Online Library (DOI: 10.1111/bjep.12279) ↗
+            </a>
+          </li>
+
+          <!-- E11 -->
+          <li class="item-referencia" id="ref-e11" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E11</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Estudio en formación docente chilena</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Núñez-Valdés, K. P., Sepulveda-Irribarra, C. A., Villegas-Dianta, C. A., y Castillo-Paredes, A. J. (2025).</strong> Inteligencia artificial y formación docente: análisis de las percepciones estudiantiles. <em>Formación Universitaria</em>, 18(4), 1–12.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Contextualiza la necesidad de pasar del autoinforme declarativo a una práctica sistemática y guiada de verificación (Apartado 4).
+            </p>
+            <a href="https://doi.org/10.4067/S0718-50062025000400001" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Ver texto completo en SciELO Chile (DOI: 10.4067/S0718-50062025000400001) ↗
+            </a>
+          </li>
+
+          <!-- E12 -->
+          <li class="item-referencia" id="ref-e12" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E12</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Investigación experimental · Retroalimentación formativa</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Butler, A. C., Godbole, N., y Marsh, E. J. (2013).</strong> Explanation Feedback Is Better Than Correct Answer Feedback for Promoting Transfer of Learning. <em>Journal of Educational Psychology</em>, 105(2), 290–298.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Sustenta pedagógicamente por qué los 5 desafíos entregan retroalimentación explicativa adaptada a cada opción elegida (Desafíos 1 a 5).
+            </p>
+            <a href="https://doi.org/10.1037/a0031026" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Ver artículo en APA PsycNet (DOI: 10.1037/a0031026) ↗
+            </a>
+          </li>
+
+          <!-- E13 -->
+          <li class="item-referencia" id="ref-e13" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E13</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Orientación internacional · UNESCO</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Miao, F., y Holmes, W. (2024).</strong> <em>Guía para el uso de IA generativa en educación e investigación</em>. Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO).
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Marco de referencia sobre agencia humana, validación ética y adecuación por edad en la integración de IA educativa (Apartado 5).
+            </p>
+            <a href="https://unesdoc.unesco.org/ark:/48223/pf0000386693_spa" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Descargar documento oficial en UNESCO UNESDOC ↗
+            </a>
+          </li>
+
+          <!-- E14 -->
+          <li class="item-referencia" id="ref-e14" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E14</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Orientación nacional · Ministerio de Educación de Chile</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Centro de Innovación Mineduc (2025).</strong> <em>PotencIA el aprendizaje: Preguntas para la reflexión y práctica de la Inteligencia Artificial generativa en contextos educativos</em>. Mineduc Chile.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Orientaciones situadas en el sistema escolar chileno sobre transparencia, privacidad y decisiones pedagógicas con IA (Apartado 5).
+            </p>
+            <a href="https://ciudadaniadigital.mineduc.cl/wp-content/uploads/2025/03/PotencIA-el-aprendizaje-IA-en-educacion.pdf" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Descargar la guía en PDF (Ciudadanía Digital, Mineduc) ↗
+            </a>
+          </li>
+
+          <!-- E15 -->
+          <li class="item-referencia" id="ref-e15" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E15</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Marco de competencias docentes · UNESCO</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Miao, F., y Cukurova, M. (2024).</strong> <em>AI competency framework for teachers</em>. UNESCO Publishing.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Estructura las competencias docentes necesarias: fundamentos tecnológicos, criterio ético y mediación pedagógica (Apartado 5).
+            </p>
+            <a href="https://unesdoc.unesco.org/ark:/48223/pf0000391104" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Descargar marco de competencias en UNESCO UNESDOC ↗
+            </a>
+          </li>
+
+          <!-- E16 -->
+          <li class="item-referencia" id="ref-e16" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E16</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Investigación científica 2026 · Incentivos y alucinación</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Kalai, A. T., Nachum, O., Vempala, S. S., y Zhang, E. (2026).</strong> Evaluating large language models for accuracy incentivizes hallucinations. <em>Nature</em>, 653, 1047–1051.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Demuestra matemáticamente que premiar a los modelos solo por acertar sin penalizar el error fomenta conjeturar en vez de declarar abstención ("no sé") (Apartado 2).
+            </p>
+            <a href="https://doi.org/10.1038/s41586-026-10549-w" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Ver artículo en Nature (DOI: 10.1038/s41586-026-10549-w) ↗
+            </a>
+          </li>
+
+          <!-- E17 -->
+          <li class="item-referencia" id="ref-e17" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E17</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Benchmark 2026 · Diagnóstico desacoplado PRISM</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Wu, Y., et al. (2026).</strong> PRISM: Probing Reasoning, Instruction, and Source Memory in LLM Hallucinations. <em>Proceedings of ACL 2026</em>, 1, 33619–33656.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Evidencia que mayor capacidad de razonamiento o seguimiento de instrucciones no resuelve por sí sola las invenciones de fuentes o hechos (Apartado 2).
+            </p>
+            <a href="https://aclanthology.org/2026.acl-long.1551/" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Ver publicación en ACL Anthology (ACL 2026) ↗
+            </a>
+          </li>
+
+          <!-- E18 -->
+          <li class="item-referencia" id="ref-e18" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E18</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Investigación 2026 · Factualidad vs Fidelidad (FRANQ)</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Fadeeva, E., et al. (2026).</strong> Faithfulness-Aware Uncertainty Quantification for Fact-Checking the Output of Retrieval-Augmented Generation. <em>Findings of ACL 2026</em>, 6814–6836.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Establece la distinción técnica entre fidelidad (si la respuesta refleja el texto encontrado) y factualidad (si ese texto es verídico en la realidad) (Apartados 2 y 4).
+            </p>
+            <a href="https://aclanthology.org/2026.findings-acl.338/" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Ver publicación en ACL Anthology (Findings of ACL 2026) ↗
+            </a>
+          </li>
+
+          <!-- E19 -->
+          <li class="item-referencia" id="ref-e19" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref">E19</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Investigación multimodal 2026 · DocHallu</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>Hwang, T., Heo, I., Lee, S. J., y Jung, S. (2026).</strong> Perceptual Hallucination in Vision–Language Models: Definition, Analysis and Verification. <em>Findings of ACL 2026</em>, 24710–24725.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Advierte sobre alucinaciones perceptuales en modelos que leen imágenes, fotografías o guías escolares con texto borroso o dañado (Apartado 2).
+            </p>
+            <a href="https://aclanthology.org/2026.findings-acl.1237/" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Ver publicación en ACL Anthology (Findings of ACL 2026) ↗
+            </a>
+          </li>
+
+          <!-- WCAG 2.1 AA -->
+          <li class="item-referencia" id="ref-wcag" tabindex="-1">
+            <div class="cabecera-ref">
+              <span class="badge-ref" style="background: var(--text-muted);">Estándar</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Accesibilidad Web Universal</span>
+            </div>
+            <p style="margin: 0; font-size: 0.925rem;">
+              <strong>World Wide Web Consortium — W3C (2022).</strong> <em>Web Content Accessibility Guidelines (WCAG) 2.1</em>. Recomendación oficial W3C.
+            </p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              <strong>Rol en el objeto:</strong> Norma técnica aplicada en este recurso para contraste 4.5:1, navegación por teclado, foco visible, aria y respeto a movimiento reducido.
+            </p>
+            <a href="https://www.w3.org/TR/WCAG21/" target="_blank" rel="noopener noreferrer" class="enlace-doi">
+              Consultar estándar en W3C (WCAG 2.1) ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

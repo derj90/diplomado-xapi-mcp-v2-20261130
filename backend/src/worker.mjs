@@ -2,12 +2,13 @@ import {DurableObject} from 'cloudflare:workers';
 import {McpServer} from '@modelcontextprotocol/server';
 import {createMcpHandler} from 'agents/mcp/server';
 import {z} from 'zod';
-import {init,record,summary,breakdown,questionStatistics,effectiveLimits} from './core.mjs';
+import {init,record,summary,breakdown,questionStatistics,participants,participantDetail,effectiveLimits} from './core.mjs';
 import {activity,projects} from './activity.mjs';
 export class EventStore extends DurableObject {
  constructor(ctx,env){super(ctx,env);this.cap=env.LAB_MAX_EVENTS;this.caps={};try{if(env.LAB_PROJECT_LIMITS)this.caps=JSON.parse(env.LAB_PROJECT_LIMITS)}catch{this.cap=0}const sql=ctx.storage.sql;this.db={exec:s=>sql.exec(s),all:(s,...a)=>sql.exec(s,...a).toArray(),run:(s,...a)=>sql.exec(s,...a)};init(this.db)}
  record(b,origin,project){return this.ctx.storage.transactionSync(()=>record(this.db,b,origin,effectiveLimits(projects[project],Object.hasOwn(this.caps,project)?this.caps[project]:this.cap)));}
- read(kind,project){const readers={summary,breakdown,questions:questionStatistics};return readers[kind](this.db,projects[project]);}
+ read(kind,project){const readers={summary,breakdown,questions:questionStatistics,participants};return readers[kind](this.db,projects[project]);}
+ readParticipant(project,pid){return participantDetail(this.db,projects[project],pid);}
 }
 const json=(v,status=200,corsOrigin=null)=>Response.json(v,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff',...(corsOrigin?{'access-control-allow-origin':corsOrigin,'vary':'Origin'}:{})}});
 // Supresión básica por isolate, sin guardar IPs. No es tope global ni garantía de gasto.
@@ -46,6 +47,8 @@ export default {async fetch(req,env,ctx){
  if(req.method==='GET'&&u.pathname==='/api/summary')return json(await store.read('summary',project));
  if(req.method==='GET'&&u.pathname==='/api/breakdown')return json(await store.read('breakdown',project));
  if(req.method==='GET'&&u.pathname==='/api/questions')return json(await store.read('questions',project));
+ if(req.method==='GET'&&u.pathname==='/api/participants')return json(await store.read('participants',project));
+ if(req.method==='GET'&&u.pathname==='/api/participant'){const pid=String(u.searchParams.get('pid')||'');if(!/^[a-f0-9]{12}$/.test(pid))return json({error:'Participante no disponible'},404);const d=await store.readParticipant(project,pid);return d?json(d):json({error:'Participante no disponible'},404);}
  if(u.pathname==='/api/event'){
   if(req.method!=='POST')return json({error:'Usa POST'},405);
   if(!origin||!allowed)return json({error:'Origen no permitido'},403);
@@ -60,6 +63,11 @@ export default {async fetch(req,env,ctx){
    const asset=await env.ASSETS.fetch(new Request(new URL('/integridad/index.html',req.url),req));
    return new Response(asset.body,{status:asset.status,headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','x-frame-options':'DENY','referrer-policy':'no-referrer','content-security-policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"}});
   }
+  if(u.pathname==='/ia-inventa'||u.pathname==='/ia-inventa/'||u.pathname==='/ia-inventa/index.html'){
+   const asset=await env.ASSETS.fetch(new Request(new URL('/ia-inventa/index.html',req.url),req));
+   return new Response(asset.body,{status:asset.status,headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','x-frame-options':'DENY','referrer-policy':'no-referrer','content-security-policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"}});
+  }
+  if(u.pathname==='/ia-inventa/resultados')return env.ASSETS.fetch(new Request(new URL('/resultados.html',req.url),req));
   if(u.pathname==='/resultados')return env.ASSETS.fetch(new Request(new URL('/resultados.html',req.url),req));
   if(u.pathname==='/convivencia.html'){
    const asset=await env.ASSETS.fetch(req),html=(await asset.text()).replace('<head>','<head>\n<script src="/adapter.js?v=3" data-project="convivencia-v2"></script>');

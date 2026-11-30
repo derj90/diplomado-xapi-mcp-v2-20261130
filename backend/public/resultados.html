@@ -1,1 +1,268 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resultados de práctica</title><link rel="stylesheet" href="/style.css"><script src="/results.js" defer></script></head><body><main><h1>Resultados de práctica</h1><p>Solo datos sintéticos, sin autenticación. Son intentos y códigos de práctica, no personas verificadas. Un error puede orientar una mejora; no es un diagnóstico de aprendizaje.</p><label>Proyecto <select id="project"><option value="integridad-ia-v2">IA e integridad académica · objeto completo</option><option value="evidencia-digital-v2">Objeto mínimo</option><option value="convivencia-v2">Convivencia adaptada</option></select></label><button id="refresh">Actualizar datos</button><p id="status" role="status"></p><section><h2>Resumen del proyecto</h2><dl id="human-summary"></dl></section><section><h2>Decisiones y reintentos</h2><div id="human-questions"></div></section><section><h2>Registros por tipo de acción</h2><dl id="human-events"></dl><p>Vista agregada de los registros guardados en SQLite. No publica códigos ni historiales individuales.</p></section><details><summary>Ver datos JSON para contrastar con el MCP</summary><h2>Resumen JSON</h2><pre id="summary"></pre><h2>Eventos JSON</h2><pre id="breakdown"></pre><h2>Decisiones JSON</h2><pre id="questions"></pre></details><p id="mcp"></p><p>El laboratorio compartido tiene cupo limitado. Observa estos datos y realiza pruebas extensas en tu propio proyecto.</p><a href="/">Volver al objeto mínimo</a></main></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablero de seguimiento · laboratorio docente</title>
+<meta name="description" content="Tablero para docentes: quiénes participaron, quiénes terminaron y qué respondieron en la actividad. No certifica aprendizaje.">
+<link rel="stylesheet" href="/style.css">
+<script src="/etiquetas-objeto.js" defer></script>
+<script src="/etiquetas-ia.js" defer></script>
+<script src="/results.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<main id="principal">
+
+  <header class="cabecera">
+    <p class="marca-sup">Laboratorio docente · Diplomado IA y Tecnologías Digitales</p>
+    <h1 id="titulo-objeto">Tablero de seguimiento</h1>
+    <p class="objetivo" id="objetivo-objeto">Cargando la descripción de la actividad…</p>
+
+    <div class="barra-controles">
+      <div class="campo">
+        <label for="project">Actividad</label>
+        <select id="project">
+          <option value="ia-inventa-v1">¿Por qué la IA inventa respuestas? · Training the Teacher</option>
+          <option value="integridad-v3">IA e integridad académica · grupo en curso</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="refresh">Actualizar</label>
+        <button id="refresh" type="button" class="sec">Actualizar datos</button>
+      </div>
+    </div>
+
+    <p class="estado-linea">
+      <span id="pastilla-estado" class="pastilla vacio">Cargando</span>
+      <span>Datos actualizados: <strong id="fecha-datos">—</strong></span>
+    </p>
+  </header>
+
+  <p class="aviso" id="aviso-base">
+    <strong>Nombres de práctica visibles.</strong> Cada estudiante entra con un nombre o alias; ese nombre aparece aquí junto a su recorrido.
+    Pide usar un nombre ficticio, nunca el nombre real, RUT ni correo. Dos personas pueden elegir el mismo nombre, así que el tablero no confirma identidades.
+    Los registros ayudan a conversar sobre la clase, pero no certifican aprendizaje.
+  </p>
+
+  <div id="zona-estado" aria-live="polite">
+    <section class="seccion">
+      <div class="estado-panel" id="panel-cargando">
+        <h3>Cargando el tablero…</h3>
+        <p>Preparando el resumen de la actividad.</p>
+        <div class="esqueleto" aria-hidden="true"><div></div><div></div><div></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="contenido" hidden>
+
+    <nav class="tabs" role="tablist" aria-label="Vistas del tablero">
+      <button type="button" role="tab" id="tabbtn-resumen" data-tab="resumen" aria-controls="panel-resumen" aria-selected="true">Resumen del grupo</button>
+      <button type="button" role="tab" id="tabbtn-participantes" data-tab="participantes" aria-controls="panel-participantes" aria-selected="false" tabindex="-1">Estudiantes <span id="cuenta-participantes"></span></button>
+    </nav>
+
+    <div id="panel-resumen" role="tabpanel" aria-labelledby="tabbtn-resumen" tabindex="0">
+
+    <!-- 1. Lo esencial -->
+    <section class="seccion" aria-labelledby="t-kpis">
+      <header>
+        <h2 id="t-kpis">¿Quiénes participaron y quiénes terminaron?</h2>
+        <p id="kpi-alcance"></p>
+      </header>
+      <p class="pregunta-guia">Lo primero que un docente necesita saber: cuántos estudiantes comenzaron, cuántos llegaron al final y cómo les fue.</p>
+      <div class="kpis">
+        <article class="kpi">
+          <p class="rotulo">Estudiantes que comenzaron</p>
+          <p class="valor" id="k-participantes">—</p>
+          <p class="detalle" id="k-participantes-det">—</p>
+        </article>
+        <article class="kpi">
+          <p class="rotulo">Estudiantes que finalizaron</p>
+          <p class="valor"><span id="k-completados">—</span> <small>de <span id="k-iniciados">—</span> que comenzaron</small></p>
+          <p class="detalle" id="k-intentos-det">—</p>
+        </article>
+        <article class="kpi destacado">
+          <p class="rotulo">Porcentaje que terminó</p>
+          <p class="valor" id="k-finalizacion">—</p>
+          <p class="detalle" id="k-finalizacion-det">—</p>
+        </article>
+        <article class="kpi destacado">
+          <p class="rotulo">Primera respuesta correcta</p>
+          <p class="valor" id="k-primer-acierto">—</p>
+          <p class="detalle" id="k-primer-acierto-det">—</p>
+        </article>
+        <article class="kpi">
+          <p class="rotulo">Resultado final promedio</p>
+          <p class="valor" id="k-puntaje">—</p>
+          <p class="detalle" id="k-puntaje-det">—</p>
+        </article>
+      </div>
+      <p class="nota">La <strong>primera respuesta correcta</strong> y el <strong>resultado final</strong> se muestran por separado:
+        uno cuenta la primera elección de cada desafío; el otro, el resultado al terminar. No son una nota y no conviene mezclarlos.</p>
+    </section>
+
+    <!-- 2. Avance -->
+    <section class="seccion" aria-labelledby="t-avance">
+      <header>
+        <h2 id="t-avance">¿Hasta dónde llegó el grupo?</h2>
+        <p id="avance-resumen"></p>
+      </header>
+      <p class="pregunta-guia">Cuántos estudiantes comenzaron, cuántos respondieron al menos una pregunta y cuántos llegaron al final.</p>
+      <div class="embudo" id="embudo"></div>
+      <div class="leyenda">
+        <span><i style="background:var(--marca)"></i> Comenzaron</span>
+        <span><i style="background:#4b7fb5"></i> Respondieron al menos una pregunta</span>
+        <span><i style="background:var(--ok)"></i> Terminaron</span>
+      </div>
+    </section>
+
+    <!-- 3. Dificultades -->
+    <section class="seccion" aria-labelledby="t-dificultades">
+      <header>
+        <h2 id="t-dificultades">¿En qué preguntas necesitaron ayuda?</h2>
+        <p>Qué desafíos acertaron al primer intento</p>
+      </header>
+      <p class="pregunta-guia">Porcentaje de estudiantes que eligió la respuesta correcta en su <em>primera</em> respuesta a cada desafío. Los autocotejos no se puntúan y no aparecen aquí.</p>
+      <ul class="barras" id="barras-preguntas"></ul>
+      <p class="leyenda">
+        <span><i style="background:var(--ok)"></i> 70 % o más acertó al inicio</span>
+        <span><i style="background:#a36100"></i> Entre 40 % y 69 %</span>
+        <span><i style="background:var(--mal)"></i> Menos de 40 %</span>
+        <span><i style="background:repeating-linear-gradient(135deg,#d7dee6 0 6px,#e8edf3 6px 12px)"></i> Sin respuestas todavía</span>
+      </p>
+    </section>
+
+    <!-- 4. Tabla -->
+    <section class="seccion" aria-labelledby="t-tabla">
+      <header>
+        <h2 id="t-tabla">¿Qué respondieron en cada pregunta?</h2>
+        <p id="tabla-resumen"></p>
+      </header>
+      <div class="campo" style="max-width:320px;margin-bottom:12px">
+        <label for="filtro-tipo">Mostrar</label>
+        <select id="filtro-tipo">
+          <option value="todas">Todas las preguntas</option>
+          <option value="evaluable">Solo desafíos evaluables</option>
+          <option value="diagnostica">Solo preguntas diagnósticas</option>
+          <option value="autocotejo">Solo autocotejos</option>
+        </select>
+      </div>
+      <div class="tabla-envoltura">
+        <table id="tabla-preguntas">
+          <caption>«Corrigieron tras un error» cuenta a quienes eligieron mal al principio y después llegaron a la respuesta correcta.</caption>
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" data-orden="label">Pregunta <span aria-hidden="true">↕</span></button></th>
+              <th scope="col">Tipo</th>
+              <th scope="col" class="num"><button type="button" data-orden="answers">Respuestas ↕</button></th>
+              <th scope="col" class="num"><button type="button" data-orden="attempts">Estudiantes ↕</button></th>
+              <th scope="col" class="num"><button type="button" data-orden="first">Primera correcta ↕</button></th>
+              <th scope="col" class="num"><button type="button" data-orden="retries">Reintentaron ↕</button></th>
+              <th scope="col" class="num"><button type="button" data-orden="corrected">Corrigieron ↕</button></th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-preguntas"></tbody>
+        </table>
+      </div>
+      <p class="nota" id="nota-tabla"></p>
+    </section>
+
+    <!-- 5. Contenidos explorados -->
+    <section class="seccion" aria-labelledby="t-contenidos">
+      <header>
+        <h2 id="t-contenidos">¿Qué pantallas vieron y qué apoyos abrieron?</h2>
+        <p>Contenido recorrido y retroalimentación consultada</p>
+      </header>
+      <p class="pregunta-guia">Que una pantalla se haya mostrado no significa que se haya leído. Abrir una ayuda indica que se buscó apoyo, no que se domine el tema.</p>
+      <h3 style="margin:8px 0 10px">Pantallas de la actividad</h3>
+      <ul class="barras" id="barras-pantallas"></ul>
+      <h3 style="margin:20px 0 10px">Apoyos y retroalimentación abiertos</h3>
+      <ul class="barras" id="barras-ayudas"></ul>
+      <p class="nota" id="nota-contenidos"></p>
+    </section>
+
+    <!-- 6. Hallazgos -->
+    <section class="seccion" aria-labelledby="t-hallazgos">
+      <header>
+        <h2 id="t-hallazgos">¿Qué conviene conversar con el grupo?</h2>
+        <p>Señales para la clase</p>
+      </header>
+      <p class="pregunta-guia">Cada frase indica en cuántos casos se basa. Con pocos casos conviene observar más antes de sacar conclusiones sobre el grupo.</p>
+      <ul class="hallazgos" id="hallazgos"></ul>
+      <p class="nota-fuerte">Este resumen describe respuestas y recorridos; no diagnostica aprendizaje ni explica sus causas. Para interpretar pedagógicamente, suma la producción propia, la observación y la conversación con el grupo.</p>
+    </section>
+
+    <!-- 7. Acciones -->
+    <section class="seccion" aria-labelledby="t-acciones">
+      <header>
+        <h2 id="t-acciones">Resumen de la actividad</h2>
+        <p id="acciones-total"></p>
+      </header>
+      <p class="pregunta-guia">Qué hicieron las y los estudiantes mientras recorrían la actividad.</p>
+      <ul class="grupo-acciones" id="grupo-acciones"></ul>
+      <details>
+        <summary>Detalle técnico para quien administra la actividad</summary>
+        <div class="contenido">
+          <p class="nota">Conteos por pantalla, pregunta o apoyo. Esta información sirve para revisar el funcionamiento de la actividad, no para evaluar a una persona.</p>
+          <div class="tabla-envoltura">
+            <table id="tabla-items">
+              <caption>Registros de la actividad.</caption>
+              <thead><tr><th scope="col">Código</th><th scope="col">Nombre en la actividad</th><th scope="col">Tipo</th><th scope="col" class="num">Veces</th><th scope="col">Desglose</th></tr></thead>
+              <tbody id="cuerpo-items"></tbody>
+            </table>
+          </div>
+          <p class="nota" id="mcp"></p>
+        </div>
+      </details>
+    </section>
+
+    </div><!-- /panel-resumen -->
+
+    <div id="panel-participantes" role="tabpanel" aria-labelledby="tabbtn-participantes" tabindex="0" hidden>
+      <section class="seccion" aria-labelledby="t-participantes">
+        <header>
+          <h2 id="t-participantes">Estudiantes</h2>
+          <p id="participantes-resumen"></p>
+        </header>
+        <p class="pregunta-guia">¿Quién necesita acompañamiento? El nombre es el que cada persona escribió al entrar. Ábrelo para ver qué respondió.</p>
+        <div class="campo" style="max-width:340px;margin-bottom:12px">
+          <label for="buscar-participante">Buscar por nombre de práctica</label>
+          <input id="buscar-participante" type="search" placeholder="Ej.: Luna" autocomplete="off" style="min-height:44px;padding:7px 10px;border:2px solid var(--borde);border-radius:8px">
+        </div>
+        <div class="tabla-envoltura">
+          <table id="tabla-participantes">
+            <caption>Un mismo nombre puede corresponder a dos personas distintas: el tablero no confirma identidades.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Nombre de práctica</th>
+                <th scope="col" class="num">Recorridos</th>
+                <th scope="col">Estado</th>
+                <th scope="col" class="num">Avance del último recorrido</th>
+                <th scope="col" class="num">Resultado del último recorrido</th>
+                <th scope="col">Última actividad</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-participantes"></tbody>
+          </table>
+        </div>
+        <p class="nota">El avance cuenta las preguntas respondidas en el último recorrido. El resultado solo aparece si ese recorrido llegó al final; no es una nota.</p>
+      </section>
+    </div>
+
+    <div id="panel-ficha" role="tabpanel" aria-labelledby="tabbtn-participantes" tabindex="0" hidden></div>
+
+    <!-- Pie -->
+    <section class="seccion" aria-labelledby="t-pie">
+      <h2 id="t-pie" style="font-size:1rem">Sobre estos datos</h2>
+      <div class="pie">
+        <p>Los nombres de práctica son visibles con el aviso previo. No se publican correos, RUT ni datos de contacto. Los registros orientan la conversación pedagógica, pero no certifican aprendizaje.</p>
+        <p>El tablero es parte de una demostración de laboratorio con cupo y vigencia limitados.</p>
+        <p><a href="/ia-inventa/">Abrir «¿Por qué la IA inventa respuestas?»</a> · <a href="/ia-inventa/resultados">Tablero de esta actividad</a> · <a href="/resultados?project=integridad-v3">IA e integridad académica</a></p>
+      </div>
+    </section>
+  </div>
+
+</main>
+</body>
+</html>

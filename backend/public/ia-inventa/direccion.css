@@ -1,0 +1,128 @@
+/* Dirección elegida (v0.7): probable no es verdadero.
+   Referente: los gráficos de probabilidad con que se explica cómo elige palabras un modelo.
+   Decisión memorable: títulos grandes en grotesca condensada y barras de probabilidad como lenguaje visual del objeto. */
+:root {
+  --bg-app: #f3f3f1;
+  --bg-card: #ffffff;
+  --bg-card-subtle: #f5f7fa;
+  --text-main: #1d2128;
+  --text-muted: #424852;
+  --text-light: #565d68;
+  --border: #d3d8df;
+  --border-focus: #16181d;
+  --primary: #16181d;
+  --primary-hover: #2c3038;
+  --primary-contrast: #ffffff;
+  --accent: #c2410c;
+  --accent-light: #fdeee6;
+  --success: #1f6b45; --success-bg: #e5f2eb; --success-border: #a4cfb6;
+  --warning: #7d5100; --warning-bg: #fff2d6; --warning-border: #eccf8f;
+  --error: #b02a37; --error-bg: #fbe6e8; --error-border: #ecb1b7;
+  --parte-propuesta: #3b5bdb; --parte-propuesta-bg: #e5eafb;
+  --parte-dato: #b37a00; --parte-dato-bg: #ffe6a6; --parte-dato-num: #7d5100;
+  --parte-suposicion: #0f7676; --parte-suposicion-bg: #dcf1f0;
+  --barra: #6b7280; --barra-elegida: #c2410c; --barra-fondo: #e6e9ee;
+  --svg-trazo: #9aa3b0; --svg-linea: #d3d8df;
+  --radius-sm: 2px; --radius-md: 2px; --radius-lg: 2px;
+  --shadow-sm: none; --shadow-md: none; --shadow-lg: none;
+  --font-titulo: "Avenir Next Condensed", "Bahnschrift", "Arial Narrow", sans-serif;
+  --font-texto: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+body { font-family: var(--font-texto); }
+.titulo-pantalla, .ruta-titulo, .pregunta-portada, .flujo-pasos .paso b { font-family: var(--font-titulo); font-stretch: condensed; font-weight: 700; letter-spacing: -0.005em; }
+h1.titulo-pantalla { font-size: clamp(2.4rem, 1.6rem + 3vw, 3.4rem); line-height: 1.02; }
+.titulo-pantalla { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); line-height: 1.1; color: var(--text-main); }
+.sobretitulo { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.subtitulo-portada { font-size: 1.2rem; color: var(--text-muted); }
+.pantalla { background: var(--bg-card); border: 1px solid var(--border); border-top: 6px solid var(--accent); border-radius: 0; box-shadow: none; }
+.escena-portada { background: var(--bg-card-subtle); border-left: 4px solid var(--parte-dato); }
+.tarjeta-concepto, .tarjeta-expediente { box-shadow: none; }
+/* La barra de avance usa el mismo lenguaje que las barras de probabilidad */
+progress { height: 0.6rem; }
+.ruta-lateral { background: #ffffff; }
+.item-bloque[aria-current="true"] { background: #16181d; color: #ffffff; }
+.tokens-barras .barra { height: 1.1rem; }
+
+/* Ajustes tras revisar la dirección elegida en todas las pantallas (v0.7) */
+body { font-weight: 500; color: var(--text-main); }
+strong, b, th, .opcion-texto strong { font-weight: 700; }
+.retroalimentacion-caja { font-weight: 500; }
+/* Los íconos emoji de los avisos no pertenecen a esta dirección: el aviso se marca con su borde */
+.alerta-idea-clave > span:first-child:not(:only-child) { display: none; }
+.alerta-idea-clave { border: 0; border-left: 4px solid var(--accent); border-radius: 0; color: var(--text-main); font-weight: 500; }
+.opcion-label { border-radius: 0; }
+.btn-cita-inline { border-radius: 0; }
+/* Líneas de lectura cómodas: el texto corrido no pasa de unos 75 caracteres */
+.pantalla > p, .tarjeta-expediente p, .escena-portada p, .tarjeta-concepto li, .pantalla > ul li, .consigna-desafio { max-width: 75ch; }
+
+/* Portada v0.8: el caso como ancla (respuesta de chat genérica, armada en código) */
+.portada-caso { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 1.25rem; align-items: start; }
+.chat-simulado { margin: 0; background: #ffffff; border: 1px solid var(--border); border-top: 0; }
+.chat-barra { display: flex; gap: 0.35rem; padding: 0.55rem 0.75rem; background: #16181d; }
+.chat-barra span { width: 0.55rem; height: 0.55rem; background: #565d68; border-radius: 50%; }
+.chat-cuerpo { padding: 1rem; display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.95rem; }
+.chat-quien { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-light); margin-bottom: 0.25rem; }
+.chat-pedido { align-self: flex-end; max-width: 88%; background: #eceff3; padding: 0.6rem 0.75rem; }
+.chat-respuesta { max-width: 96%; border-left: 3px solid var(--accent); padding: 0.1rem 0 0.1rem 0.85rem; }
+.chat-respuesta p + p { margin-top: 0.45rem; }
+.chat-simulado figcaption { font-size: 0.8rem; color: var(--text-light); padding: 0 1rem 0.75rem; }
+@media (max-width: 900px) { .portada-caso { grid-template-columns: 1fr; } }
+
+/* Portada: ilustración aprobada el 9-nov-2026, sin recorte ni texto incrustado. */
+.portada-caso {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+.ilustracion-portada { margin: 0; min-width: 0; }
+.ilustracion-portada img { display: block; width: 100%; height: auto; }
+.ilustracion-portada figcaption {
+  margin-top: 0.5rem; color: var(--text-light); font-size: 0.8rem; line-height: 1.5;
+}
+.portada-caso .escena-portada { padding: 0; border: 0; background: transparent; }
+.respuesta-portada { border: 1px solid var(--border); }
+.respuesta-portada summary {
+  padding: 0.9rem 1rem; cursor: pointer; font-weight: 700; line-height: 1.5;
+}
+.respuesta-portada summary:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 3px;
+}
+.respuesta-portada[open] summary { border-bottom: 1px solid var(--border); }
+.respuesta-portada .chat-simulado { border: 0; }
+@media (max-width: 1100px) { .portada-caso { grid-template-columns: 1fr; } }
+
+/* Segunda pantalla: continuidad con la ilustración de la apertura. */
+.caso-ilustrado {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 2rem); align-items: center;
+}
+.caso-ilustrado-texto { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.ilustracion-caso { margin: 0; min-width: 0; }
+.ilustracion-caso img { display: block; width: 100%; height: auto; }
+.ilustracion-caso figcaption {
+  margin-top: 0.5rem; color: var(--text-light); font-size: 0.8rem; line-height: 1.5;
+}
+@media (max-width: 1100px) { .caso-ilustrado { grid-template-columns: 1fr; } }
+
+/* Ilustraciones de sección: equivalentes textuales, sin recorte de las escenas. */
+.ilustracion-seccion { margin: 0 auto; width: 100%; max-width: 680px; min-width: 0; }
+.ilustracion-seccion img { display: block; width: 100%; height: auto; }
+.ilustracion-seccion figcaption { margin-top: 0.5rem; color: var(--text-light); font-size: 0.85rem; line-height: 1.5; }
+
+/* Pasos de comprobación: acciones concretas y resultados separados. */
+.pasos-verificacion { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+.pasos-verificacion li { display: flex; align-items: flex-start; gap: 0.8rem; padding: 1.1rem; border: 1px solid var(--border); background: var(--bg-card-subtle); min-width: 0; }
+.numero-paso { flex: 0 0 1.8rem; font-family: var(--font-titulo); font-size: 1.6rem; line-height: 1.2; font-weight: 700; color: var(--accent); }
+.pasos-verificacion h3 { margin: 0 0 0.5rem; font-size: 1.05rem; line-height: 1.4; }
+.pasos-verificacion p { margin: 0; line-height: 1.65; }
+.titulo-resultados { margin: 0.25rem 0 0; font-size: 1.3rem; line-height: 1.4; }
+@media(max-width:700px){.pasos-verificacion{grid-template-columns:1fr;}}
+
+/* Apoyos de profundización, separados de la explicación principal. */
+.apoyo-opcional { border: 1px solid var(--border); }
+.apoyo-opcional summary { padding: 1rem; cursor: pointer; font-weight: 700; }
+.apoyo-contenido { padding: 0 1rem 1rem; display: flex; flex-direction: column; gap: 1rem; }
+.acciones-registro { display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 1rem 0; }
+.acciones-registro a { text-decoration: none; white-space: normal; }
+#desenlace-d1 { border-top: 2px solid var(--border); padding-top: 1rem; }
+#desenlace-d1[hidden] { display: none; }
