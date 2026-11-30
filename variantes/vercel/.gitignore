@@ -8,3 +8,4 @@ lib/actividad.mjs
 # Solo prueba local
 .datos-locales/
 .datos-e2e/
+.pglite-*/
