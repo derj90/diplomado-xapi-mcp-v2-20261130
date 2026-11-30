@@ -28,7 +28,7 @@ defecto de esta carpeta.
 respuesta inventada por la IA y cómo verificarla antes de usarla en clase. Al terminarla, tú ves
 quién entró, quién respondió qué, quién corrigió y quién terminó.
 
-**Qué vas a lograr.** Un enlace público para tus participantes, un tablero privado para ti y una
+**Qué vas a lograr.** Un enlace público para tus participantes, un tablero de práctica (no asumir autenticación de acceso) y una
 dirección que tu asistente de IA puede consultar para resumir los resultados del grupo.
 
 **Lo que NO necesitas saber.** No necesitas programar, ni instalar nada en tu computador, ni crear
@@ -94,22 +94,15 @@ cierre, tablero, ficha, asistente, concurrencia y cupos):
 npm run e2e
 ```
 
-## Publicar en Vercel, paso a paso
+## Publicar directamente desde el ZIP (sin GitHub)
 
-Estos pasos los puede ejecutar tu agente de IA. Tú solo apruebas y entregas la cuenta.
+1. Extrae el ZIP completo en una carpeta de trabajo. Desde `variantes/vercel/`, ejecuta `npm run preparar` (solo copia fuentes incluidas en el ZIP).
+2. Copia esa carpeta ya preparada a una carpeta de despliegue independiente, **incluyendo** `public/`, `lib/actividad.mjs`, `api/`, `lib/`, `scripts/`, `package.json`, lockfile si existe y `vercel.json`. No incluyas `node_modules`, `.env`, `.vercel` ni datos de prueba. Comprueba `npm run verificar` en la carpeta independiente. El build acepta activos ya preparados; no necesita la carpeta backend ni GitHub.
+3. Con Vercel CLI o herramienta de publicación de archivos autorizada, vincula esa carpeta a un proyecto nuevo propio (CLI: `npx vercel link` desde la carpeta autónoma). En el panel de ese proyecto crea y conecta un Blob **Private** al entorno Production (y Preview solo si usarás preview). Comprueba que la variable de credencial se configura automáticamente; nunca la pegues en el chat.
+4. Desde la carpeta autónoma, ejecuta `npx vercel deploy --prod` o usa la herramienta equivalente que sube archivos y conserva las funciones. No uses solo un alojamiento estático. Confirma que la herramienta incluye `public/` y `lib/actividad.mjs` aunque el repositorio original los ignore; usa una carpeta de despliegue limpia sin ese .gitignore.
+5. Abre las URLs reales: `/ia-inventa/`, `/ia-inventa/resultados`, `/mcp`. Prueba un recorrido ficticio y comprueba el tablero. Si el cliente no admite MCP remoto, anota el paso pendiente.
 
-1. **Sube el repositorio a tu cuenta de GitHub** (o usa el botón «Use this template» del repositorio).
-2. En Vercel: **Add New → Project** e importa ese repositorio.
-3. En **Root Directory** elige `variantes/vercel`. Vercel detecta el resto solo.
-4. Antes de pulsar Deploy, abre **Storage → Create → Blob**, elige acceso **Private** y conéctalo
-   a este proyecto. Es el único servicio que hay que activar, y es del mismo proyecto: no hay que
-   crear ninguna base de datos ni cuenta aparte.
-5. Pulsa **Deploy**. Al terminar tendrás una dirección `https://tu-proyecto.vercel.app`.
-6. Comprueba: actividad en `/ia-inventa/`, tablero en `/ia-inventa/resultados`, consultas del
-   asistente en `/mcp`.
-
-La primera vez, Vercel crea el almacenamiento y lo conecta al proyecto; el código usa la
-credencial del propio proyecto (no hay claves escritas en el repositorio).
+**GitHub es opcional:** si ya usas repositorios, puedes importar el ZIP convertido en repositorio y seleccionar `variantes/vercel` como Root Directory, incluyendo las fuentes compartidas necesarias para el build. No hagas esto para desbloquear un agente que recibió el ZIP. Si el asistente no dispone de terminal ni herramienta de despliegue, entrega la carpeta preparada y los pasos de CLI al docente; no digas que está publicado.
 
 ### Variables opcionales
 
@@ -160,9 +153,8 @@ siguiente en Hobby, y cualquier plan pagado debe decidirlo una persona, nunca el
 
 ## Adaptar una actividad propia
 
-1. Copia tu objeto web (las pantallas y su lógica) en `public/`.
-2. Ajusta las preguntas, pantallas y ayudas en la fuente compartida
-   `backend/src/actividad-ia.mjs` y vuelve a ejecutar `npm run preparar`.
+1. Prepara la carpeta autónoma antes de editar tu objeto; conserva sus pantallas y su lógica.
+2. Ajusta el objeto en `public/` y su configuración de registro en `lib/actividad.mjs` dentro de la carpeta autónoma. No vuelvas a copiar el ejemplo encima de tu adaptación.
 3. Cambia el identificador del proyecto en esa misma fuente (por ejemplo `mi-actividad-v1`).
 4. Ejecuta `npm run e2e` para comprobar el recorrido antes de publicar.
 
