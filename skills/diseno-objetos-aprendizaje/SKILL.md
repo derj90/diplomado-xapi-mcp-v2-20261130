@@ -1,0 +1,14 @@
+---
+name: diseno-objetos-aprendizaje
+description: Revisa contenido primero, recorrido, aplicación y feedback.
+---
+# Contenido primero: revisar desde estudiante
+1. Inspecciona fuente y permisos; conserva tema, diseño, assets, interacciones, navegación y stack del recurso propio existente. No construyas otra trivia por comodidad. Si falta fuente o autorización, dilo y usa únicamente unidades propias autorizadas.
+2. Distingue **objeto completo** (enseña un contenido y guía aplicación, feedback y cierre), **actividad** (aplica contenido ya enseñado) y **demo técnica** (prueba conexiones). Caso + dos preguntas no acredita objeto completo. La referencia principal del kit es IA e integridad, diez pantallas existentes; Convivencia y la raíz mínima son demos técnicas.
+3. Antes de aplicar debe explicarse el concepto/criterio con interacción pertinente: revelar una definición y contrastarla con una anticipación, comparar ejemplos explicados, explorar un modelo. Un diagnóstico inicial puede preceder la enseñanza si NO se califica ni reemplaza la explicación. Comprueba objetivo observable, prerrequisitos, contenido, aplicación y evidencia desde la perspectiva del estudiante.
+4. Selecciona interacción según propósito, no para generar eventos: caso con consecuencias, clasificación accesible, predicción/experimento confirmado, procedimiento con explicación o transferencia. No añadas preguntas artificiales a un objeto completo. Usa las acciones ya presentes; no cada clic/frame.
+5. Feedback explica el criterio y la decisión, propone cómo revisar y permite reintentar. Conserva error y corrección. Autorreporte, abrir contenido y finalizar no prueban aprendizaje; una respuesta sin clave experta no recibe score/success inventado. Verifica transferencia con otro caso si corresponde.
+6. Accesibilidad: semántica, etiquetas, teclado, foco al título, objetivos táctiles, texto además de color, 320 px y movimiento reducido. Comprueba que SOLO la pantalla activa se vea: estilos de autor pueden sobreescribir el comportamiento de hidden. No certifiques WCAG con un linter.
+7. Entrada natural: «¿Cómo te llamas?» / «Nombre o alias de práctica» y **Comenzar**. En demo pública exige alias ficticio, no nombre real/RUT/correo; nunca pedir código técnico o contraseña. Identificadores se generan internamente; ofrecer Cambiar participante. No publicar alias ni identidad en tablero/MCP. Autoidentificación no autentica; uso real requiere identidad institucional y resultados protegidos.
+8. Prueba recorrido completo desde estudiante: objetivo → contenido explicado antes de aplicar → error/feedback/reintento → transferencia/cierre. Conserva fuentes originales y declara pendiente cualquier validación disciplinar/institucional. Una interfaz funcional no la sustituye.
+Entrega ficha objetivo–contenido–actividad–evidencia, recurso navegable y una mejora a probar. Reutiliza las habilidades anteriores del curso si existen, sin copiar repositorios privados al kit.

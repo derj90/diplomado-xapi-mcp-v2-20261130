@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablero de seguimiento · laboratorio docente</title>
+<meta name="description" content="Tablero agregado de participación, finalización, respuestas y reintentos de un objeto de práctica. Datos sintéticos de laboratorio.">
+<link rel="stylesheet" href="/style.css">
+<script src="/etiquetas-objeto.js" defer></script>
+<script src="/results.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<main id="principal">
+
+  <header class="cabecera">
+    <p class="marca-sup">Laboratorio docente · Diplomado IA y Tecnologías Digitales</p>
+    <h1 id="titulo-objeto">Tablero de seguimiento</h1>
+    <p class="objetivo" id="objetivo-objeto">Cargando la descripción del objeto…</p>
+
+    <div class="barra-controles">
+      <div class="campo">
+        <label for="project">Objeto de práctica</label>
+        <select id="project">
+          <option value="integridad-ia-v2">IA e integridad académica · objeto completo</option>
+          <option value="convivencia-v2">Convivencia universitaria · adaptación</option>
+          <option value="evidencia-digital-v2">¿Qué nos dicen los datos? · objeto mínimo</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="refresh">Actualizar</label>
+        <button id="refresh" type="button" class="sec">Actualizar datos</button>
+      </div>
+    </div>
+
+    <p class="estado-linea">
+      <span id="pastilla-estado" class="pastilla vacio">Cargando</span>
+      <span>Datos generados: <strong id="fecha-datos">—</strong></span>
+      <span>Fuente: <strong>almacenamiento persistente del Worker</strong> (agregados, sin registros individuales)</span>
+    </p>
+  </header>
+
+  <p class="aviso" id="aviso-base">
+    <strong>Datos sintéticos de práctica.</strong> Los «participantes» son alias ficticios autoidentificados, no personas verificadas;
+    los intentos no equivalen a estudiantes únicos. Finalizar, abrir una pista o acertar una pregunta no demuestra aprendizaje:
+    solo describe lo que quedó registrado en este objeto.
+  </p>
+
+  <div id="zona-estado" aria-live="polite">
+    <section class="seccion">
+      <div class="estado-panel" id="panel-cargando">
+        <h3>Cargando el tablero…</h3>
+        <p>Consultando los agregados del proyecto seleccionado.</p>
+        <div class="esqueleto" aria-hidden="true"><div></div><div></div><div></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="contenido" hidden>
+
+    <!-- 1. Lo esencial -->
+    <section class="seccion" aria-labelledby="t-kpis">
+      <header>
+        <h2 id="t-kpis">Lo esencial del grupo</h2>
+        <p id="kpi-alcance"></p>
+      </header>
+      <p class="pregunta-guia">Las preguntas que un docente hace primero: cuántos participaron, cuántos terminaron, cómo les fue y con qué base se afirma.</p>
+      <div class="kpis">
+        <article class="kpi">
+          <p class="rotulo">Participantes de práctica</p>
+          <p class="valor" id="k-participantes">—</p>
+          <p class="detalle" id="k-participantes-det">—</p>
+        </article>
+        <article class="kpi">
+          <p class="rotulo">Intentos iniciados / completados</p>
+          <p class="valor"><span id="k-iniciados">—</span> <small>/ <span id="k-completados">—</span></small></p>
+          <p class="detalle" id="k-intentos-det">—</p>
+        </article>
+        <article class="kpi destacado">
+          <p class="rotulo">Tasa de finalización</p>
+          <p class="valor" id="k-finalizacion">—</p>
+          <p class="detalle" id="k-finalizacion-det">—</p>
+        </article>
+        <article class="kpi destacado">
+          <p class="rotulo">Acierto en el primer intento</p>
+          <p class="valor" id="k-primer-acierto">—</p>
+          <p class="detalle" id="k-primer-acierto-det">—</p>
+        </article>
+        <article class="kpi">
+          <p class="rotulo">Puntaje final medio</p>
+          <p class="valor" id="k-puntaje">—</p>
+          <p class="detalle" id="k-puntaje-det">—</p>
+        </article>
+      </div>
+      <p class="nota">El <strong>acierto en el primer intento</strong> y el <strong>puntaje final</strong> se informan por separado y con su propio denominador:
+        el primero cuenta la primera respuesta de cada pregunta evaluable; el segundo, el último puntaje de cada pregunta en intentos completados.
+        Mezclarlos exageraría el desempeño.</p>
+    </section>
+
+    <!-- 2. Avance -->
+    <section class="seccion" aria-labelledby="t-avance">
+      <header>
+        <h2 id="t-avance">Avance del grupo</h2>
+        <p id="avance-resumen"></p>
+      </header>
+      <p class="pregunta-guia">¿Cuántos empezaron, cuántos respondieron al menos una decisión y cuántos llegaron al cierre?</p>
+      <div class="embudo" id="embudo"></div>
+      <div class="leyenda">
+        <span><i style="background:var(--marca)"></i> Intentos iniciados</span>
+        <span><i style="background:#4b7fb5"></i> Intentos con al menos una respuesta</span>
+        <span><i style="background:var(--ok)"></i> Intentos completados</span>
+      </div>
+    </section>
+
+    <!-- 3. Dificultades -->
+    <section class="seccion" aria-labelledby="t-dificultades">
+      <header>
+        <h2 id="t-dificultades">¿En qué tuvieron dificultades?</h2>
+        <p>Barras por pregunta evaluable</p>
+      </header>
+      <p class="pregunta-guia">Porcentaje de acierto en la <em>primera</em> respuesta de cada pregunta evaluable, con su denominador. Una pregunta diagnóstica o de autocotejo no se puntúa y no aparece aquí.</p>
+      <ul class="barras" id="barras-preguntas"></ul>
+      <p class="leyenda">
+        <span><i style="background:var(--ok)"></i> 70 % o más de acierto inicial</span>
+        <span><i style="background:#a36100"></i> Entre 40 % y 69 %</span>
+        <span><i style="background:var(--mal)"></i> Menos de 40 %</span>
+        <span><i style="background:repeating-linear-gradient(135deg,#d7dee6 0 6px,#e8edf3 6px 12px)"></i> Sin respuestas (n = 0)</span>
+      </p>
+    </section>
+
+    <!-- 4. Tabla -->
+    <section class="seccion" aria-labelledby="t-tabla">
+      <header>
+        <h2 id="t-tabla">Respuestas y reintentos por pregunta</h2>
+        <p id="tabla-resumen"></p>
+      </header>
+      <div class="campo" style="max-width:300px;margin-bottom:12px">
+        <label for="filtro-tipo">Mostrar</label>
+        <select id="filtro-tipo">
+          <option value="todas">Todas las preguntas del objeto</option>
+          <option value="evaluable">Solo evaluables</option>
+          <option value="diagnostica">Solo diagnósticas</option>
+          <option value="autocotejo">Solo autocotejos</option>
+        </select>
+      </div>
+      <div class="tabla-envoltura">
+        <table id="tabla-preguntas">
+          <caption>Ordena con los encabezados. «Corregidas tras error» cuenta intentos cuya primera respuesta fue incorrecta y que después llegaron al acierto; solo aplica a preguntas evaluables.</caption>
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" data-orden="label">Pregunta <span aria-hidden="true">↕</span></button></th>
+              <th scope="col">Tipo</th>
+              <th scope="col" class="num"><button type="button" data-orden="answers">Respuestas ↕</button></th>
+              <th scope="col" class="num"><button type="button" data-orden="attempts">Intentos ↕</button></th>
+              <th scope="col" class="num"><button type="button" data-orden="first">1.er acierto ↕</button></th>
+              <th scope="col" class="num"><button type="button" data-orden="retries">Con reintento ↕</button></th>
+              <th scope="col" class="num"><button type="button" data-orden="corrected">Corregidas tras error ↕</button></th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-preguntas"></tbody>
+        </table>
+      </div>
+      <p class="nota" id="nota-tabla"></p>
+    </section>
+
+    <!-- 5. Contenidos explorados -->
+    <section class="seccion" aria-labelledby="t-contenidos">
+      <header>
+        <h2 id="t-contenidos">¿Qué contenidos exploraron?</h2>
+        <p>Pantallas visitadas y ayudas abiertas</p>
+      </header>
+      <p class="pregunta-guia">Un registro de pantalla indica que se mostró el contenido, no que se leyó ni se comprendió. Una ayuda abierta indica uso de apoyo, no dominio.</p>
+      <h3 style="margin:8px 0 10px">Pantallas de contenido</h3>
+      <ul class="barras" id="barras-pantallas"></ul>
+      <h3 style="margin:20px 0 10px">Ayudas y retroalimentación abiertas</h3>
+      <ul class="barras" id="barras-ayudas"></ul>
+      <p class="nota" id="nota-contenidos"></p>
+    </section>
+
+    <!-- 6. Hallazgos -->
+    <section class="seccion" aria-labelledby="t-hallazgos">
+      <header>
+        <h2 id="t-hallazgos">Dificultades iniciales y correcciones observadas</h2>
+        <p>Lectura basada en evidencia</p>
+      </header>
+      <p class="pregunta-guia">Cada afirmación indica su base numérica. Con pocos casos no se afirma una dificultad del grupo: se propone ampliar la muestra o revisar el criterio.</p>
+      <ul class="hallazgos" id="hallazgos"></ul>
+      <p class="nota-fuerte">Este resumen no diagnostica aprendizaje ni atribuye causas. Solo describe respuestas y reintentos registrados; la interpretación pedagógica requiere otra evidencia (producción propia, observación, conversación con el grupo).</p>
+    </section>
+
+    <!-- 7. Acciones -->
+    <section class="seccion" aria-labelledby="t-acciones">
+      <header>
+        <h2 id="t-acciones">Registros por tipo de acción</h2>
+        <p id="acciones-total"></p>
+      </header>
+      <p class="pregunta-guia">Qué tipos de acción quedaron guardados. Son registros, no personas ni juicios de valor.</p>
+      <ul class="grupo-acciones" id="grupo-acciones"></ul>
+      <details>
+        <summary>Ver detalle técnico por ítem (pantalla, pregunta o ayuda)</summary>
+        <div class="contenido">
+          <p class="nota">Conteos agrupados por ítem y tipo de acción. Los identificadores se muestran con su etiqueta pedagógica cuando el objeto la declara.</p>
+          <div class="tabla-envoltura">
+            <table id="tabla-items">
+              <caption>Ítems registrados en este proyecto.</caption>
+              <thead><tr><th scope="col">Ítem</th><th scope="col">Etiqueta</th><th scope="col">Tipo</th><th scope="col" class="num">Acciones</th><th scope="col">Desglose</th></tr></thead>
+              <tbody id="cuerpo-items"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+      <details>
+        <summary>Ver JSON de la API (para contrastar con el MCP)</summary>
+        <div class="contenido">
+          <h3>Resumen</h3><pre id="json-summary"></pre>
+          <h3>Desglose</h3><pre id="json-breakdown"></pre>
+          <h3>Preguntas</h3><pre id="json-questions"></pre>
+        </div>
+      </details>
+    </section>
+
+    <!-- 8. Seguimiento individual -->
+    <section class="seccion" aria-labelledby="t-individual">
+      <header>
+        <h2 id="t-individual">Seguimiento individual</h2>
+        <p>Requiere vista privada autorizada</p>
+      </header>
+      <p class="pregunta-guia">¿Qué evidencia tengo de una persona? Esta página pública no la responde, y no debe hacerlo.</p>
+      <p>El tablero público solo entrega agregados. Para mirar un intento, comparar primer y último intento o leer la secuencia de evidencias de un participante se necesita una
+        <strong>vista docente autenticada</strong>: acceso con identidad institucional, permiso mínimo por asignatura, registro de auditoría y datos servidos desde el servidor.
+        Nunca desde un listado público, un enlace con token ni un identificador persistente en la URL.</p>
+      <p class="nota-fuerte">En este laboratorio esa vista privada <strong>no está implementada</strong>. Publicar alias o historiales en abierto permitiría reidentificar participantes y expondría datos de práctica sin consentimiento.</p>
+      <div class="enlaces">
+        <a class="pastilla info" href="/demo-participantes.html">Abrir vista demostrativa con datos ficticios</a>
+      </div>
+      <details>
+        <summary>Qué exigiría la vista privada (contrato mínimo)</summary>
+        <div class="contenido">
+          <ul>
+            <li><strong>Autenticación</strong> de docente o tutor con la identidad institucional; sin cuentas compartidas.</li>
+            <li><strong>Autorización por objeto y cohorte</strong>: cada consulta valida que quien pregunta tiene ese curso asignado.</li>
+            <li><strong>Servidor como única puerta</strong>: la tabla por participante se sirve desde el Worker con la sesión validada, nunca desde HTML estático ni con token en la URL.</li>
+            <li><strong>Seudónimos estables</strong> por cohorte (no el alias elegido ni el identificador interno), o identidad institucional cuando el curso lo declare y lo autorice.</li>
+            <li><strong>Alcance mínimo</strong>: solo los campos necesarios para acompañar; sin texto libre ni datos de contacto.</li>
+            <li><strong>Auditoría y caducidad</strong>: registro de accesos, retención declarada y borrado al cerrar la cohorte.</li>
+          </ul>
+          <p class="nota">Mientras eso no exista, el MCP público permanece agregado: sus tres herramientas no permiten consultas por participante.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Pie -->
+    <section class="seccion" aria-labelledby="t-pie">
+      <h2 id="t-pie" style="font-size:1rem">Origen de los datos y límites</h2>
+      <div class="pie">
+        <p id="mcp"></p>
+        <p>Vista agregada de los registros guardados en el almacenamiento del Worker. No publica códigos de práctica, alias ni historiales individuales.
+          Un almacén con estructura xAPI no es un LRS conforme ni acredita aprendizaje.</p>
+        <p>El laboratorio compartido tiene cupo y caducidad de escritura limitados. Para pruebas extensas, replica el kit en tu propio proyecto.</p>
+        <p><a href="/">Volver al objeto mínimo</a> · <a href="/resultados?project=integridad-ia-v2">IA e integridad académica</a> · <a href="/convivencia.html">Adaptación de Convivencia</a></p>
+      </div>
+    </section>
+  </div>
+
+</main>
+</body>
+</html>

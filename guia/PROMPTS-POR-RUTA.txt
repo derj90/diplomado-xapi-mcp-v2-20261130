@@ -1,0 +1,20 @@
+PROMPT COMÚN · entrega este kit al agente
+Lee primero proyecto-educativo-integrado/SKILL.md. Continúa el trabajo de Módulo 3 Parte C y la guía del 26-nov. Inspecciona los archivos y URLs reales antes de cambiar. Dime qué conservarás, ruta A–E y cambio mínimo; ejecuta y prueba tú con herramientas disponibles. Solo datos ficticios. No uses modelos externos de pago ni actives pagos. No publiques ni cambies repos/cuentas ajenas. Pide solo permisos o decisiones indispensables. Entrega Comprobé / No comprobé / siguiente acción.
+
+A · SIN PROYECTO
+Tengo esta idea/fuente [adjunta]. Propón objetivo observable y dos decisiones/acciones útiles con enseñanza previa, feedback por criterio, pista y reintento. Si no hay criterio, no inventes puntaje. Adapta la plantilla mínima; deja objeto usable, persistencia, MCP y pruebas. No conviertas esto en un curso de programación.
+
+B · OBJETO EXISTENTE / SALOMÉ / GITHUB PAGES
+Repo: [URL]. Sitio publicado: [URL exacta]. Si no sé la rama/carpeta, identifícala con acceso autorizado. Conserva simulador, diseño, lógica y hosting, sin convertir de framework. Integra adaptador de eventos reales en una copia/rama, Worker API HTTPS con origen exacto y SQLite separado, y MCP de mi proyecto. Comprueba preflight/POST en navegador, fallo→pista→corrección y persistencia. No hagas push/merge/publicación sin autorización de dueño.
+
+C · PUBLICADO SIN SEGUIMIENTO
+Mi sitio es [URL] y la fuente [adjunta/repo]. Revisa acceso, stack y hosting. No migres el frontend por rutina: añade seguimiento compatible y backend separado si hace falta. Si solo hay una URL cerrada, explica lo que no se puede observar y pide exportación o copia autorizada. No inventes compatibilidad universal.
+
+D · YA TENGO EVENTOS / BACKEND / LRS
+Fuente/contrato disponible: [adjunta sin secretos]. Averigua dónde persiste y cómo validar una escritura y lectura autorizadas. Reutiliza esa fuente para herramientas MCP agregadas read-only; no dupliques el histórico ni pongas claves en cliente. Prueba delta y mismos valores. Si no puedes acceder, deja mapeo/parche y el acceso exacto pendiente, no otra base simulada.
+
+E · INTEGRADO PERO FALLA
+Esto esperaba [breve] y esto ocurre [error/URL]. Reproduce el fallo y busca la primera capa que falla: UI → transporte/CORS → validación → persistencia → MCP → asistente. Conserva lo operativo, escribe regresión, repara y repite prueba. No propongas reconstruir sin evidencia.
+
+CONSULTA DESDE MI ASISTENTE
+Usa únicamente mi conector [nombre]. Llama get_activity_summary y get_event_breakdown con {} y, si está disponible, get_question_statistics. Cita proyecto/fecha, conteos/denominadores y limita conclusiones a estos datos sintéticos. Distingue observación, hipótesis y mejora a probar. No uses navegación web para sustituir la llamada MCP ni inventes estudiantes.

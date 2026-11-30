@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vista demostrativa por participante · datos ficticios</title>
+<meta name="description" content="Vista demostrativa de seguimiento individual con un conjunto de datos ficticio y aislado. No contiene registros reales.">
+<link rel="stylesheet" href="/style.css">
+<script src="/etiquetas-objeto.js" defer></script>
+<script src="/demo-participantes.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<main id="principal">
+
+  <header class="cabecera">
+    <p class="marca-sup">Laboratorio docente · Diplomado IA y Tecnologías Digitales</p>
+    <h1>Vista demostrativa por participante</h1>
+    <p class="objetivo">Cómo se vería el acompañamiento individual <strong>si existiera una vista docente autorizada</strong>. Esta página funciona con un conjunto de datos ficticio, fijo y aislado.</p>
+    <p class="estado-linea">
+      <span class="pastilla info">Demostración · datos ficticios</span>
+      <span>No consulta la API</span>
+      <span>No contiene registros reales</span>
+    </p>
+  </header>
+
+  <p class="aviso ficticio">
+    <strong>Esto no son datos del laboratorio.</strong> Los 12 participantes de esta página son ficticios y fueron generados con una semilla fija.
+    No provienen de la API, no se mezclan con las métricas públicas y no corresponden a personas. El seguimiento individual real exige
+    autenticación docente, autorización por curso y consultas servidas desde el servidor; esa vista <strong>no está implementada</strong>.
+  </p>
+
+  <nav class="migas" id="migas" aria-label="Ubicación">
+    <a href="/resultados">Tablero del grupo</a>
+    <span class="sep" aria-hidden="true">›</span>
+    <span>Demostración por participante</span>
+  </nav>
+
+  <!-- Vista 1: grupo -->
+  <div id="vista-grupo">
+    <section class="seccion" aria-labelledby="t-grupo">
+      <header>
+        <h2 id="t-grupo">Grupo demostrativo</h2>
+        <p>Objeto: IA e integridad académica · 12 participantes ficticios</p>
+      </header>
+      <p class="pregunta-guia">¿Cómo va mi grupo? ¿Quién necesita acompañamiento? Estas dos preguntas se responden primero en conjunto y después por persona.</p>
+      <div class="kpis" id="kpis-demo"></div>
+      <p class="nota" id="nota-demo"></p>
+    </section>
+
+    <section class="seccion" aria-labelledby="t-lista">
+      <header>
+        <h2 id="t-lista">Participantes</h2>
+        <p id="lista-resumen"></p>
+      </header>
+      <div class="barra-controles" style="border-top:0;padding-top:0;margin-bottom:12px">
+        <div class="campo">
+          <label for="filtro-estado">Estado</label>
+          <select id="filtro-estado">
+            <option value="todos">Todos</option>
+            <option value="completo">Con cierre</option>
+            <option value="encurso">En curso, sin cierre</option>
+            <option value="reintentos">Con reintentos</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="orden-lista">Ordenar por</label>
+          <select id="orden-lista">
+            <option value="codigo">Código</option>
+            <option value="avance">Menor avance primero</option>
+            <option value="puntaje">Menor puntaje primero</option>
+            <option value="reciente">Registro más reciente</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="buscar">Buscar código</label>
+          <input id="buscar" type="search" placeholder="P-04" style="min-height:44px;padding:7px 10px;border:2px solid var(--borde);border-radius:8px">
+        </div>
+      </div>
+      <ul class="lista-participantes" id="lista-participantes"></ul>
+      <p class="estado-panel" id="lista-vacia" hidden style="margin-top:12px">
+        <span>Ningún participante coincide con el filtro. Cambia el estado o borra la búsqueda.</span>
+      </p>
+    </section>
+  </div>
+
+  <!-- Vista 2: ficha -->
+  <div id="vista-ficha" hidden></div>
+
+  <section class="seccion" aria-labelledby="t-limites">
+    <h2 id="t-limites" style="font-size:1rem">Qué no muestra esta demostración</h2>
+    <ul id="limites-demo"></ul>
+  </section>
+
+  <p class="pie">
+    <a href="/resultados">Volver al tablero agregado del laboratorio</a> ·
+    <a href="/">Abrir el objeto mínimo</a>
+  </p>
+
+</main>
+</body>
+</html>

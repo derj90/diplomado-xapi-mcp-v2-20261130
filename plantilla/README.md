@@ -1,0 +1,16 @@
+# Plantilla / backend aislado
+
+No copies esta carpeta encima de un proyecto existente: primero usa el orquestador. Para un recurso Pages ya creado, conserva su frontend y usa esta referencia solo como backend si no tiene uno.
+
+Instrucciones completas: [guía del agente](../guia/GUIA-AGENTE.md), [adaptación Pages](../guia/ADAPTAR-PAGES.md), [identidad](../guia/IDENTIDAD.md) y [contrato](../guia/CONTRATO-EVENTOS.md).
+
+```sh
+npm ci
+npm test
+npm run check
+npm run dev
+```
+
+En otra terminal, `npm run smoke`. Para cruce de orígenes y navegador: comandos específicos en ADAPTAR-PAGES.md. No publicar sin comprobar nombre propio, cuenta autorizada, costos y permisos. `npm run deploy` sí tiene efectos remotos; `npm run check` no publica.
+
+Fuente completa y lockfile incluidos; `npm ci` requiere Internet. No hay credenciales ni dependencias de repositorios privados en esta carpeta. El runtime original de Convivencia no se modifica: la copia se sirve con un adaptador e identificación de práctica añadidos.

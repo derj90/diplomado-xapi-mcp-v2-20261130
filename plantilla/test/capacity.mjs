@@ -1,0 +1,7 @@
+import {DatabaseSync} from 'node:sqlite';import {mkdtempSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {init,record} from '../src/core.mjs';
+const dir=mkdtempSync(join(tmpdir(),'kit-capacity-')),file=join(dir,'events.sqlite'),sql=new DatabaseSync(file),db={exec:s=>sql.exec(s),all:(s,...a)=>sql.prepare(s).all(...a),run:(s,...a)=>sql.prepare(s).run(...a)};init(db);
+try{
+ for(let i=0;i<25;i++){const session=crypto.randomUUID();for(const [step,x] of [['initialized',{}],['answered',{item:'decision-1',answer:'b'}],['answered',{item:'decision-2',answer:'a'}],['completed',{}]]){const r=record(db,{id:crypto.randomUUID(),session,actor:'LAB-00000001',project:'evidencia-digital-v2',step,...x},'https://example.test');if(!r.ok)throw Error(r.error)}}
+ const rows=db.all('SELECT COUNT(*) n FROM events')[0].n,pageCount=db.all('PRAGMA page_count')[0].page_count,pageSize=db.all('PRAGMA page_size')[0].page_size,bytes=pageCount*pageSize;
+ console.log(JSON.stringify({sample_events:rows,sqlite_allocated_bytes:bytes,planning_two_projects_6000_events_with_4x_safety_bytes:bytes/rows*6000*4,controlled_remote_request_budget:200,remote_new_event_budget:100,estimated_cpu_ms_upper_if_50ms_each:200*50,estimated_do_gbs_if_1s_active_each:200*0.128,maximum_planning_storage_cost_usd_month_if_over_allowance:(bytes/rows*6000*4)/1e9*0.20},null,2));
+}finally{sql.close();rmSync(dir,{recursive:true,force:true})}

@@ -1,0 +1,23 @@
+---
+name: mcp-educativo
+description: Conecta un MCP de lectura al almacenamiento real y verifica agregados desde Inspector y el asistente autorizado.
+---
+# MCP educativo: consultar, no fabricar ni modificar datos
+
+1. Conecta a la MISMA fuente persistente que recibe los eventos. No crees datos paralelos para que la IA parezca funcionar. Si ya hay backend/LRS, úsalo mediante el servidor autorizado sin exponer sus claves.
+2. Dos tools canónicas: `get_activity_summary` (inicios, respuestas, cierres, tasa y media final con denominadores) y `get_event_breakdown` (conteos por verbo y total). La referencia suma `get_question_statistics` (alternativas, primer acierto, reintentos y corrección por pregunta). Todo agregado, sin UUID, eventos individuales ni filtros de persona. Son intentos, no estudiantes únicos.
+3. Usa SDK oficial compatible, versiones exactas y lockfile; Agents handler stateless, estado en binding persistente. Inputs estrictos vacíos, schemas de salida, `structuredContent` y texto JSON equivalente, fecha/origen/proyecto/datos sintéticos. readOnlyHint no basta: no implementes ninguna escritura, SQL libre, exportación individual o borrado.
+4. En Cloudflare, objetos devueltos por RPC pueden tener Symbol.dispose. Normaliza a JSON plano antes de validar/devolver structuredContent; no confundas pasar unit tests Node con una llamada MCP real. La prueba smoke de este kit detecta esta regresión.
+5. Endpoint `/mcp` HTTPS remoto, transporte Streamable HTTP; no la URL del recurso ni un endpoint JSON renombrado. El SDK negocia protocolos: no escribas un initialize manual que prometa revisiones no implementadas. Prueba descubrimiento/listado/llamada con cliente SDK e Inspector.
+6. `npm run smoke` contrasta tools con API y genera un intento real sintético; Inspector CLI permite prueba independiente (`guia/GUIA-AGENTE.md`). No inspecciones solo tools/list: ejecuta las consultas. Intenta herramienta de borrado/filtro de persona: deben no existir/rechazarse. No uses fallo del cliente como prueba de seguridad de toda la cuenta.
+7. Conecta desde la cuenta real autorizada de IA, incluida gratuita cuando tenga la función: no la descartes por plan. En ChatGPT web, según documentación consultada: Plugins → + → Agregar servidor MCP personalizado → URL → sin autenticación SOLO demo → crear → instalar → seleccionarlo con @ en conversación. Pide ambas herramientas por nombre y abre salida JSON. Si la interfaz cambió, consulta documentación, no inventes menús.
+8. Prueba antes/después: total/verbo y denominadores; crear intento nuevo; comparar tablero/API/MCP/IA. Con múltiples preguntas y pistas el delta no será +3: calcularlo según eventos reales, no copiar la cifra del ejemplo de una pregunta de la guía antigua.
+9. Prompt de reflexión: «Usa mi conector, llama get_activity_summary, get_event_breakdown y get_question_statistics con {}. Cita proyecto, fecha, conteos y denominadores; distingue uso, desempeño en reintentos y aprendizaje; propone una mejora a probar, sin inventar personas ni causas».
+10. No autenticación solo para datos sintéticos públicos. Datos reales requieren autorización por proyecto/rol y controles de APIs+MCP, retención/privacidad/abuso, fuera del mínimo. Sin autenticación, cualquiera con la URL puede leer agregados y un cliente HTTP puede falsificar Origin. No lo llames seguro para estudiantes.
+
+Cierre: evidencia de tools/list + outputs JSON + coincidencia con fuente. Registrar por separado prueba local, publicación HTTPS, y conversación IA. Inspector exitoso no prueba que ChatGPT fue conectado; una respuesta narrativa de IA sin llamada visible no prueba MCP.
+
+El alumno escribe solo un alias ficticio natural, nunca códigos técnicos. El alias no viaja; su identificador se deriva internamente y no se expone. El desglose incluye acciones/contenido por item; abrirlos no acredita lectura. Autocotejos no se califican; en multiselección los conteos de alternativas pueden sumar más que respuestas. Inspector no demuestra conexión desde IA. Para conectar ChatGPT consulta la documentación oficial y la interfaz disponible en la cuenta; no inventes menús ni descartes Free sin probar.
+
+## Identidad y consulta individual
+MCP público no devuelve actor ni registration. Códigos de práctica se almacenan para relacionar intentos, no para exponerlos. Autoidentificación no autentica. Si se necesita consulta por persona real, diseñar tool opcional protegida por OAuth/rol docente/curso y mapeo privado institucional, nunca añadir argumento actor a una tool pública. La extensión está descrita en `guia/IDENTIDAD.md`, no implementada ni habilitada.
