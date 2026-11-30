@@ -4,6 +4,8 @@
 
 Esta guía acompaña al repositorio-plantilla y al ejemplo en vivo. No es un curso de programación: es el recorrido para que tengas **tu** recurso publicado, **tus** registros guardados y **tu** conector MCP consultando esos mismos registros, sin depender del entorno de otra persona.
 
+> **Ruta rápida (prioritaria): ZIP + publicación directa.** GitHub, GitHub Pages, fork, rama, push y URL de repositorio son opcionales; nunca se exigen si el docente entregó los archivos. No leer ni instalar todas las skills: usar solo lo necesario. Trabajar con una cuenta de publicación propia, datos ficticios y un proyecto nuevo o autorizado. Si el asistente no puede desplegar archivos o usar terminal/conector, entregar la carpeta preparada y el único paso humano necesario; no reconstruir ni cambiar de plataforma.
+
 ## Antes de comenzar / ¿Qué haremos hoy?
 
 **Propósito.** Que puedas mostrar una actividad tuya, ver qué hizo cada persona al recorrerla y
@@ -40,7 +42,7 @@ resumen a tu asistente, responde con las cifras del grupo, no con una historia i
 | **Cloudflare** | Tienes (o abres) una cuenta de Cloudflare y quieres tu propio Worker | [`plantilla/README.md`](plantilla/README.md) |
 | **Vercel** | Tienes (o abres) una cuenta de Vercel y quieres todo dentro del mismo proyecto | [`variantes/vercel/README.md`](variantes/vercel/README.md) |
 
-Las dos rutas muestran las mismas pantallas, el mismo tablero y las mismas reglas de registro.
+Las rutas comparten el propósito y contrato de registro; comprueba qué objeto incluye cada carpeta. La plantilla Cloudflare conserva objetos anteriores; Vercel prepara el objeto de 21 pantallas desde las fuentes compartidas.
 Cambia dónde se guardan los datos, no lo que aprende la persona. Publicar en una **no altera** la
 otra.
 
@@ -161,13 +163,13 @@ Identifica tu situación y trabaja solo esa fila.
 | **D. Ya tengo backend o LRS** | Reutilízalo y conecta el MCP a esa misma fuente. No crees otra base por rutina. |
 | **E. Ya está integrado y falla** | Repara la primera capa que falla: recurso → envío/CORS → validación → persistencia → MCP → asistente. |
 
-**Desde cero (A):** el ejemplo en `plantilla/` incluye el objeto completo, el adaptador y las pruebas. `cd plantilla && npm ci && npm test && npm run check`; publicar es `npm run deploy` y tiene efectos remotos: hazlo solo en tu cuenta y con tu nombre de Worker.
+**Desde cero (A):** entrega el ZIP y usa la carpeta de tu ruta. Cloudflare: `plantilla/` con Worker y assets; Vercel: prepara los activos desde el ZIP completo y publica la carpeta autónoma según su README. GitHub no es necesario. Las pruebas exhaustivas son opcionales; no omitas la comprobación mínima ni la validación del servidor.
 
 **Desde un HTML o SCORM existente (B y C):** conserva diseño, assets, navegación y hosting. Lo único nuevo es un `<script>` con el adaptador y las llamadas en las decisiones confirmadas (no en cada render). Si el paquete SCORM está empaquetado y no puedes editarlo, exporta una copia autorizada o declara la brecha: no se puede instrumentar por fuera lo que no se puede tocar.
 
 ## 6. Consulta desde tu asistente con MCP (90–115 min)
 
-Tu endpoint tiene la forma `https://TU-WORKER.workers.dev/mcp?project=TU-PROYECTO`. No es la URL del HTML ni del repositorio.
+Tu endpoint depende de tu ruta: Cloudflare, `https://TU-WORKER.workers.dev/mcp?project=TU-PROYECTO`; Vercel, `https://TU-PROYECTO.vercel.app/mcp`. No es la URL del HTML ni del repositorio.
 
 Herramientas del ejemplo, todas de lectura y agregadas:
 
@@ -183,17 +185,16 @@ Prompt de trabajo:
 
 Contrasta siempre lo que responde el asistente con el tablero y con la API. Si la IA respondió sin llamada visible, **no** está verificado el MCP desde la IA. Inspector exitoso es otra evidencia, no un sustituto.
 
-## 7. Verifica antes de entregar (115–120 min)
+## 7. Verifica antes de entregar (camino mínimo)
 
-- [ ] Mi recurso abre por HTTPS en **mi** cuenta y puedo mostrar la entrada con alias.
-- [ ] Un recorrido completo con error, feedback y corrección quedó guardado.
-- [ ] Dos alias y tres intentos se ven en Participantes y en Ficha.
-- [ ] Reenviar el mismo evento no duplica; un reintento real sí crea otro.
-- [ ] El tablero y las tres herramientas MCP coinciden en cifras y denominadores.
-- [ ] No hay credenciales, nombres reales ni datos de estudiantes en el repositorio.
-- [ ] Sé qué no probé y quién debería probarlo.
+- [ ] Mi actividad abre por HTTPS en mi cuenta; uso un alias ficticio.
+- [ ] Hago un recorrido breve con una respuesta, corrección y cierre; el tablero refleja el registro y lo conserva al recargar.
+- [ ] Si tengo cliente MCP compatible, llamo a una herramienta de resumen y comparo con el tablero; si no, anoto la conexión pendiente.
+- [ ] No hay credenciales ni datos reales; no uso el backend del autor.
 
-Entrega: URL del repositorio, URL del sitio, URL del tablero y del MCP; capturas de la entrada, del contenido antes de la actividad, del feedback y del cierre; JSON de las herramientas; y tres frases: **Observé… / No puedo concluir… / La mejora que probaría es…**
+Entrega únicamente los tres enlaces reales (actividad, tablero y MCP, indicando pendientes) y una observación pedagógica: Observé… / No puedo concluir… / La mejora que probaría es…
+
+**Profundización opcional:** dos alias y tres intentos, deduplicación, comparación de las tres herramientas, pruebas automáticas, capturas y JSON. No se exige URL de repositorio, Inspector ni comandos al docente en la práctica inicial.
 
 ## Límites y costos, en corto
 
