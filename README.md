@@ -2,7 +2,7 @@
 
 Plantilla replicable para docentes: un recurso educativo publicado que **registra** las acciones de práctica de quien lo usa y un **MCP** que permite consultar esos registros desde tu propio asistente.
 
-Está pensada para que cada docente la **duplique en su propia cuenta**. El ejemplo publicado es del autor de la plantilla: sirve para mirar, no para escribir encima ni para alojar tu trabajo.
+Está pensada para que cada docente la **duplique en su propia cuenta**. El ejemplo publicado es del autor: sirve para observar la interfaz y el tablero, no para realizar nuevos recorridos que escriban datos ni para alojar tu trabajo.
 
 No es un despliegue institucional ni una plataforma de la universidad: es un **prototipo de aprendizaje**. Sirve para entender el circuito completo con datos de práctica y, si más adelante lo necesitas, para adaptarlo a tu propio contexto.
 
@@ -28,7 +28,7 @@ qué se pregunta y qué se registra.
 - Tu actividad: puedes usar la de ejemplo (viene incluida) o traer la tuya.
 - Una cuenta gratuita de publicación. Según la ruta: **Cloudflare** (la del ejemplo ya publicado)
   o **Vercel** (la variante nueva).
-- Una cuenta de asistente de IA que acepte conectores (para la última parte).
+- Una cuenta de asistente de IA que acepte conectores si está disponible (para la última parte; de lo contrario queda pendiente).
 - 30 a 40 minutos para recorrer la actividad y 20 más para mirar el tablero.
 
 **Dos palabras que verás explicadas una y otra vez.**
@@ -53,8 +53,7 @@ si dices «tengo Cloudflare», se trabaja solo con `plantilla/`. No se propone u
 no se usa el Worker ni el almacenamiento del autor y no se buscan ni migran cuentas o instancias ajenas.
 
 En palabras simples: **Cloudflare** guarda los registros dentro de tu propio Worker;
-**Vercel** los guarda en un espacio privado de tu propio proyecto. Para quien participa, la
-experiencia es idéntica: las mismas pantallas, el mismo tablero, las mismas reglas.
+**Vercel** los guarda en un espacio privado de tu propio proyecto. El propósito pedagógico y el contrato de registro son compartidos; las carpetas pueden contener objetos de referencia diferentes.
 
 Las dos rutas son caminos separados. Las plantillas pueden contener objetos de referencia distintos; comprueba el contenido real antes de afirmar que replicaste el ejemplo. Publicar en una **no** modifica la otra ni el ejemplo del autor.
 
