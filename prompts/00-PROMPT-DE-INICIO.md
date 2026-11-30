@@ -56,8 +56,14 @@ ENTREGA
 - Cierre en tres frases: «Comprobé… / No pude comprobar… / Siguiente acción y responsable».
 No declares publicado, guardado o conectado nada que no puedas mostrar con una prueba real.
 
+RUTA DE PUBLICACIÓN
+Antes de proponer nada, pregúntame cuál de las dos rutas del repositorio prefiero y trabaja solo con esa:
+- Cloudflare: `plantilla/` + `plantilla/README.md` (Worker, Durable Object SQLite, MCP).
+- Vercel: `variantes/vercel/` + `variantes/vercel/README.md` (funciones serverless + Vercel Blob privado; no requiere base de datos ni otra cuenta).
+No mezcles las dos rutas en el mismo despliegue y no modifiques el ejemplo ya publicado. Si elijo Vercel, el único servicio extra es activar el almacenamiento privado del mismo proyecto, y debe quedar claro cuántas acciones admite el plan gratuito antes de usarlo con un grupo real.
+
 MI CASO
 [TODO] Ruta o enlace de mi proyecto, o «empiezo desde cero».
 [TODO] Si ya tengo sitio publicado, su URL.
-[TODO] Qué cuenta propia usaré (GitHub y Cloudflare) y si autorizo publicar en este paso.
+[TODO] Qué cuenta propia usaré (GitHub y Cloudflare, o Vercel) y si autorizo publicar en este paso.
 ```

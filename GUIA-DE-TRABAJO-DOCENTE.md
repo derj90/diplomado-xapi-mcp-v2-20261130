@@ -4,6 +4,60 @@
 
 Esta guía acompaña al repositorio-plantilla y al ejemplo en vivo. No es un curso de programación: es el recorrido para que tengas **tu** recurso publicado, **tus** registros guardados y **tu** conector MCP consultando esos mismos registros, sin depender del entorno de otra persona.
 
+## Antes de comenzar / ¿Qué haremos hoy?
+
+**Propósito.** Que puedas mostrar una actividad tuya, ver qué hizo cada persona al recorrerla y
+consultar esos resultados desde tu asistente de IA. Todo con datos de práctica ficticios y sin
+exponer información personal.
+
+**Qué lograrás al terminar.**
+1. Tu actividad publicada, con un enlace que puedes compartir.
+2. Tu tablero: el grupo completo, la lista de nombres de práctica y la ficha de una persona.
+3. Tu conector de consulta, para pedirle a tu asistente un resumen del grupo.
+
+**Lo que no necesitas.** No necesitas programar, ni crear una base de datos, ni entender comandos.
+Los pasos técnicos están separados y los ejecuta tu agente de IA. Tú decides el contenido, revisas
+la actividad y lees el tablero.
+
+**Qué tener a mano.**
+- La actividad: la de ejemplo (incluida) o una propia.
+- Una cuenta gratuita de publicación, según la ruta que elijas.
+- Un asistente de IA que acepte conectores.
+- Tiempo: 30–40 minutos para recorrer la actividad como participante; 20 minutos para el tablero.
+
+**Dos ideas, en una frase cada una.**
+- **xAPI**: una manera estándar de dejar anotado qué hizo cada persona en la actividad.
+- **MCP**: un acuerdo que permite que tu asistente de IA lea esos registros con permiso, sin poder cambiarlos.
+
+**Cómo sabrás que funcionó.** La actividad pide un nombre de práctica, avisa que quedó registrada y
+termina con un cierre. En el tablero aparece esa persona con sus respuestas y su avance. Si pides un
+resumen a tu asistente, responde con las cifras del grupo, no con una historia inventada.
+
+### Elige una ruta y quédate en ella
+
+| Ruta | Cuándo conviene | Dónde están las instrucciones |
+|---|---|---|
+| **Cloudflare** (la del ejemplo) | Ya está publicada y funciona; quieres reproducirla tal cual | [`plantilla/README.md`](plantilla/README.md) |
+| **Vercel** (variante nueva) | Quieres una sola cuenta y que el almacenamiento se active dentro del mismo proyecto | [`variantes/vercel/README.md`](variantes/vercel/README.md) |
+
+Las dos rutas muestran las mismas 21 pantallas, el mismo tablero y las mismas reglas de registro.
+Cambia dónde se guardan los datos, no lo que aprende la persona. Publicar en una **no altera** la
+otra: el ejemplo en línea sigue intacto.
+
+### Si ya tienes un objeto, o si no lo tienes
+
+- **Ya tienes un objeto, un HTML o un SCORM:** consérvalo. Esta guía muestra cómo agregarle el
+  registro de acciones significativas sin cambiar su contenido ni su diseño.
+- **No tienes objeto:** recorre el de ejemplo completo. Sirve para entender el circuito antes de
+  adaptar uno propio.
+
+### Cómo entregar el trabajo a tu agente
+
+1. Copia el texto de [`prompts/00-PROMPT-DE-INICIO.md`](prompts/00-PROMPT-DE-INICIO.md).
+2. Pégalo en tu asistente de IA junto al enlace del repositorio o al ZIP.
+3. Indica la ruta elegida (Cloudflare o Vercel), tu actividad y qué cuentas tienes.
+4. Pide un aviso al cerrar cada etapa. Revisa la actividad y el tablero; el código lo revisa tu agente.
+
 Al terminar deberías poder decir, con evidencia:
 
 1. qué objeto didáctico estoy usando y por qué es el correcto;

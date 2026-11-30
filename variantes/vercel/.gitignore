@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.local
+.vercel/
+# Generados por scripts/preparar.mjs desde las fuentes compartidas del repo
+public/
+lib/actividad.mjs
+# Solo prueba local
+.datos-locales/
+.datos-e2e/

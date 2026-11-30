@@ -1,0 +1,150 @@
+{
+  "fecha": "2026-11-30T20:09:25.968Z",
+  "variante": "vercel · Vercel Blob privado (archivos de intento)",
+  "entorno": "Prueba local: servidor HTTP propio + almacenamiento de archivos que replica el control por ETag. Sin despliegue real ni servicios externos.",
+  "total": 28,
+  "correctas": 28,
+  "fallas": 0,
+  "pruebas": [
+    {
+      "prueba": "Tablero con datos vacíos responde sin error",
+      "resultado": "OK",
+      "detalle": "iniciados=0, tasa=null"
+    },
+    {
+      "prueba": "Configuración del objeto disponible, sin respuestas correctas",
+      "resultado": "OK",
+      "detalle": "5 preguntas"
+    },
+    {
+      "prueba": "Inicio registra el nombre de práctica",
+      "resultado": "OK",
+      "detalle": "estado 200"
+    },
+    {
+      "prueba": "Reenvío idéntico devuelve duplicado (idempotencia)",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Id reutilizado con otro contenido se rechaza",
+      "resultado": "OK",
+      "detalle": "estado 409"
+    },
+    {
+      "prueba": "Responder sin iniciar se rechaza",
+      "resultado": "OK",
+      "detalle": "estado 409"
+    },
+    {
+      "prueba": "Cambiar de práctica dentro del mismo intento se rechaza",
+      "resultado": "OK",
+      "detalle": "estado 409"
+    },
+    {
+      "prueba": "Respuesta incorrecta y corrección se registran",
+      "resultado": "OK",
+      "detalle": "puntajes 0 → 100, intento n.º 2"
+    },
+    {
+      "prueba": "Cierre con todas las decisiones",
+      "resultado": "OK",
+      "detalle": "puntaje final 100"
+    },
+    {
+      "prueba": "Intento cerrado no admite más eventos",
+      "resultado": "OK",
+      "detalle": "estado 409"
+    },
+    {
+      "prueba": "Alternativa inexistente se rechaza",
+      "resultado": "OK",
+      "detalle": "estado 400"
+    },
+    {
+      "prueba": "Campos no admitidos se rechazan",
+      "resultado": "OK",
+      "detalle": "estado 400"
+    },
+    {
+      "prueba": "Preflight del mismo origen responde 204",
+      "resultado": "OK",
+      "detalle": "estado 204"
+    },
+    {
+      "prueba": "Origen ajeno no puede escribir",
+      "resultado": "OK",
+      "detalle": "estado 403"
+    },
+    {
+      "prueba": "Resumen del grupo con lenguaje docente",
+      "resultado": "OK",
+      "detalle": "prácticas=1, tasa=100%, media=100%"
+    },
+    {
+      "prueba": "Desglose por acción significativa",
+      "resultado": "OK",
+      "detalle": "{\"initialized\":1,\"answered\":6,\"completed\":1,\"experienced\":3,\"interacted\":1}"
+    },
+    {
+      "prueba": "Estadística por pregunta registra la corrección",
+      "resultado": "OK",
+      "detalle": "intentos=1, respuestas=2, corrigió=1"
+    },
+    {
+      "prueba": "Lista de participantes muestra el nombre de práctica",
+      "resultado": "OK",
+      "detalle": "alias=Docente Prueba QA, avance=1"
+    },
+    {
+      "prueba": "Ficha individual con respuestas y reintentos",
+      "resultado": "OK",
+      "detalle": "intentos=1"
+    },
+    {
+      "prueba": "Ficha inexistente responde 404",
+      "resultado": "OK",
+      "detalle": ""
+    },
+    {
+      "prueba": "Seis acciones simultáneas se guardan todas (sin pérdida de escrituras)",
+      "resultado": "OK",
+      "detalle": "respuestas 200, 200, 200, 200, 200, 200; acciones guardadas=7"
+    },
+    {
+      "prueba": "MCP inicializa por HTTP",
+      "resultado": "OK",
+      "detalle": "servidor=educativo-ia-inventa-v1"
+    },
+    {
+      "prueba": "MCP declara las tres consultas de solo lectura",
+      "resultado": "OK",
+      "detalle": "get_activity_summary, get_event_breakdown, get_question_statistics"
+    },
+    {
+      "prueba": "Consulta MCP devuelve los mismos datos del tablero",
+      "resultado": "OK",
+      "detalle": "completados=1"
+    },
+    {
+      "prueba": "MCP no expone herramientas de escritura",
+      "resultado": "OK",
+      "detalle": "{\"content\":[{\"type\":\"text\",\"text\":\"MCP error -32602: Tool borrar_todo not found\"}],\"isError\":true}"
+    },
+    {
+      "prueba": "Cada acción guarda su declaración xAPI 1.0.3",
+      "resultado": "OK",
+      "detalle": "7 declaraciones en el intento"
+    },
+    {
+      "prueba": "La declaración de respuesta describe la interacción",
+      "resultado": "OK",
+      "detalle": "alternativas=3"
+    },
+    {
+      "prueba": "El cupo de intentos corta con 429",
+      "resultado": "OK",
+      "detalle": "estados 200, 429"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "kit-educativo-xapi-mcp-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Variante Vercel del kit educativo xAPI + MCP: mismas pantallas, tablero y contrato que la variante Cloudflare, con almacenamiento Vercel Blob privado.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "preparar": "node scripts/preparar.mjs",
+    "verificar": "node scripts/preparar.mjs --verificar",
+    "build": "node scripts/preparar.mjs",
+    "local": "node scripts/preparar.mjs && node scripts/servidor-local.mjs",
+    "e2e": "node scripts/preparar.mjs && node scripts/e2e.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@vercel/blob": "^2.3.0",
+    "zod": "4.6.7"
+  }
+}

@@ -4,6 +4,71 @@ Plantilla replicable del taller **Módulo 3, Parte C** del Diplomado IA y Tecnol
 
 Está pensada para que cada docente la **duplique en su propia cuenta**. El ejemplo publicado es del autor del taller: sirve para mirar, no para escribir encima.
 
+## Antes de comenzar / ¿Qué haremos hoy?
+
+**Para qué.** Publicar una actividad breve de práctica docente y, al mismo tiempo, poder ver qué
+hizo cada persona: quién entró, qué respondió, qué corrigió y quién terminó. Es la Parte C del
+Módulo 3: pasar de «tengo un recurso» a «tengo un recurso con evidencia de uso».
+
+**Qué lograrás.** Tres enlaces tuyos al terminar:
+
+1. la actividad, para que la recorra tu grupo;
+2. tu tablero, donde ves al grupo completo y la ficha de una persona por su nombre de práctica;
+3. una dirección que tu asistente de IA puede consultar para resumir esos resultados.
+
+**Lo que NO necesitas saber.** No necesitas programar, ni crear una base de datos, ni instalar
+herramientas en tu computador. Tu agente de IA hace la parte técnica; tú decides qué se enseña,
+qué se pregunta y qué se registra.
+
+**Qué tener a mano.**
+- Tu actividad: puedes usar la de ejemplo (viene incluida) o traer la tuya.
+- Una cuenta gratuita de publicación. Según la ruta: **Cloudflare** (la del ejemplo ya publicado)
+  o **Vercel** (la variante nueva).
+- Una cuenta de asistente de IA que acepte conectores (para la última parte).
+- 30 a 40 minutos para recorrer la actividad y 20 más para mirar el tablero.
+
+**Dos palabras que verás explicadas una y otra vez.**
+- **xAPI**: una forma estándar de anotar qué hizo cada persona en la actividad, para poder leerlo
+  después.
+- **MCP**: un acuerdo que permite que tu asistente de IA consulte esos registros con permiso, sin
+  poder modificarlos.
+
+**Cómo sabrás que terminó.** La actividad abre, acepta un nombre de práctica y avisa «Práctica
+registrada». Al final hay cierre. En el tablero aparece esa persona con sus respuestas y su avance.
+Si le pides un resumen a tu asistente, responde con las cifras reales del grupo.
+
+### Elige tu ruta: Cloudflare o Vercel
+
+| Si tu situación es… | Ruta |
+|---|---|
+| Quieres seguir el ejemplo ya publicado y no tocar nada | **Cloudflare** (lo que ya existe) |
+| Quieres una sola cuenta, sin crear base de datos, con vista previa de cada cambio | **Vercel** ([`variantes/vercel/`](variantes/vercel/README.md)) |
+| Harás varias jornadas al mes con grupos grandes | Revisa «Cuánto alcanza» en la ruta elegida antes de decidir |
+
+En palabras simples: **Cloudflare** guarda los registros dentro del propio sitio publicado;
+**Vercel** los guarda en un espacio privado del mismo proyecto. Para quien participa, la
+experiencia es idéntica: mismas 21 pantallas, mismo tablero, mismas reglas.
+
+La versión Cloudflare que ya está en línea **no se modifica** al usar la variante Vercel: son dos
+caminos separados, cada uno con sus propias instrucciones.
+
+### Si ya tienes un objeto, y si no lo tienes
+
+- **Ya tienes un objeto o un HTML/SCORM:** la guía muestra cómo conservarlo y agregarle el registro
+  de acciones sin rehacer su contenido.
+- **No tienes objeto:** usa el de ejemplo tal como está; sirve para aprender el circuito completo
+  antes de adaptar uno propio.
+
+### Cómo entregar el trabajo a tu agente
+
+1. Abre [`prompts/00-PROMPT-DE-INICIO.md`](prompts/00-PROMPT-DE-INICIO.md) y copia el texto completo.
+2. Pégalo en tu asistente de IA junto con el enlace de este repositorio (o el ZIP descargado).
+3. Responde sus preguntas: qué actividad usarás, qué ruta elegiste y qué cuenta tienes.
+4. Pídele que te avise al terminar cada etapa; tú revisas la actividad y el tablero, no el código.
+
+Los pasos técnicos de publicación están escritos para que los ejecute tu agente. Tú apruebas,
+revisas y decides; no necesitas entender cada comando.
+
 ## Enlaces del ejemplo (para observar)
 
 Worker: <https://diplomado-xapi-mcp-v2-20261130.david-reyes-j.workers.dev>
@@ -40,13 +105,17 @@ Repositorio ≠ sitio publicado ≠ API ≠ tablero ≠ MCP: son cinco cosas dis
 GUIA-DE-TRABAJO-DOCENTE.md   guía principal
 prompts/                     prompt de inicio y prompts por etapa, listos para copiar
 guia/                        documentación de apoyo
-plantilla/                   plantilla replicable: Worker, Durable Object SQLite, MCP y frontend
+plantilla/                   plantilla replicable ruta Cloudflare: Worker, Durable Object SQLite, MCP y frontend
+variantes/vercel/            variante replicable ruta Vercel: funciones serverless + Vercel Blob privado
 docs/                        sitio publicado del ejemplo (GitHub Pages)
 backend/                     Worker del ejemplo publicado (API, tablero y MCP)
 skills/                      cuatro skills portables
 ```
 
-`docs/` es el origen del sitio de ejemplo. `plantilla/` es lo que tú copias. `backend/` es la instancia ya desplegada del autor: **no la despliegues encima**.
+`docs/` es el origen del sitio de ejemplo. `plantilla/` es lo que tú copias si eliges Cloudflare.
+`variantes/vercel/` es lo que copias si eliges Vercel; reutiliza las mismas pantallas y la misma
+configuración desde `backend/` al prepararse, sin duplicar el objeto. `backend/` es la instancia ya
+desplegada del autor: **no la despliegues encima**.
 
 ## Duplica en tu cuenta (5 pasos)
 

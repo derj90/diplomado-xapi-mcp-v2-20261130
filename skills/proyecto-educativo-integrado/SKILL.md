@@ -48,6 +48,7 @@ Actúa como diseñador instruccional, integrador xAPI/MCP y verificador. Españo
 3. Para el ejemplo nuevo ejecuta `npm ci`, `npm test`, `npm run check` y arranca runtime. En un proyecto existente conserva su pipeline; no reemplaces package.json ni config. Usa el Worker como backend aislado solo si hace falta.
 4. En Pages, sigue `guia/ADAPTAR-PAGES.md`: origen exacto sin ruta, project/version en el payload y almacén independiente; CORS no autoriza personas ni distingue rutas del mismo origen. No prometas seguridad multiusuario.
 5. Publica solo en cuenta/proyecto autorizados, sin activar pagos. La cuenta Free de IA no se descarta de antemano. Si usas Cloudflare, verifica plan/recursos y URL HTTP real, no solo respuesta del comando deploy.
+   Ruta alternativa Vercel (`variantes/vercel/`): mismo contrato, funciones serverless y **Vercel Blob privado** dentro del mismo proyecto; no requiere base de datos externa. Antes de publicar, confirma el cupo de operaciones del plan (Hobby: 2.000 operaciones avanzadas al mes; cada acción registrada consume una) y no prometas coste cero. No simules producción con el disco local: `MODO_LOCAL=1` es solo para pruebas.
 6. Aplica `mcp-educativo` y realiza prueba común: contar antes; iniciar UUID nuevo; equivocarse; pista si existe; corregir; segunda decisión; finalizar; recargar; consultar tools; contrastar cifras y denominadores.
 7. Entrega `Comprobé / No comprobé / Siguiente acción y responsable`. No declares conversación IA conectada por un test de Inspector; no declare Pages público por emulación local.
 
