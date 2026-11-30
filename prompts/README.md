@@ -4,6 +4,10 @@ Instrucciones listas para copiar y pegar en tu agente de desarrollo (Codex, Clau
 
 Es un ejercicio de práctica con nombres inventados. No es un despliegue institucional y no necesita autorizaciones de nadie: el agente avanza con decisiones gratuitas y reversibles y solo se detiene ante un gasto, una acción irreversible o un acceso que no tiene.
 
+## Camino mínimo (prioritario)
+
+Entrega el ZIP completo y el prompt de inicio; GitHub no es requisito. El agente lee solo los archivos necesarios para tu plataforma y avanza hasta actividad, tablero y MCP. Los demás prompts y skills se consultan únicamente si hacen falta. Una comprobación básica basta para la práctica; las pruebas integrales y evidencias técnicas son opcionales.
+
 ## Orden de lectura del repositorio
 
 1. `README.md` — qué es esto y cómo se duplica.
@@ -17,7 +21,7 @@ Es un ejercicio de práctica con nombres inventados. No es un despliegue institu
 Usa el [prompt de inicio](00-PROMPT-DE-INICIO.md) tal cual. Agrega al final la ruta del proyecto y, si existe, la URL del sitio publicado.
 
 **Caso 2 · Descargaste el ZIP** (tu agente solo ve archivos que tú cargas).
-Sube al agente estos archivos: `README.md`, `GUIA-DE-TRABAJO-DOCENTE.md`, el prompt de inicio y, cuando llegue el momento, cada prompt de etapa. Adjunta también tu proyecto (HTML/JS, ZIP, carpeta o exportación SCORM). Si tu agente no acepta carpetas, súbelas comprimidas.
+Sube el ZIP completo una vez y pega el prompt de inicio. Si tu asistente no puede abrir ZIP, entrega únicamente los archivos concretos que necesite o utiliza una herramienta con manejo de archivos. No crees un repositorio para suplir esa limitación.
 
 **Caso 3 · Tu agente no tiene acceso a Internet ni conectores MCP.**
 No es un bloqueo: el agente puede preparar todo y dejar el último paso (conectar el conector en tu asistente) documentado para que lo hagas tú. Pídelo explícitamente en el prompt de inicio.
@@ -31,7 +35,7 @@ No es un bloqueo: el agente puede preparar todo y dejar el último paso (conecta
 - **Una sola ruta.** Si elegiste Vercel, no se propone Cloudflare, y al revés. No se usa el backend del autor ni se buscan cuentas ajenas.
 - **No heredar la demo.** Las URLs, cupos y fechas de cierre de la demo del autor no se copian a tu copia.
 - **No declarar «publicado», «guardado» o «conectado»** sin una prueba real que lo muestre.
-- **Entregar evidencia**: ruta de archivo, comando ejecutado, salida, URL y resultado esperado.
+- **Entregar evidencia mínima**: URL real, registro comprobado y pendientes. Comandos y salidas solo al diagnosticar o profundizar.
 
 ## Etapas
 
@@ -43,7 +47,7 @@ No es un bloqueo: el agente puede preparar todo y dejar el último paso (conecta
 | [`03-registro-xapi.md`](03-registro-xapi.md) | instrumentar | contrato de eventos, adaptador y validación |
 | [`04-dashboard-docente.md`](04-dashboard-docente.md) | leer los registros | resumen, participantes por nombre de práctica y ficha individual |
 | [`05-mcp.md`](05-mcp.md) | consultar desde tu asistente | MCP de lectura verificado con llamadas reales |
-| [`06-prueba-integral.md`](06-prueba-integral.md) | antes de entregar | flujo completo nombre → acciones → registro → tablero → MCP |
+| [`06-prueba-integral.md`](06-prueba-integral.md) | opcional, para profundizar o diagnosticar | flujo completo nombre → acciones → registro → tablero → MCP |
 | [`07-resolucion-de-problemas.md`](07-resolucion-de-problemas.md) | algo falla | primera capa rota y reparación mínima |
 
 El prompt de inicio ya pide el plan; los demás se usan solo cuando esa etapa llega.
