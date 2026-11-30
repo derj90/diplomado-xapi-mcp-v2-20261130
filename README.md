@@ -6,6 +6,8 @@ Está pensada para que cada docente la **duplique en su propia cuenta**. El ejem
 
 No es un despliegue institucional ni una plataforma de la universidad: es un **prototipo de aprendizaje**. Sirve para entender el circuito completo con datos de práctica y, si más adelante lo necesitas, para adaptarlo a tu propio contexto.
 
+> **Ruta rápida (prioritaria): ZIP + publicación directa.** GitHub, GitHub Pages, fork, rama, push y URL de repositorio son opcionales; nunca se exigen si el docente entregó los archivos. No leer ni instalar todas las skills: usar solo lo necesario. Trabajar con una cuenta de publicación propia, datos ficticios y un proyecto nuevo o autorizado. Si el asistente no puede desplegar archivos o usar terminal/conector, entregar la carpeta preparada y el único paso humano necesario; no reconstruir ni cambiar de plataforma.
+
 ## Antes de comenzar / ¿Qué haremos hoy?
 
 **Para qué.** Publicar una actividad breve de práctica docente y, al mismo tiempo, poder ver qué
@@ -54,7 +56,7 @@ En palabras simples: **Cloudflare** guarda los registros dentro de tu propio Wor
 **Vercel** los guarda en un espacio privado de tu propio proyecto. Para quien participa, la
 experiencia es idéntica: las mismas pantallas, el mismo tablero, las mismas reglas.
 
-Las dos rutas son caminos separados. Publicar en una **no** modifica la otra ni el ejemplo del autor.
+Las dos rutas son caminos separados. Las plantillas pueden contener objetos de referencia distintos; comprueba el contenido real antes de afirmar que replicaste el ejemplo. Publicar en una **no** modifica la otra ni el ejemplo del autor.
 
 ### Esto es práctica, no un trámite institucional
 
@@ -144,23 +146,19 @@ skills/                      cuatro skills portables
 configuración desde `backend/` al prepararse, sin duplicar el objeto. `backend/` es la instancia ya
 desplegada del autor: **no la despliegues encima**.
 
-## Duplica en tu cuenta (5 pasos)
+## Publica tu copia · ruta rápida sin GitHub
 
-1. **Copia el repositorio.** Usa *Use this template* / *Fork*, o descarga el ZIP. Trabaja en **tu** cuenta de GitHub.
-2. **Publica el frontend.** Activa GitHub Pages en tu repositorio (Settings → Pages → rama `main`, carpeta `/docs`). Tu sitio quedará en `https://TU-USUARIO.github.io/TU-REPO/`.
-3. **Publica tu Worker.** `cd plantilla && npm ci && npm test && npm run check`, luego `npm run deploy`. Antes de desplegar, en `plantilla/wrangler.jsonc` cambia `"name"` por un nombre **único y propio** y ajusta `PAGES_ORIGIN` a tu origen exacto (`https://TU-USUARIO.github.io`, sin `/TU-REPO/` ni barra final), `PAGES_PROJECTS` y los cupos.
-4. **Conecta frontend y API.** En tu HTML, antes de tus scripts:
-   ```html
-   <script src="https://TU-WORKER.workers.dev/adapter.js"
-           data-api="https://TU-WORKER.workers.dev"
-           data-project="TU-PROYECTO"></script>
-   ```
-   Prueba un recorrido real **desde tu sitio publicado**, no solo en local.
-5. **Conecta el MCP.** Agrega como conector remoto `https://TU-WORKER.workers.dev/mcp?project=TU-PROYECTO` en tu asistente compatible con MCP y pide las herramientas por nombre. Verifica la llamada y el JSON; una respuesta narrada sin llamada visible no prueba nada.
+1. Descarga el ZIP completo y entrégalo a tu asistente con el [prompt de inicio](prompts/00-PROMPT-DE-INICIO.md). No necesita crear ni importar un repositorio.
+2. Elige una sola plataforma. **Cloudflare:** desde `plantilla/`, configura un nombre único y publica el Worker con sus assets y Durable Object mediante Wrangler (`npm ci && npm run deploy`), en tu propia cuenta. La plantilla contiene objetos de referencia anteriores; no promete una réplica exacta del ejemplo de 21 pantallas. **Vercel:** sigue [su ruta directa](variantes/vercel/README.md), prepara los activos del ZIP completo, crea/conecta Blob privado y despliega la carpeta preparada mediante CLI o herramienta con acceso autorizado.
+3. Abre la URL HTTPS que devuelve la plataforma, realiza un recorrido ficticio y comprueba que aparece en el tablero tras recargar.
+4. Consulta el MCP de tu proyecto si tu asistente admite la conexión. Si no, revisa el tablero y deja la conexión como pendiente.
+5. Conserva tus tres enlaces (actividad, tablero, MCP) y una observación pedagógica. Las pruebas exhaustivas y el control de versiones son profundización opcional.
+
+Si ya tienes una actividad alojada en GitHub Pages, puedes conservarla y consultar [la adaptación específica](guia/ADAPTAR-PAGES.md). No es la ruta de quien empieza desde un ZIP.
 
 ### Cuentas y permisos
 
-- Necesitas **tu** cuenta de GitHub y **tu** cuenta de Cloudflare. No uses la de otra persona ni pidas sus claves.
+- Necesitas solo tu cuenta de Cloudflare o Vercel, según tu ruta, y acceso de publicación autorizado. GitHub es opcional.
 - **Nunca** pegues tokens, contraseñas ni claves en el repositorio, en el HTML o en el chat. Este proyecto no las necesita: no hay credenciales en el código ni en el ZIP.
 - No actives planes de pago para completar el ejercicio y no modifiques Workers ajenos.
 - Los datos son **ficticios**. Es un prototipo de aprendizaje: la revisión del contenido por un especialista queda a tu cargo y no sustituye una plataforma de curso.
