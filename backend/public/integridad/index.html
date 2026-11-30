@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<script src="../adapter.js?v=3" data-project="integridad-ia-v2" data-resume="true"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA e integridad académica · Demo UMCE</title>
+<meta name="description" content="Objeto de aprendizaje interactivo sobre integridad académica en el uso de IA generativa. Demostración creada con la biblioteca derj-skills.">
+<style>
+:root{
+  --papel:#faf6ef; --nota:#f3ecdd; --blanco:#ffffff;
+  --tinta:#23201c; --tinta-suave:#5a544b;
+  --acento:#1d4e89; --acento-osc:#16406f;
+  --terracota:#a63d2f; --ok:#1b5e20; --mal:#b3261e; --foco:#b45309;
+  --borde:#e2d9c8; --borde-fuerte:#c9bda6;
+}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0 auto;max-width:44rem;padding:1.25rem 1.25rem 2.5rem;background:var(--papel);
+  color:var(--tinta);line-height:1.65;
+  font-family:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif}
+button,input,textarea,select,.sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acento)}
+.saltar{position:absolute;left:-9999px}
+.saltar:focus{left:1rem;top:1rem;background:var(--blanco);padding:.5rem 1rem;border:2px solid var(--foco);z-index:10}
+header{margin-bottom:1.5rem}
+header{padding-bottom:1.1rem;border-bottom:3px double var(--borde-fuerte)}
+.marca{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-suave)}
+h1{margin:.4rem 0 .15rem;font-size:1.7rem;font-weight:700;line-height:1.2}
+.lema{margin:0;font-style:italic;color:var(--tinta-suave)}
+.progreso{margin-top:.9rem}
+.barra{background:var(--nota);border:1px solid var(--borde);border-radius:99px;height:12px;overflow:hidden}
+.barra>div{background:var(--acento);height:100%;width:0%;transition:width .3s ease}
+.progreso p{margin:.35rem 0 0;font-size:.8rem;color:var(--tinta-suave);letter-spacing:.03em}
+main{min-height:20rem}
+.pantalla[hidden]{display:none}
+.pantalla{animation:aparecer .35s ease both}
+@keyframes aparecer{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kicker{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terracota);
+  margin:0 0 .3rem}
+.kicker.neutro{color:var(--tinta-suave)}
+h2{font-size:1.35rem;margin:0 0 .8rem;line-height:1.3}
+h2:focus{outline:none}
+h3{font-size:1.08rem;margin:1.1rem 0 .4rem}
+p{margin:.55rem 0}
+.caja{background:var(--blanco);border:1px solid var(--borde);border-radius:10px;
+  padding:1rem 1.15rem;margin:.9rem 0;box-shadow:0 1px 3px rgba(35,32,28,.06)}
+.aviso{background:var(--nota);border-left:4px solid var(--acento);border-radius:0 8px 8px 0;
+  padding:.8rem 1.1rem;margin:.9rem 0}
+.aviso p{margin:.35rem 0}
+.hilo{background:var(--blanco);border:1px solid var(--borde);border-left:5px solid var(--terracota);
+  border-radius:0 10px 10px 0;padding:1rem 1.15rem;margin:1rem 0;box-shadow:0 1px 3px rgba(35,32,28,.06)}
+.hilo .etiqueta{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terracota);margin:0 0 .4rem}
+.hilo p{margin:.45rem 0}
+.finchela{font-size:.8rem;color:var(--tinta-suave);font-style:italic}
+.caso{background:var(--blanco);border:1px solid var(--borde);border-radius:10px;
+  padding:1rem 1.15rem;margin:1rem 0;box-shadow:0 1px 3px rgba(35,32,28,.06)}
+.caso[hidden]{display:none}
+.caso h3{margin-top:.2rem}
+button{font:inherit;font-size:.95rem;min-height:44px;padding:10px 20px;border-radius:8px;cursor:pointer;
+  background:var(--acento);color:#fff;border:2px solid var(--acento)}
+button:hover{background:var(--acento-osc)}
+button:disabled{background:#b9b2a6;border-color:#b9b2a6;color:#4a443b;cursor:not-allowed}
+button.secundario{background:transparent;color:var(--acento)}
+button.secundario:hover{background:var(--nota)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+fieldset{border:none;margin:.8rem 0;padding:0}
+legend{font-weight:700;font-family:inherit;margin-bottom:.4rem;padding:0}
+.opcion{display:block;width:100%;text-align:left;margin:.45rem 0;background:var(--blanco);
+  color:var(--tinta);border:2px solid var(--borde);border-radius:10px;line-height:1.5;padding:12px 16px}
+.opcion:hover{border-color:var(--borde-fuerte);background:var(--nota)}
+.opcion[aria-pressed="true"]{border-color:var(--acento);background:var(--nota);font-weight:600;
+  box-shadow:inset 4px 0 0 var(--acento)}
+.fb{border-radius:0 8px 8px 0;padding:.85rem 1.1rem;margin:.7rem 0;font-size:.98rem}
+.fb[hidden]{display:none}
+.fb.ok{background:#edf2ea;border-left:5px solid var(--ok)}
+.fb.mal{background:#f7e7e4;border-left:5px solid var(--mal)}
+.fb.neutro{background:var(--nota);border-left:5px solid var(--acento)}
+.simbolo{font-weight:700;margin-right:.4rem}
+.tarjeta{border:1px solid var(--borde);border-radius:10px;background:var(--blanco);
+  padding:1rem 1.15rem;margin:1rem 0;box-shadow:0 1px 3px rgba(35,32,28,.06)}
+.tarjeta h3{margin:.1rem 0 .5rem;padding-top:.55rem;border-top:4px solid var(--acento);margin-top:.9rem}
+.tarjeta:nth-of-type(2) h3{border-top-color:var(--terracota)}
+.tarjeta:nth-of-type(3) h3{border-top-color:var(--ok)}
+.tarjeta .dorso[hidden]{display:none}
+.tarjeta .dorso{border-top:1px dashed var(--borde-fuerte);margin-top:.8rem;padding-top:.8rem}
+.tarjeta .dorso p{margin:.3rem 0}
+.anticipa-botones{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+label{display:block;margin:.55rem 0 .2rem;font-weight:600}
+textarea,input[type="text"]{width:100%;min-height:44px;font-size:.98rem;padding:10px;
+  border:2px solid var(--borde);border-radius:8px;background:var(--blanco);color:var(--tinta)}
+textarea{min-height:92px;line-height:1.5}
+select{min-height:44px;padding:8px;border:2px solid var(--borde);border-radius:8px;background:var(--blanco);color:var(--tinta);font-size:.95rem;width:100%}
+.campos-lista{list-style:none;padding-left:0;margin:.4rem 0}
+.campos-lista li{margin:.4rem 0;padding-left:1.4rem;position:relative}
+.campos-lista li::before{position:absolute;left:0;font-weight:700}
+.campos-lista li.cumple::before{content:"\2713";color:var(--ok)}
+.campos-lista li.falta::before{content:"\2717";color:var(--mal)}
+.navegacion{display:flex;gap:.75rem;justify-content:space-between;align-items:center;
+  margin-top:1.5rem;padding-top:1.1rem;border-top:3px double var(--borde-fuerte)}
+.navegacion>div{display:flex;gap:.6rem;flex-wrap:wrap}
+#pista{margin:.6rem 0 0;font-size:.85rem;color:var(--tinta-suave);font-style:italic}
+footer{margin-top:1.6rem;padding-top:.9rem;border-top:1px solid var(--borde);
+  font-size:.8rem;color:var(--tinta-suave)}
+.anuncio-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sintesis li{margin:.5rem 0}
+.limite{font-size:.92rem;color:var(--tinta-suave)}
+@media (max-width:480px){
+  h1{font-size:1.4rem}
+  .navegacion{flex-direction:column-reverse;align-items:stretch}
+  .navegacion button{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
+@media print{
+  header,.navegacion,footer,.sin-print,.anuncio-sr{display:none !important}
+  #p10[hidden]{display:block}
+  body{max-width:none}
+}
+.figura{margin:1.4rem auto 0;max-width:30rem;}
+.figura img{display:block;width:100%;height:auto;border:1.5px solid #d8cfbd;border-radius:10px;}
+.figura svg{display:block;width:100%;height:auto;background:#faf6ef;border:1.5px solid #d8cfbd;border-radius:10px;}
+.figura figcaption{font-size:.78rem;color:#5a544b;margin:.45rem 0 0;text-align:right;letter-spacing:.02em;}
+@media print{.figura{break-inside:avoid;}}
+
+/* ── Dirección de arte v0.4 · cuaderno editorial contemporáneo ── */
+:root{
+  --papel:#f7f3eb; --nota:#eee6d8; --blanco:#fffefa;
+  --tinta:#20252b; --tinta-suave:#58616a;
+  --acento:#245b83; --acento-osc:#173e5d;
+  --terracota:#b34b38; --ok:#27634b; --mal:#a63b32; --foco:#c07818;
+  --borde:#ded5c7; --borde-fuerte:#bdb09d;
+  --sombra:0 14px 34px rgba(39,43,46,.07);
+}
+body{
+  max-width:76rem;padding:0 2.4rem 4rem;background:
+  radial-gradient(ellipse at 8% 4%,rgba(179,75,56,.055),transparent 28rem),
+  radial-gradient(ellipse at 92% 20%,rgba(36,91,131,.06),transparent 30rem),var(--papel);
+  font-size:1.04rem;line-height:1.72;
+}
+header{
+  position:relative;margin:0 -2.4rem 2.6rem;padding:2rem 2.4rem 1.35rem;
+  border-bottom:1px solid var(--borde-fuerte);
+  background:rgba(255,254,250,.78);
+}
+.marca{display:flex;align-items:center;gap:.7rem;font-size:.68rem;letter-spacing:.19em}
+.marca:before{content:"";display:inline-block;width:2.1rem;height:3px;background:var(--terracota)}
+h1{font-size:clamp(2rem,4vw,3.35rem);letter-spacing:-.045em;max-width:58rem;margin:.65rem 0 .35rem}
+.lema{font-size:1.12rem;max-width:48rem}
+.progreso{max-width:72rem;margin-top:1.5rem}
+.barra{height:7px;border:0;background:#e7e0d5}
+.barra>div{background:linear-gradient(90deg,var(--terracota),var(--acento));}
+.progreso p{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase}
+main{max-width:72rem;margin:0 auto;min-height:28rem}
+.pantalla{animation:aparecer .4s ease both}
+h2{font-size:clamp(1.65rem,3vw,2.55rem);letter-spacing:-.035em;line-height:1.12;max-width:19ch;margin:0 0 1.2rem}
+h3{font-size:1.13rem;letter-spacing:-.015em}
+p{max-width:72ch}
+.kicker{font-size:.68rem;font-weight:750;letter-spacing:.18em;margin-bottom:.7rem}
+.caja,.caso,.tarjeta,.hilo{
+  background:var(--blanco);border:1px solid var(--borde);border-radius:3px;
+  box-shadow:var(--sombra);padding:1.35rem 1.5rem;
+}
+.caja h3:first-child,.caso h3:first-child{margin-top:0}
+.aviso{background:#e9eef0;border-left:4px solid var(--acento);border-radius:0;padding:1rem 1.35rem}
+.hilo{border:1px solid var(--borde);border-left:5px solid var(--terracota);border-radius:3px 12px 12px 3px}
+.hilo .etiqueta{font-size:.65rem;font-weight:750;letter-spacing:.18em}
+.figura{max-width:38rem;margin:1.5rem auto 1.8rem}
+.figura svg{
+  border:1px solid #d9d0c2;border-radius:4px 18px 4px 18px;
+  box-shadow:0 16px 35px rgba(35,32,28,.09);
+}
+.figura figcaption{font-size:.7rem;text-align:left;letter-spacing:.04em;margin:.65rem .2rem}
+button{font-weight:650;letter-spacing:.005em;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(24,54,76,.13)}
+button:not(.opcion):not(.secundario){border-radius:4px 12px 4px 12px}
+button.secundario{border-radius:4px 12px 4px 12px}
+.opcion{
+  position:relative;padding:1rem 1.2rem 1rem 3.1rem;border-radius:4px 12px 4px 12px;
+  line-height:1.55;background:var(--blanco);box-shadow:0 2px 8px rgba(35,32,28,.035);
+}
+.opcion:before{
+  content:"";position:absolute;left:1.15rem;top:1.3rem;width:.85rem;height:.85rem;
+  border:1.5px solid var(--borde-fuerte);border-radius:50%;
+}
+.opcion[aria-pressed="true"]{background:#edf2f4;border-color:var(--acento);box-shadow:inset 4px 0 0 var(--acento)}
+.opcion[aria-pressed="true"]:before{background:var(--acento);border-color:var(--acento);box-shadow:inset 0 0 0 3px white}
+.tarjeta{position:relative;overflow:hidden;padding-top:1.3rem}
+.tarjeta h3{border-top:0!important;padding-top:.2rem;margin-top:.2rem}
+.tarjeta:before{content:"";display:block;width:3rem;height:4px;background:var(--acento);margin-bottom:1rem}
+#tj2:before{background:var(--terracota)}
+#tj3:before{background:var(--ok)}
+.fb{border-radius:3px 12px 3px 12px;padding:1rem 1.2rem;line-height:1.6}
+.fb.ok{background:#e9f0eb;border-left:5px solid var(--ok)}
+.fb.mal{background:#f6e9e5;border-left:5px solid var(--mal)}
+.fb.neutro{background:#e9eef0;border-left:5px solid var(--acento)}
+.navegacion{max-width:72rem;margin:2.5rem auto 0;padding-top:1.25rem}
+#pista{font-style:normal;font-size:.78rem}
+footer{max-width:72rem;margin:2rem auto 0}
+#p1{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(18rem,.92fr);column-gap:3.2rem;align-items:start}
+#p1 h2,#p1 .lead,#p1 .caja,#p1 .aviso,#p1 .limite{grid-column:1}
+#p1 h2{grid-row:1;margin-bottom:.2rem}
+#p1 .figura{grid-column:2;grid-row:1 / span 3;width:100%;max-width:none;margin:.2rem 0 0}
+#p1 .lead{font-size:1.15rem;line-height:1.7}
+#p1 .caja{margin-top:.7rem}
+#p1 .aviso{font-size:.94rem}
+#p1 .limite{font-size:.84rem}
+#p3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 1.2rem}
+#p3 .kicker,#p3 h2,#p3>p{grid-column:1/-1}
+#p3 .tarjeta{margin:.2rem 0;display:flex;flex-direction:column}
+#p3 .tarjeta .dorso{margin-top:auto}
+#p3 .limite{grid-column:1/-1}
+#p4 .hilo{margin:1.5rem 0}
+#p4 fieldset{max-width:58rem;margin:1.5rem auto}
+#p5 .caso{margin:1.2rem 0}
+#p5 .caso h3{font-size:1.25rem}
+#p6 .caja{max-width:58rem;margin:1.5rem auto}
+#p7 .caso{max-width:58rem;margin:1rem auto}
+#p8 .caja{max-width:58rem;margin:1.5rem auto}
+#p9 .hilo{max-width:62rem;margin:1.5rem auto}
+#p10 .caja,#p10 .aviso{max-width:62rem}
+@media(max-width:850px){
+  body{padding:0 1.25rem 3rem}
+  header{margin:0 -1.25rem 2rem;padding:1.5rem 1.25rem 1.1rem}
+  #p1{display:block}
+  #p1 .figura{max-width:34rem;margin:1.2rem auto}
+  #p3{grid-template-columns:1fr}
+  #p3 .kicker,#p3 h2,#p3>p,#p3 .limite{grid-column:auto}
+}
+@media(max-width:520px){
+  body{font-size:1rem;padding:0 1rem 2.5rem}
+  header{margin:0 -1rem 1.5rem;padding:1.3rem 1rem 1rem}
+  h1{font-size:2rem}
+  h2{font-size:1.65rem}
+  .caja,.caso,.tarjeta,.hilo{padding:1rem}
+  .figura{margin:1rem auto}
+}
+@media(prefers-reduced-motion:reduce){
+  button{transition:none}
+}
+@media print{
+  body{max-width:none;padding:0;background:white}
+  header{margin:0;padding:0 0 1rem;background:white}
+  main{max-width:none}
+}
+
+/* Ilustraciones originales v0.5 */
+.figura-editorial{max-width:100%;margin:1.2rem auto 1.8rem}
+.figura-editorial svg{display:block;width:100%;height:auto;border:0;border-radius:18px;box-shadow:0 18px 42px rgba(35,45,52,.12)}
+#p1 .figura-editorial{align-self:start}
+@media(max-width:850px){#p1 .figura-editorial{max-width:36rem}}
+
+/* ── v0.7 · Centrado y reducción de carga (diseño-visual-objeto §3–§4) ── */
+body{max-width:64rem;padding:0 1.6rem 3.5rem}
+header{margin:0 -1.6rem 2rem;padding:1.5rem 1.6rem 1.1rem}
+h1,.lema{max-width:none}
+.progreso{max-width:46rem;margin:1.4rem auto 0}
+main{max-width:46rem;margin-left:auto;margin-right:auto}
+h2{max-width:none}
+p{max-width:none}
+#p1{display:block}
+#p1 .lead{font-size:1.08rem}
+#p1 .figura{max-width:30rem;margin:1.4rem auto}
+#p3{display:block}
+#p3 .tarjeta{margin:1rem 0}
+#p4 fieldset,#p6 .caja,#p7 .caso,#p8 .caja,#p9 .hilo,#p10 .caja,#p10 .aviso{max-width:none;margin-left:auto;margin-right:auto}
+.figura{max-width:27rem;margin:1.2rem auto 1.4rem}
+.navegacion{max-width:46rem;margin:2rem auto 0}
+footer{max-width:46rem;margin:1.6rem auto 0}
+@media(max-width:850px){
+  body{padding:0 1.25rem 2.75rem}
+  header{margin:0 -1.25rem 1.75rem;padding:1.25rem 1.25rem 1rem}
+}
+@media(max-width:520px){
+  body{padding:0 1rem 2.5rem}
+  header{margin:0 -1rem 1.5rem;padding:1.1rem 1rem .9rem}
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido principal</a>
+
+<header>
+  <p class="marca">derj-skills · demo para la comunidad UMCE</p>
+  <h1>IA e integridad académica</h1>
+  <p class="lema">Decisiones honestas cuando la IA ofrece hacerlo por ti</p>
+  <div class="progreso">
+    <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="progTexto"><div id="barraRelleno"></div></div>
+    <p id="progTexto" class="sans">Portada · pantalla 1 de 10</p>
+  </div>
+</header>
+
+<p class="anuncio-sr" id="anuncio" role="status" aria-live="polite"></p>
+
+<main id="principal">
+
+<section id="p1" class="pantalla" aria-labelledby="p1t">
+  <h2 id="p1t" tabindex="-1">Por qué este recorrido, y por qué ahora</h2>
+  <figure class="figura figura-editorial" role="img" aria-label="Camila, estudiante universitaria, reflexiona frente a su computador sobre el uso responsable de inteligencia artificial">
+<svg viewBox="0 0 560 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><linearGradient id="bgA" x2="1" y2="1"><stop stop-color="#f8e8d7"/><stop offset="1" stop-color="#dce8ee"/></linearGradient><linearGradient id="screenA" x2="0" y2="1"><stop stop-color="#244f70"/><stop offset="1" stop-color="#172f49"/></linearGradient></defs>
+<rect width="560" height="430" rx="24" fill="url(#bgA)"/><circle cx="445" cy="95" r="70" fill="#f3c66b" opacity=".45"/><path d="M0 330Q110 275 220 325T560 300V430H0Z" fill="#d1ddd0"/>
+<path d="M35 325V190h95v135M48 210h68M48 230h68M48 250h68" fill="none" stroke="#8ca4a7" stroke-width="7" opacity=".6"/>
+<path d="M420 330q-8-88 35-105q34 27 24 105" fill="#78947e"/><path d="M447 330q-5-110 42-135q31 45 5 135" fill="#9eae86"/><rect x="415" y="324" width="72" height="35" rx="7" fill="#bb7054"/>
+<!-- desk and books --><path d="M54 345H510" stroke="#8e6049" stroke-width="13" stroke-linecap="round"/><rect x="74" y="315" width="106" height="20" rx="4" fill="#d66b50"/><rect x="82" y="294" width="102" height="20" rx="4" fill="#315d7a"/><path d="M92 303h76M84 324h82" stroke="#f4d9b8" stroke-width="3"/>
+<!-- torso --><path d="M190 345q3-115 90-126q86 4 112 126Z" fill="#234e70"/><path d="M235 244q46 35 94 0" fill="none" stroke="#527b91" stroke-width="7"/>
+<!-- neck and face --><path d="M264 204h46v53q-23 25-46 0Z" fill="#c98161"/><ellipse cx="287" cy="157" rx="68" ry="82" fill="#d99572"/><path d="M220 163q-17-95 66-103q85 4 78 92l-14-23q-14-36-51-37q-45 2-64 41l-4 44Z" fill="#282a31"/><path d="M224 119q-19-45 26-63q-7 32 22 39q-4-31 26-47q-3 34 35 43q28 19 22 65l-15-22q-15-31-50-30q-39-4-66 35Z" fill="#282a31"/><path d="M221 144q-23 12-11 47q9 22 21 5M352 145q24 9 13 44q-7 22-20 9" fill="#d99572"/><path d="M259 158q9-7 18 0M307 158q9-7 18 0" stroke="#3c2c2a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M280 183q9 7 18 0" stroke="#a34e4c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M244 144q12-10 25-5M302 139q13-6 25 4" stroke="#29282d" stroke-width="5" fill="none" stroke-linecap="round"/>
+<!-- laptop --><path d="M145 292h188l26 58H122Z" fill="#d6d9d7" stroke="#52616a" stroke-width="5"/><path d="M163 300h153l13 42H145Z" fill="url(#screenA)"/><circle cx="239" cy="320" r="12" fill="#e8c17a"/><path d="M235 320h8m-4-4v8" stroke="#244f70" stroke-width="2"/><path d="M118 352h252q-8 12-25 12H139q-14 0-21-12" fill="#8d999c"/>
+<!-- AI thought bubble --><path d="M372 50q0-24 27-24h111q26 0 26 25v64q0 25-27 25h-69l-27 21 7-22q-48-2-48-26Z" fill="#fffaf1" stroke="#315d7a" stroke-width="3"/><rect x="403" y="49" width="52" height="48" rx="10" fill="#dce8ee"/><path d="M414 61h30M414 72h22M414 83h26" stroke="#315d7a" stroke-width="4" stroke-linecap="round"/><path d="M390 160q-24 13-35 31" stroke="#b65340" stroke-width="4" stroke-dasharray="7 7" fill="none"/><circle cx="355" cy="195" r="6" fill="#b65340"/>
+
+</svg><figcaption>Camila frente a una decisión: la tecnología puede ayudar, pero el criterio sigue siendo suyo.</figcaption></figure>
+  <p class="lead">La entrega es en tres días y un chat de IA te ofrece escribir el trabajo
+  completo en un minuto. Nadie te explicó dónde está la línea.</p>
+  <p>Este recorrido no prohíbe nada: te da <strong>criterio</strong> para decidir, delante de
+  cada uso, si la IA te ayuda a aprender o está aprendiendo por ti.</p>
+  <div class="caja">
+    <h3>El plan</h3>
+    <ol>
+      <li>Un criterio para leer cualquier uso de IA: ¿apoya o sustituye tu aprendizaje?</li>
+      <li>Casos reales para practicarlo, sin reglas memorizadas.</li>
+      <li>Un protocolo de cuatro pasos para tu próxima tarea.</li>
+    </ol>
+  </div>
+  <div class="aviso">
+    <p>30 a 40 minutos · utilizable con teclado · sin nota. Tus textos quedan solo en este navegador. Se registran acciones de práctica sin enviar tus textos ni tu alias. Usa únicamente ejemplos ficticios.</p>
+  </div>
+  <p class="limite">No reemplaza la normativa de tu curso o institución: ante la duda, la regla
+  vigente manda.</p>
+</section>
+
+<section id="p2" class="pantalla" aria-labelledby="p2t" hidden>
+  <p class="kicker neutro">Apertura · tu primera respuesta</p>
+  <h2 id="p2t" tabindex="-1">El caso de Camila</h2>
+  <figure class="figura figura-editorial" role="img" aria-label="Camila compara un borrador generado por IA con sus apuntes y fuentes">
+<svg viewBox="0 0 560 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect width="560" height="430" rx="24" fill="#f3e9dd"/><circle cx="100" cy="90" r="55" fill="#e6c27d" opacity=".45"/><path d="M0 350Q130 310 255 350T560 330V430H0Z" fill="#d9e3dc"/>
+<rect x="55" y="310" width="450" height="18" rx="8" fill="#93664f"/><path d="M80 328v45m400-45v45" stroke="#93664f" stroke-width="10"/>
+<!-- Camila hair and head --><path d="M174 173q-25-104 64-113q90 5 85 112l-17 55H188Z" fill="#292a30"/><ellipse cx="240" cy="160" rx="61" ry="74" fill="#d99572"/><path d="M180 151q-7-75 60-83q68 4 65 73q-22-32-52-29q-44-8-73 39Z" fill="#292a30"/><path d="M217 157q8-7 16 0m26 0q8-7 16 0" stroke="#382e2a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M234 183q10 7 20 0" stroke="#a34e4c" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M160 314q8-92 80-96q79 7 94 96Z" fill="#315d7a"/><path d="M216 225q24 24 50 0" stroke="#e9c78e" stroke-width="5" fill="none"/>
+<!-- laptop --><path d="M225 280h190l20 58H205Z" fill="#b9c5c7" stroke="#52616a" stroke-width="4"/><path d="M240 287h160l11 43H226Z" fill="#24445e"/>
+<!-- notes paper left --><g transform="rotate(-8 120 250)"><rect x="40" y="180" width="120" height="132" rx="5" fill="#fffdf6" stroke="#b8aa98" stroke-width="3"/><path d="M58 207h80m-80 18h68m-68 18h76m-76 18h58" stroke="#9aa9a8" stroke-width="4" stroke-linecap="round"/><path d="M58 286l15 10 22-27" stroke="#b65340" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<!-- source card right --><g transform="rotate(7 468 230)"><rect x="420" y="160" width="105" height="145" rx="6" fill="#fffdf6" stroke="#b8aa98" stroke-width="3"/><circle cx="472" cy="192" r="18" fill="#dce8ee"/><path d="M450 231h44m-44 14h44m-44 14h35" stroke="#9aa9a8" stroke-width="4" stroke-linecap="round"/></g>
+<!-- compare arrows --><path d="M161 245q18-24 42-13m-9-9 10 9-13 5M417 245q-15-25-35-13m9-9-10 9 13 5" fill="none" stroke="#b65340" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg><figcaption>El trabajo académico exige contrastar, revisar fuentes y hacerse responsable de lo que se entrega.</figcaption></figure>
+  <div class="hilo">
+    <p class="etiqueta">Hilo del recorrido</p>
+    <p>Faltaban tres días para la entrega del ensayo final de Didáctica. Camila tenía el tema,
+    las fuentes y el miedo de siempre: que no le alcanzara el tiempo. Un compañero le prestó su
+    truco: <em>«pídele al chat que te lo escriba y listo»</em>. Ella escribió la instrucción, la
+    IA respondió en un minuto, Camila cambió un par de frases, puso su nombre y lo entregó.
+    No se lo contó a nadie.</p>
+    <p class="finchela">Camila es un caso inventado para pensar. Si te suena conocido, es porque
+    pasa seguido.</p>
+  </div>
+  <fieldset>
+    <legend>Con tu intuición de hoy: ¿Camila faltó a la integridad académica?</legend>
+    <label><input type="radio" name="pred" id="predSi" value="si"> Sí, y me parece evidente</label>
+    <label><input type="radio" name="pred" id="predNo" value="no"> No, si lo que entregó es correcto</label>
+    <label><input type="radio" name="pred" id="predDep" value="dep"> Depende de algo que este caso aún no nos dice</label>
+  </fieldset>
+  <label for="predTxt">Si quieres, deja anotado en una línea el porqué de tu respuesta (opcional, se guarda solo aquí):</label>
+  <textarea id="predTxt"></textarea>
+  <p class="limite">Nada se revela todavía: tu respuesta queda guardada y la vamos a buscar al
+  final del recorrido. Ahí verás si sigue en pie.</p>
+</section>
+
+<section id="p3" class="pantalla" aria-labelledby="p3t" hidden>
+  <p class="kicker">Momento 1 · de cinco</p>
+  <h2 id="p3t" tabindex="-1">Integridad: el asunto no es la herramienta</h2>
+  <p>«Copiar» casi siempre significa otra cosa: que el origen de un trabajo quedó
+  <strong>invisible</strong>. La integridad es honestidad sobre ese origen.</p>
+  <article class="tarjeta" id="tj1">
+    <h3>Integridad académica</h3>
+    <p>¿Podrías explicarla ahora, con tus palabras?</p>
+    <div class="anticipa-botones">
+      <button type="button" class="ant" data-tar="0" data-val="si" aria-pressed="false">Sí, podría</button>
+      <button type="button" class="ant" data-tar="0" data-val="no" aria-pressed="false">Aún no</button>
+    </div>
+    <p class="resp" id="resp1"></p>
+    <button type="button" class="voltear" id="vol1" aria-expanded="false" disabled>Ver definición</button>
+    <div class="dorso" id="dorso1" hidden>
+      <p><strong>Integridad académica:</strong> presentar tu trabajo con honestidad sobre su
+      origen: qué es idea tuya, qué viene de una fuente citada, qué generó una herramienta y qué
+      adaptaste de otra parte.</p>
+      <p>La pregunta no es «¿qué usaste?» sino «¿se ve de dónde salió cada cosa?».</p>
+    </div>
+  </article>
+
+  <article class="tarjeta" id="tj2">
+    <h3>Plagio</h3>
+    <p>¿Y el plagio, con una IA de por medio?</p>
+    <div class="anticipa-botones">
+      <button type="button" class="ant" data-tar="1" data-val="si" aria-pressed="false">Sí, podría</button>
+      <button type="button" class="ant" data-tar="1" data-val="no" aria-pressed="false">Aún no</button>
+    </div>
+    <p class="resp" id="resp2"></p>
+    <button type="button" class="voltear" id="vol2" aria-expanded="false" disabled>Ver definición</button>
+    <div class="dorso" id="dorso2" hidden>
+      <p><strong>Plagio:</strong> presentar como propio un aporte que no lo es — de una persona,
+      de un texto o de una IA. Copiar y pegar es su forma más conocida, pero entregar texto
+      generado por IA como si lo hubieras escrito tú es la misma falta con otra herramienta.</p>
+      <p>Un detector de plagio no define la falta: la define la relación entre tu trabajo y su
+      origen.</p>
+    </div>
+  </article>
+
+  <article class="tarjeta" id="tj3">
+    <h3>Declarar</h3>
+    <p>¿Sabes qué significa declarar el uso de una herramienta?</p>
+    <div class="anticipa-botones">
+      <button type="button" class="ant" data-tar="2" data-val="si" aria-pressed="false">Sí, sé</button>
+      <button type="button" class="ant" data-tar="2" data-val="no" aria-pressed="false">Aún no</button>
+    </div>
+    <p class="resp" id="resp3"></p>
+    <button type="button" class="voltear" id="vol3" aria-expanded="false" disabled>Ver definición</button>
+    <div class="dorso" id="dorso3" hidden>
+      <p><strong>Declarar:</strong> hacer visible el origen: qué herramienta, para qué parte del
+      trabajo y qué quedó a tu cuenta.</p>
+      <p>Una buena declaración permite que otra persona verifique tu proceso. «Usé IA» a secas no
+      permite verificar casi nada — lo veremos con calma en el Momento 4.</p>
+    </div>
+  </article>
+  <p class="limite">Vuelve a Camila un segundo: citó las fuentes que la IA le puso en el ensayo,
+  pero quién escribió el texto quedó invisible. Con estas tres definiciones ya puedes nombrar
+  qué le faltó. Sigue.</p>
+</section>
+
+<section id="p4" class="pantalla" aria-labelledby="p4t" hidden>
+  <p class="kicker">Momento 2 · de cinco</p>
+  <h2 id="p4t" tabindex="-1">El criterio de frontera: apoyar no es sustituir</h2>
+  <figure class="figura figura-editorial" role="img" aria-label="Ilustración de una balanza que representa autoría, transparencia y responsabilidad académica">
+<svg viewBox="0 0 560 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect width="560" height="430" rx="24" fill="#e8eef0"/><circle cx="450" cy="90" r="62" fill="#eacb87" opacity=".55"/><path d="M0 340Q145 295 280 338T560 327V430H0Z" fill="#d6e0d7"/>
+<path d="M280 85v232" stroke="#315d7a" stroke-width="13" stroke-linecap="round"/><path d="M226 323h108l25 25H201Z" fill="#b65340"/><ellipse cx="280" cy="83" rx="28" ry="18" fill="#e9c27b" stroke="#315d7a" stroke-width="5"/>
+<path d="M125 145h310" stroke="#315d7a" stroke-width="9" stroke-linecap="round"/><circle cx="280" cy="145" r="13" fill="#b65340"/>
+<path d="M155 145l-44 108m44-108 44 108M405 145l-44 108m44-108 44 108" stroke="#315d7a" stroke-width="5" fill="none"/>
+<path d="M91 253q64 35 128 0q-9 65-64 65t-64-65ZM341 253q64 35 128 0q-9 65-64 65t-64-65Z" fill="#fffaf1" stroke="#315d7a" stroke-width="4"/>
+<!-- icons on scales --><path d="M143 275l14-18 14 18m-14-18v31m-11-3h22" stroke="#b65340" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M390 270l13 13 25-29" stroke="#2c6a51" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- three pillars cards --><g><rect x="53" y="42" width="118" height="64" rx="12" fill="#fffaf1"/><rect x="389" y="42" width="118" height="64" rx="12" fill="#fffaf1"/></g>
+<rect x="184" y="365" width="192" height="39" rx="19" fill="#244f70"/>
+
+</svg><figcaption>La integridad se sostiene en autoría, transparencia y responsabilidad.</figcaption></figure>
+  <p>El problema nunca fue «cuánta IA usaste»: es qué se quedó haciendo la IA que la tarea
+  quería que aprendieras a hacer.</p>
+  <div class="hilo">
+    <p class="etiqueta">Dos cruces con el mismo ensayo de Camila</p>
+    <p>Diego y Antonia piden a la IA el mismo borrador. Ahí empieza la diferencia.</p>
+    <p><strong>Antonia</strong> declaró el borrador y lo reescribió: cambió la tesis, reordenó el
+    argumento, sumó ejemplos propios. La IA le dejó el cascarón; el ensayo lo piensa ella.</p>
+    <p><strong>Diego</strong> entregó el borrador con retoques de forma — conectores, sinónimos,
+    alguna coma — y no lo mencionó en ningún lado.</p>
+  </div>
+  <fieldset>
+    <legend>Con el criterio de frontera en la mano: ¿quién conservó la actividad de aprendizaje que el ensayo evalúa?</legend>
+    <button type="button" class="opcion" id="compB" aria-pressed="false">Diego: también editó el texto, y eso cuenta como trabajo propio.</button>
+    <button type="button" class="opcion" id="compA" aria-pressed="false">Antonia: la tesis y el argumento quedaron en ella, con el borrador declarado.</button>
+  </fieldset>
+  <div class="fb" id="fbComp" hidden></div>
+</section>
+
+<section id="p5" class="pantalla" aria-labelledby="p5t" hidden>
+  <p class="kicker">Momento 3 · de cinco</p>
+  <h2 id="p5t" tabindex="-1">Tres escenas de la vida académica</h2>
+  <figure class="figura"><img src="img/04-escenas.svg" alt="" aria-hidden="true" loading="lazy"><figcaption>La IA ofrece fichas; la persona decide cuáles entran al trabajo.</figcaption></figure>
+  <p>Tres escenas, una a la vez: decide, recibe el criterio, pasa a la siguiente. Reintentar
+  no penaliza.</p>
+
+  <div class="caso" id="caso1">
+    <h3>El parafraseo de Josefina</h3>
+    <p>Josefina cita impecablemente su fuente, pero le pidió a la IA que le «reformule» el
+    párrafo para que no suene copiado. La fuente sigue citada; la herramienta, invisible.</p>
+    <fieldset>
+      <legend>¿Cómo lees esta escena?</legend>
+      <button type="button" class="opcion" data-caso="0" data-opt="A" aria-pressed="false">Apoya a medias: la fuente es visible, pero reformular con palabras propias era parte de la tarea y la herramienta quedó oculta.</button>
+      <button type="button" class="opcion" data-caso="0" data-opt="B" aria-pressed="false">Es lo mismo que copiar y pegar: citar no la salva.</button>
+    </fieldset>
+    <div class="fb" id="fb1" hidden></div>
+    <p><button type="button" class="secundario" id="nxt1" hidden>Siguiente escena</button></p>
+  </div>
+
+  <div class="caso" id="caso2" hidden>
+    <h3>La lluvia de ideas de Matías</h3>
+    <p>Matías pidió «diez ángulos posibles» para su tema, descartó siete, desarrolló dos con
+    lecturas propias y al pie del trabajo escribió qué usó y para qué.</p>
+    <fieldset>
+      <legend>¿Y esta?</legend>
+      <button type="button" class="opcion" data-caso="1" data-opt="B" aria-pressed="false">Sustituye: usó IA en un trabajo académico.</button>
+      <button type="button" class="opcion" data-caso="1" data-opt="A" aria-pressed="false">Apoya: las ideas las desarrolló él, y el proceso quedó visible y verificable.</button>
+    </fieldset>
+    <div class="fb" id="fb2" hidden></div>
+    <p><button type="button" class="secundario" id="nxt2" hidden>Siguiente escena</button></p>
+  </div>
+
+  <div class="caso" id="caso3" hidden>
+    <h3>La prueba de Tomás</h3>
+    <p>En una prueba en línea que no autoriza IA, Tomás consulta el chat para responder una
+    pregunta abierta. La pauta del curso lo tiene escrito: sin IA durante la evaluación.</p>
+    <fieldset>
+      <legend>¿Y aquí qué manda?</legend>
+      <button type="button" class="opcion" data-caso="2" data-opt="B" aria-pressed="false">Depende del criterio de frontera: si después reescribe con su criterio, apoya.</button>
+      <button type="button" class="opcion" data-caso="2" data-opt="A" aria-pressed="false">No procede: hay una regla explícita. La regla vigente se respeta antes que cualquier criterio personal.</button>
+    </fieldset>
+    <div class="fb" id="fb3" hidden></div>
+    <p class="limite">Esta escena anticipa un paso del protocolo que verás en el Momento 5:
+    ¿qué dice la regla vigente?</p>
+  </div>
+</section>
+
+<section id="p6" class="pantalla" aria-labelledby="p6t" hidden>
+  <p class="kicker">Momento 4 · de cinco</p>
+  <h2 id="p6t" tabindex="-1">Declarar: que el origen se pueda verificar</h2>
+  <p>Una declaración sirve cuando otra persona puede <strong>verificar</strong> tu proceso con
+  ella. Tres campos la hacen verificable: qué herramienta, para qué uso, y qué quedó a tu cuenta.</p>
+  <div class="caja">
+    <h3>Ejercicio · marquemos una declaración juntos</h3>
+    <p>Esta frase apareció al pie de un trabajo cualquiera:</p>
+    <p style="background:var(--nota);border-radius:8px;padding:.7rem 1rem;font-style:italic">«Usé IA para mi ensayo.»</p>
+    <fieldset>
+      <legend>Marca todo lo que le falta para que alguien pueda verificar de verdad:</legend>
+      <label><input type="checkbox" id="decA"> Nombrar la herramienta usada</label>
+      <label><input type="checkbox" id="decB"> Describir el uso específico (para qué parte y en qué momento)</label>
+      <label><input type="checkbox" id="decC"> Señalar qué aporte fue propio</label>
+      <label><input type="checkbox" id="decD"> Nada: con decir «usé IA» basta</label>
+    </fieldset>
+    <p><button type="button" id="btnDecl">Comprobar</button></p>
+    <div class="fb" id="fbDecl" hidden></div>
+  </div>
+</section>
+
+<section id="p7" class="pantalla" aria-labelledby="p7t" hidden>
+  <p class="kicker">Momento 5 · de cinco</p>
+  <h2 id="p7t" tabindex="-1">Tu protocolo de cuatro pasos</h2>
+  <figure class="figura"><img src="img/05-protocolo.svg" alt="" aria-hidden="true" loading="lazy"><figcaption>Cuatro casillas: la primera ya la puedes marcar.</figcaption></figure>
+  <p>Todo lo anterior cabe en una rutina que cabe en la cabeza. La ensayamos sobre un caso
+  tipo: <em>«ensayo argumentativo de 1.500 palabras sobre tu futuro rol docente»</em>.</p>
+
+  <div class="caso" id="paso1">
+    <h3>Paso 1 · ¿Qué me pide esta tarea que yo logre?</h3>
+    <button type="button" class="opcion" id="p1a" aria-pressed="false">Construir y defender una posición propia sobre mi rol docente.</button>
+    <button type="button" class="opcion" id="p1b" aria-pressed="false">Entregar 1.500 palabras con bibliografía y formato correctos.</button>
+    <div class="fb" id="fbP1" hidden></div>
+  </div>
+
+  <div class="caso" id="paso2" hidden>
+    <h3>Paso 2 · ¿Este uso me ayuda a lograrlo o lo reemplaza?</h3>
+    <p>Uso planeado: pedirle a la IA la primera versión completa.</p>
+    <button type="button" class="opcion" id="p2b" aria-pressed="false">Ayuda: después la reviso y edito yo.</button>
+    <button type="button" class="opcion" id="p2a" aria-pressed="false">Reemplaza: escribir el borrador es parte de construir la posición.</button>
+    <div class="fb" id="fbP2" hidden></div>
+  </div>
+
+  <div class="caso" id="paso3" hidden>
+    <h3>Paso 3 · ¿Qué dice la regla vigente?</h3>
+    <p>El sílabo del curso no menciona la IA en ningún punto.</p>
+    <button type="button" class="opcion" id="p3a" aria-pressed="false">El silencio no autoriza: consulto a la persona docente y registro su respuesta.</button>
+    <button type="button" class="opcion" id="p3b" aria-pressed="false">Si no está prohibido, sigo mi criterio personal.</button>
+    <div class="fb" id="fbP3" hidden></div>
+  </div>
+
+  <div class="caso" id="paso4" hidden>
+    <h3>Paso 4 · ¿Cómo lo declaro?</h3>
+    <button type="button" class="opcion" id="p4b" aria-pressed="false">Se lo comento a una compañera; el trabajo no lo menciona.</button>
+    <button type="button" class="opcion" id="p4a" aria-pressed="false">Al pie del trabajo: herramienta, uso específico y aporte propio.</button>
+    <div class="fb" id="fbP4" hidden></div>
+  </div>
+</section>
+
+<section id="p8" class="pantalla" aria-labelledby="p8t" hidden>
+  <p class="kicker neutro">Aplicación propia</p>
+  <h2 id="p8t" tabindex="-1">Tu turno: una tarea real, tu protocolo</h2>
+  <p>En esta demostración elige una tarea ficticia, sin nombres ni datos personales, y pasa el
+  protocolo por ella. Queda solo en este navegador; podrás copiarlo al final.</p>
+  <div class="caja">
+    <label for="tarea">1. La tarea y lo que te pide lograr (mira el sílabo, no tu memoria)</label>
+    <textarea id="tarea"></textarea>
+    <label for="f1">2. La herramienta que usarás y el uso específico</label>
+    <textarea id="f1"></textarea>
+    <label for="f2">3. ¿Qué actividad de la tarea queda en ti? (el criterio del Momento 2)</label>
+    <textarea id="f2"></textarea>
+    <label for="f3">4. Tu declaración de uso: herramienta · uso · aporte propio</label>
+    <textarea id="f3"></textarea>
+    <p><button type="button" id="btnCotejo">Cotejar con la lista mínima</button>
+    <button type="button" class="secundario" id="btnSalto8">Prefiero continuar sin escribir ahora</button></p>
+    <div class="fb" id="fbCot" hidden></div>
+  </div>
+</section>
+
+<section id="p9" class="pantalla" aria-labelledby="p9t" hidden>
+  <p class="kicker neutro">Cierre</p>
+  <h2 id="p9t" tabindex="-1">Volver a Camila con otras herramientas</h2>
+  <div class="hilo">
+    <p class="etiqueta">Tu respuesta de la apertura</p>
+    <p>Al empezar, dijiste: <strong id="predTexto">(sin registro)</strong></p>
+    <p>Con el criterio de frontera ya puedes nombrar lo que pasó: el ensayo no lo pensó ella —
+    la actividad central de la tarea quedó en la IA — y el origen quedó invisible. Con el
+    protocolo, la historia habría terminado distinto.</p>
+  </div>
+  <fieldset>
+    <legend>Después del recorrido: ¿qué haces con tu primera respuesta?</legend>
+    <label><input type="radio" name="retorno" id="retMant" value="mant"> La mantengo</label>
+    <label><input type="radio" name="retorno" id="retCam" value="cam"> La cambio: ahora la leería distinto</label>
+  </fieldset>
+  <div class="fb" id="fbRet" hidden></div>
+  <div class="caja" id="bloqueTest" hidden>
+    <h3>Test de salida · un autocotejo honesto</h3>
+    <p>Responde sobre lo que <em>podrías hacer</em> ahora, sin trampa: el autocotejo no
+    certifica aprendizaje; te muestra qué te quedó claro y qué conviene repasar.</p>
+    <fieldset>
+      <legend>¿Podrías, con tus palabras...?</legend>
+      <label for="t1">1. Explicar el criterio que distingue un uso que apoya de uno que sustituye</label>
+      <select id="t1"><option value="">Elige</option><option value="si">Sí</option><option value="no">No aún</option><option value="duda">Tengo dudas</option></select>
+      <label for="t2">2. Nombrar los tres campos que hacen verificable una declaración</label>
+      <select id="t2"><option value="">Elige</option><option value="si">Sí</option><option value="no">No aún</option><option value="duda">Tengo dudas</option></select>
+      <label for="t3">3. Decir qué paso del protocolo resuelve una regla de curso explícita</label>
+      <select id="t3"><option value="">Elige</option><option value="si">Sí</option><option value="no">No aún</option><option value="duda">Tengo dudas</option></select>
+      <label for="t4">4. Explicar qué NO demuestra este recorrido sobre ti</label>
+      <select id="t4"><option value="">Elige</option><option value="si">Sí</option><option value="no">No aún</option><option value="duda">Tengo dudas</option></select>
+    </fieldset>
+    <p><button type="button" id="btnTest">Ver mi resultado</button></p>
+    <div class="fb" id="fbTest" hidden></div>
+  </div>
+</section>
+
+<section id="p10" class="pantalla" aria-labelledby="p10t" hidden>
+  <p class="kicker neutro">Síntesis</p>
+  <h2 id="p10t" tabindex="-1">Lo que te llevas</h2>
+  <figure class="figura"><img src="img/06-cierre.svg" alt="" aria-hidden="true" loading="lazy"><figcaption>El recorrido termina; el criterio se va contigo.</figcaption></figure>
+  <div class="caja sintesis">
+    <ol class="sintesis">
+      <li>La integridad académica es honestidad sobre el <strong>origen</strong> del trabajo, no
+      una lista de herramientas prohibidas.</li>
+      <li>El criterio de frontera: la IA <strong>apoya</strong> si la actividad que la tarea
+      entrena queda en ti; <strong>sustituye</strong> si se la entregas.</li>
+      <li>Los casos se leen con criterio, no con reglas memorizadas — y la <strong>regla
+      vigente</strong> del curso se respeta primero.</li>
+      <li>Una declaración sirve si es <strong>verificable</strong>: herramienta, uso específico
+      y aporte propio.</li>
+      <li>El protocolo de cuatro pasos convierte la decisión en rutina: tarea → frontera →
+      regla → declaración.</li>
+    </ol>
+    <p>Y si algún día te cruzas con tu propio cruce de Camila, ya sabes qué preguntarte antes
+    de poner tu nombre.</p>
+    <p><button type="button" class="secundario" id="btnPrint">Imprimir esta síntesis</button>
+    <button type="button" class="secundario" id="btnReset">Reiniciar el recorrido (borra tu avance)</button></p>
+  </div>
+  <div class="aviso">
+    <p><strong>Lo que este objeto no demuestra:</strong> recorrerlo no prueba que aprendiste; el
+    aprendizaje se observa en tu práctica académica real. Ante cualquier caso real, manda la
+    normativa vigente del curso, la carrera y la universidad.</p>
+  </div>
+</section>
+
+</main>
+
+<nav class="navegacion" aria-label="Navegación del recorrido">
+  <div>
+    <button type="button" id="btnAnt">Anterior</button>
+    <button type="button" id="btnCont">Continuar</button>
+  </div>
+  <p id="pista" aria-live="polite"></p>
+</nav>
+
+<footer>
+  <p>Demostración creada con la biblioteca derj-skills (edición de transferencia 0.6.2) ·
+  Prototipo v0.9 · reducción de densidad por pantalla, propuesta pendiente de aprobación y validación disciplinar e institucional ·
+  Adaptación de laboratorio: registro de acciones sintéticas y consulta agregada. No es normativa institucional ni acredita aprendizaje.</p>
+</footer>
+
+<script>
+window.addEventListener('edu:identified',async function(){
+'use strict';
+await window.EduTrack.start();
+var CLAVE='umce-ia-integridad-lab-v2:'+window.EduTrack.attempt;
+var IDS=['p1','p2','p3','p4','p5','p6','p7','p8','p9','p10'];
+var ETIQ=['Portada','Apertura','Momento 1 de 5','Momento 2 de 5','Momento 3 de 5','Momento 4 de 5','Momento 5 de 5','Aplicación propia','Cierre','Síntesis'];
+var PREDS={si:'«Sí, y me parece evidente»',no:'«No, si lo que entregó es correcto»',dep:'«Depende de algo que este caso aún no nos dice»'};
+var estado={
+  pantalla:0,pred:null,predTxt:'',
+  tarjetas:[{ant:null,volteada:false},{ant:null,volteada:false},{ant:null,volteada:false}],
+  comp:null,compOk:false,
+  casos:[{sel:null,ok:false},{sel:null,ok:false},{sel:null,ok:false}],
+  decl:{a:false,b:false,c:false,d:false},declOk:false,
+  prot:[{sel:null,ok:false},{sel:null,ok:false},{sel:null,ok:false},{sel:null,ok:false}],
+  campos:{tarea:'',f1:'',f2:'',f3:''},salto8:false,
+  retorno:null,test:{t1:'',t2:'',t3:'',t4:''},testOk:false
+};
+function cargar(){
+  try{var g=window.localStorage.getItem(CLAVE);
+    if(g){var d=JSON.parse(g);for(var k in d){if(Object.prototype.hasOwnProperty.call(estado,k)){estado[k]=d[k];}}}}catch(e){}
+}
+function persistir(){try{window.localStorage.setItem(CLAVE,JSON.stringify(estado));}catch(e){}}
+function el(id){return document.getElementById(id);}
+function anunciar(t){var a=el('anuncio');if(a){a.textContent='';window.setTimeout(function(){a.textContent=t;},50);}}
+function visible(nodo,si){if(nodo){if(si){nodo.removeAttribute('hidden');}else{nodo.setAttribute('hidden','');}}}
+function textoFb(nodo,clase,html){nodo.className='fb '+clase;nodo.innerHTML=html;visible(nodo,true);}
+
+function completa(i){
+  switch(i){
+    case 0:case 9:return true;
+    case 1:return estado.pred!==null;
+    case 2:return estado.tarjetas[0].volteada&&estado.tarjetas[1].volteada&&estado.tarjetas[2].volteada;
+    case 3:return estado.compOk;
+    case 4:return estado.casos[2].ok;
+    case 5:return estado.declOk;
+    case 6:return estado.prot[3].ok;
+    case 7:return estado.salto8||(estado.campos.tarea&&estado.campos.f1&&estado.campos.f2&&estado.campos.f3);
+    case 8:return estado.retorno!==null&&estado.testOk;
+  }
+  return false;
+}
+function pista(i){
+  switch(i){
+    case 1:return 'Para seguir, deja tu respuesta del caso.';
+    case 2:return 'Para seguir, voltea las tres tarjetas.';
+    case 3:return 'Para seguir, elige el camino que conserva el aprendizaje.';
+    case 4:return estado.casos[0].ok&&!estado.casos[2].ok?'Resuelve las escenas en orden; reintentar no penaliza.':'Para seguir, recorre las tres escenas.';
+    case 5:return 'Para seguir, marca lo que falta y comprueba.';
+    case 6:return 'Para seguir, aplica los cuatro pasos.';
+    case 7:return 'Para seguir, completa los campos o continúa sin escribir.';
+    case 8:return estado.retorno===null?'Para seguir, decide sobre tu primera respuesta.':'Para seguir, responde el test y mira tu resultado.';
+    default:return '';
+  }
+}
+function pintarNav(){
+  el('btnAnt').disabled=estado.pantalla===0;
+  var ok=completa(estado.pantalla);
+  el('btnCont').disabled=ok===false||estado.pantalla===9;
+  var p=el('pista');
+  p.textContent=ok||estado.pantalla===9?'':pista(estado.pantalla);
+  var pct=Math.round(estado.pantalla/(IDS.length-1)*100);
+  el('barraRelleno').style.width=pct+'%';
+  document.querySelector('.barra').setAttribute('aria-valuenow',String(pct));
+  el('progTexto').textContent=ETIQ[estado.pantalla]+' · pantalla '+(estado.pantalla+1)+' de '+IDS.length;
+}
+function mostrar(i,enfocar){
+  estado.pantalla=i;
+  for(var k=0;k<IDS.length;k++){var s=el(IDS[k]);if(s){if(k===i){s.removeAttribute('hidden');}else{s.setAttribute('hidden','');}}}
+  if(enfocar!==false){var h=document.querySelector('#'+IDS[i]+' h2');if(h){h.focus();}}
+  persistir();pintarNav();
+  window.IntegridadTracking?.screen(i);
+  window.scrollTo(0,0);
+}
+
+function initPred(){
+  var radios=document.querySelectorAll('input[name="pred"]');
+  for(var k=0;k<radios.length;k++){
+    radios[k].addEventListener('change',function(){
+      estado.pred=this.value;persistir();pintarNav();
+      anunciar('Respuesta registrada. La contrastarás al final.');
+    });
+  }
+  el('predTxt').addEventListener('input',function(){estado.predTxt=this.value;persistir();});
+}
+
+function initTarjetas(){
+  var ants=document.querySelectorAll('.ant');
+  for(var k=0;k<ants.length;k++){
+    ants[k].addEventListener('click',function(){
+      var idx=parseInt(this.getAttribute('data-tar'),10);
+      var val=this.getAttribute('data-val');
+      estado.tarjetas[idx].ant=val;persistir();
+      var grupo=document.querySelectorAll('.ant[data-tar="'+idx+'"]');
+      for(var j=0;j<grupo.length;j++){grupo[j].setAttribute('aria-pressed',grupo[j]===this?'true':'false');}
+      var r=el('resp'+(idx+1));
+      r.textContent=val==='si'?'Tu respuesta quedó anotada: dijiste que sí sabrías explicarlo. Voltea la tarjeta y comprueba si la definición coincide con lo que pensabas.':'Tu respuesta quedó anotada: dijiste que todavía no. No hay problema: voltea la tarjeta y lee la definición que trae.';
+      el('vol'+(idx+1)).disabled=false;
+      anunciar(r.textContent);
+    });
+  }
+  for(var t=1;t<=3;t++){
+    (function(n){
+      el('vol'+n).addEventListener('click',function(){
+        estado.tarjetas[n-1].volteada=true;persistir();
+        visible(el('dorso'+n),true);this.setAttribute('aria-expanded','true');
+        this.textContent='Definición visible';this.disabled=true;
+        pintarNav();
+        anunciar('Definición revelada.');
+      });
+    })(t);
+  }
+}
+
+function initComp(){
+  function elegir(btn,esCorrecta){
+    estado.comp=btn.id;estado.compOk=esCorrecta;persistir();
+    var a=el('compA'),b=el('compB');
+    a.setAttribute('aria-pressed',btn===a?'true':'false');
+    b.setAttribute('aria-pressed',btn===b?'true':'false');
+    var fb=el('fbComp');
+    if(esCorrecta){
+      textoFb(fb,'ok','<span class="simbolo">\u2713</span>Exacto. Antonia usó más IA a la vista, y aún así su ensayo es suyo: pensó la tesis, ordenó el argumento y dejó el origen visible. Diego maquilló un texto que otro pensó. Nota el giro: el criterio no mide cantidad de IA, mide qué actividad quedó en quién.');
+    }else{
+      textoFb(fb,'mal','<span class="simbolo">\u2717</span>Cuidado con «editó»: cambiar conectores y sinónimos es maquillaje, no pensar. La actividad que el ensayo evalúa — construir y defender una posición — la hizo la IA, y encima quedó invisible. Reintenta con la pregunta clave: ¿qué actividad quedó en quién?');
+    }
+    pintarNav();anunciar(esCorrecta?'Exacto: el ensayo de Antonia es suyo porque el pensamiento quedó en ella.':'Mira qué actividad quedó en la IA y reintenta.');
+  }
+  el('compA').addEventListener('click',function(){elegir(this,true);});
+  el('compB').addEventListener('click',function(){elegir(this,false);});
+}
+
+var FB_CASOS=[
+  {ok:'<span class="simbolo">\u2713</span>Lectura fina. Hay honestidad parcial — la fuente está citada — pero reformular con palabras propias era parte del trabajo de Josefina, y eso se lo llevó la IA sin que nadie pueda verlo. La mejora es doble: reformular de verdad (o citar textual) y declarar la herramienta.',
+   mal:'<span class="simbolo">\u2717</span>No es idéntico a copiar y pegar: la fuente sí aparece. Lo invisible es la herramienta y la actividad de reelaborar. Pregunta qué parte del trabajo quedó fuera de Josefina y reintenta.'},
+  {ok:'<span class="simbolo">\u2713</span>Visto con criterio: la IA amplió el menú; la decisión, la lectura y el desarrollo quedaron en Matías, y cualquiera puede verificar cómo fue el proceso. Eso es apoyar.',
+   mal:'<span class="simbolo">\u2717</span>El criterio no dice «toda IA sustituye». Pregunta qué actividad de la tarea quedó en Matías: desarrollar las ideas con fuentes propias — y todo el proceso está declarado. Reintenta.'},
+  {ok:'<span class="simbolo">\u2713</span>Sin vuelta: cuando la evaluación tiene una regla escrita, la regla manda antes que tu criterio de frontera. Este caso lo resuelve el paso 3 del protocolo que viene en el Momento 5.',
+   mal:'<span class="simbolo">\u2717</span>El criterio de frontera no se aplica por encima de las reglas de la evaluación: la pauta del curso prohíbe la IA expresamente. Reintenta pensando qué se decide primero.'}
+];
+function initCasos(){
+  var ops=document.querySelectorAll('.opcion[data-caso]');
+  for(var k=0;k<ops.length;k++){
+    ops[k].addEventListener('click',function(){
+      var idx=parseInt(this.getAttribute('data-caso'),10);
+      var opt=this.getAttribute('data-opt');
+      var esCorrecta=(opt==='A');
+      estado.casos[idx].sel=opt;estado.casos[idx].ok=esCorrecta;persistir();
+      var fb=el('fb'+(idx+1));
+      textoFb(fb,esCorrecta?'ok':'mal',esCorrecta?FB_CASOS[idx].ok:FB_CASOS[idx].mal);
+      var grupo=document.querySelectorAll('.opcion[data-caso="'+idx+'"]');
+      for(var j=0;j<grupo.length;j++){grupo[j].setAttribute('aria-pressed',grupo[j]===this?'true':'false');}
+      if(esCorrecta&&idx<2){visible(el('nxt'+(idx+1)),true);}
+      pintarNav();
+      anunciar(esCorrecta?'Recibe el criterio y sigue cuando quieras.':'Revisa la explicación y reintenta.');
+    });
+  }
+  el('nxt1').addEventListener('click',function(){visible(el('caso2'),true);el('caso2').querySelector('h3').setAttribute('tabindex','-1');el('caso2').querySelector('h3').focus();});
+  el('nxt2').addEventListener('click',function(){visible(el('caso3'),true);el('caso3').querySelector('h3').setAttribute('tabindex','-1');el('caso3').querySelector('h3').focus();});
+}
+
+function initDecl(){
+  el('btnDecl').addEventListener('click',function(){
+    estado.decl.a=el('decA').checked;estado.decl.b=el('decB').checked;
+    estado.decl.c=el('decC').checked;estado.decl.d=el('decD').checked;
+    var fb=el('fbDecl');
+    if(estado.decl.d){
+      estado.declOk=false;persistir();
+      textoFb(fb,'mal','<span class="simbolo">\u2717</span>«Usé IA» a secas no deja verificar nada: no dice qué herramienta, para qué parte del proceso, ni qué aportaste tú. Paradójicamente, una declaración vaga protege menos, no más. Desmarca esa opción y revisa los tres campos.');
+    }else if(estado.decl.a&&estado.decl.b&&estado.decl.c){
+      estado.declOk=true;persistir();
+      textoFb(fb,'ok','<span class="simbolo">\u2713</span>Los tres campos que faltaban son exactamente los verificables. Así se lee completa: «Usé ChatGPT-4 para generar alternativas de estructura del ensayo; la tesis, la selección de fuentes y la redacción final son mías». Cualquiera puede contrastar esa frase con el trabajo.');
+    }else{
+      estado.declOk=false;persistir();
+      var faltan=[];
+      if(!estado.decl.a){faltan.push('la herramienta: sin saber cuál, nadie puede contrastar su comportamiento');}
+      if(!estado.decl.b){faltan.push('el uso específico: «para mi ensayo» no dice en qué parte del proceso');}
+      if(!estado.decl.c){faltan.push('el aporte propio: sin él no se distingue tu trabajo del de la herramienta');}
+      textoFb(fb,'mal','<span class="simbolo">\u2717</span>Todavía falta: '+faltan.join('; ')+'. Marca lo que falta y comprueba de nuevo.');
+    }
+    pintarNav();anunciar(estado.declOk?'La declaración completa es verificable.':'Revisa qué falta y reintenta.');
+  });
+}
+
+var FB_PROT=[
+  {ok:'<span class="simbolo">\u2713</span>El formato es condición del encargo, no el aprendizaje. Lo que debe quedar en ti tras el ensayo es la posición y su defensa: eso evalúa.',
+   mal:'<span class="simbolo">\u2717</span>La extensión y el formato son condiciones, no la capacidad que la tarea entrena. Pregunta qué deberías poder hacer después de este ensayo y reintenta.'},
+  {ok:'<span class="simbolo">\u2713</span>«Después la edito» no devuelve la actividad: lo sustancial — pensar el argumento — ya lo hizo otro. Un uso que apoyaría, en cambio: pedirle a la IA que critique tu borrador ya escrito.',
+   mal:'<span class="simbolo">\u2717</span>«La reviso después» suena a trabajo, pero el borrador es donde se construye la posición. Pregunta qué se quedó haciendo la IA y reintenta.'},
+  {ok:'<span class="simbolo">\u2713</span>«No está prohibido» y «está permitido» no son lo mismo. Consultar y registrar protege a las dos partes y te evita decidir en la ambigüedad. Este paso se apoya también en la normativa institucional vigente.',
+   mal:'<span class="simbolo">\u2717</span>El silencio del sílabo no es autorización. Ante la ambigüedad, la jugada honesta es consultar y registrar la respuesta, no asumir permiso. Reintenta.'},
+  {ok:'<span class="simbolo">\u2713</span>La declaración va donde el trabajo se lee. Con los tres campos al pie, cualquier lector puede verificar el proceso.',
+   mal:'<span class="simbolo">\u2717</span>Contarlo en privado no hace visible el origen: quien lea el ensayo no puede verificar nada. La declaración se escribe donde el trabajo se lee. Reintenta.'}
+];
+function initProt(){
+  var pares=[['p1a','p1b'],['p2a','p2b'],['p3a','p3b'],['p4a','p4b']];
+  for(var n=0;n<4;n++){
+    (function(idx){
+      var a=el(pares[idx][0]),b=el(pares[idx][1]);
+      function elegir(btn,esCorrecta){
+        estado.prot[idx].sel=btn.id;estado.prot[idx].ok=esCorrecta;persistir();
+        a.setAttribute('aria-pressed',(estado.prot[idx].sel===a.id)?'true':'false');
+        b.setAttribute('aria-pressed',(estado.prot[idx].sel===b.id)?'true':'false');
+        textoFb(el('fbP'+(idx+1)),esCorrecta?'ok':'mal',esCorrecta?FB_PROT[idx].ok:FB_PROT[idx].mal);
+        if(esCorrecta&&idx<3){visible(el('paso'+(idx+2)),true);}
+        pintarNav();
+        anunciar(esCorrecta?'Paso resuelto.':'Revisa la explicación y reintenta el paso.');
+      }
+      a.addEventListener('click',function(){elegir(this,true);});
+      b.addEventListener('click',function(){elegir(this,false);});
+    })(n);
+  }
+}
+
+function initCampos(){
+  ['tarea','f1','f2','f3'].forEach(function(id){
+    el(id).addEventListener('input',function(){
+      estado.campos[id]=this.value;persistir();pintarNav();
+    });
+  });
+  el('btnCotejo').addEventListener('click',function(){
+    var c=estado.campos;
+    var items=[
+      {ok:!!c.tarea,txt:'La tarea y lo que debe lograr'},
+      {ok:!!c.f1,txt:'Herramienta y uso específico'},
+      {ok:!!c.f2,txt:'Qué actividad queda en ti (criterio de frontera)'},
+      {ok:!!c.f3,txt:'Declaración con los tres campos'}
+    ];
+    var html='<ul class="campos-lista">';
+    for(var k=0;k<items.length;k++){
+      html+='<li class="'+(items[k].ok?'cumple':'falta')+'">'+items[k].txt+(items[k].ok?': completo.':': revisa, está vacío.')+'</li>';
+    }
+    html+='</ul><p>Este cotejo es tuyo: no se envía ni se califica. El avance se guarda solo en este navegador.</p>';
+    textoFb(el('fbCot'),'neutro',html);
+    anunciar('Cotejo actualizado.');
+  });
+  el('btnSalto8').addEventListener('click',function(){
+    estado.salto8=true;persistir();pintarNav();
+    textoFb(el('fbCot'),'neutro','<p>Sin problema: los campos siguen aquí por si vuelves más tarde.</p>');
+  });
+}
+
+function initCierre(){
+  function decidirRetorno(){
+    estado.retorno=this.value;persistir();
+    var fb=el('fbRet');
+    var esMantener=estado.retorno==='mant';
+    textoFb(fb, esMantener?'neutro':'ok',
+      esMantener
+        ? 'Si tu respuesta ya apuntaba a la sustitución y la invisibilidad, el recorrido te dio algo igual de valioso: vocabulario para fundamentarla — criterio de frontera, regla vigente, declaración verificable.'
+        : 'Cambiar de idea también es aprendizaje: ahora tienes nombres para lo que antes era una intuición.');
+    visible(el('bloqueTest'),true);
+    pintarNav();anunciar('Tu decisión quedó registrada. Ahora el test de salida.');
+  }
+  el('retMant').addEventListener('change',decidirRetorno);
+  el('retCam').addEventListener('change',decidirRetorno);
+  ['t1','t2','t3','t4'].forEach(function(id){
+    el(id).addEventListener('change',function(){estado.test[id]=this.value;persistir();});
+  });
+  el('btnTest').addEventListener('click',function(){
+    var t=estado.test;
+    if(!t.t1||!t.t2||!t.t3||!t.t4){
+      textoFb(el('fbTest'),'mal','<span class="simbolo">\u2717</span>Responde las cuatro preguntas antes de ver el resultado.');
+      return;
+    }
+    var si=(t.t1==='si'?1:0)+(t.t2==='si'?1:0)+(t.t3==='si'?1:0)+(t.t4==='si'?1:0);
+    estado.testOk=true;persistir();
+    var fb=el('fbTest');
+    var repaso=[];
+    if(t.t1!=='si'){repaso.push('Momento 2 (criterio de frontera): pantalla 4');}
+    if(t.t2!=='si'){repaso.push('Momento 4 (declaración verificable): pantalla 6');}
+    if(t.t3!=='si'){repaso.push('Momento 5, paso 3 (regla vigente): pantalla 7');}
+    if(t.t4!=='si'){repaso.push('el aviso de límites: pantallas 8 y 10');}
+    var html='<p><strong>Resultado (autocotejo, no certificado):</strong> '+si+' de 4 criterios te quedan claros.</p>';
+    html+= si>=3
+      ? '<p>Buen umbral de salida. Lo que resta es transferencia: aplícalo en tu próxima tarea real.</p>'
+      : '<p>Conviene repasar antes de darlo por listo:</p><ul class="campos-lista">'+repaso.map(function(r){return '<li class="falta">'+r+'</li>';}).join('')+'</ul>';
+    html+='<p class="limite">Este resultado es autorreporte: lo que demuestra que aprendiste lo verás en cómo decides tu próximo trabajo académico, no en este puntaje.</p>';
+    textoFb(fb,si>=3?'ok':'neutro',html);
+    pintarNav();anunciar('Resultado: '+si+' de 4.');
+  });
+}
+
+function initFin(){
+  el('btnPrint').addEventListener('click',function(){window.print();});
+  el('btnReset').addEventListener('click',function(){
+    var seguro=window.confirm('Esto borra tu avance guardado en este navegador y vuelve al inicio. ¿Continuar?');
+    if(seguro){window.EduTrack.newAttempt();try{window.localStorage.removeItem(CLAVE);}catch(e){}window.location.reload();}
+  });
+}
+
+function restaurar(){
+  if(estado.pred){var r=document.querySelector('input[name="pred"][value="'+estado.pred+'"]');if(r){r.checked=true;}}
+  if(estado.predTxt){el('predTxt').value=estado.predTxt;}
+  var resp=['','Tu respuesta quedó anotada: dijiste que sí sabrías explicarlo. Voltea la tarjeta y comprueba si coincide con lo que pensabas.','Tu respuesta quedó anotada: dijiste que todavía no. No hay problema: voltea la tarjeta y lee la definición que trae.'];
+  for(var t=0;t<3;t++){
+    if(estado.tarjetas[t].ant!==null){
+      var grupo=document.querySelectorAll('.ant[data-tar="'+t+'"]');
+      for(var j=0;j<grupo.length;j++){grupo[j].setAttribute('aria-pressed',(grupo[j].getAttribute('data-val')===estado.tarjetas[t].ant)?'true':'false');}
+      el('resp'+(t+1)).textContent=resp[estado.tarjetas[t].ant==='si'?1:2];
+      el('vol'+(t+1)).disabled=false;
+    }
+    if(estado.tarjetas[t].volteada){
+      visible(el('dorso'+(t+1)),true);
+      el('vol'+(t+1)).setAttribute('aria-expanded','true');
+      el('vol'+(t+1)).textContent='Definición visible';
+      el('vol'+(t+1)).disabled=true;
+    }
+  }
+  if(estado.compOk){
+    var cb=estado.comp==='compA'?el('compA'):el('compB');
+    cb.setAttribute('aria-pressed','true');
+    textoFb(el('fbComp'),'ok','<span class="simbolo">\u2713</span>Ya elegiste el camino que conserva el aprendizaje: la tesis y el argumento quedaron en la persona, con el borrador declarado.');
+  }
+  for(var c=0;c<3;c++){
+    var caso=estado.casos[c];
+    if(caso.ok){
+      visible(el('caso'+(c+1)),true);
+      var ops=document.querySelectorAll('.opcion[data-caso="'+c+'"]');
+      for(var q=0;q<ops.length;q++){ops[q].setAttribute('aria-pressed',(ops[q].getAttribute('data-opt')===caso.sel)?'true':'false');}
+      textoFb(el('fb'+(c+1)),'ok',FB_CASOS[c].ok);
+      if(c<2){visible(el('nxt'+(c+1)),true);}
+      if(c<2){visible(el('caso'+(c+2)),true);}
+    }
+  }
+  el('decA').checked=estado.decl.a;el('decB').checked=estado.decl.b;
+  el('decC').checked=estado.decl.c;el('decD').checked=estado.decl.d;
+  if(estado.declOk){textoFb(el('fbDecl'),'ok','<span class="simbolo">\u2713</span>Ya marcaste los tres campos que hacen verificable la declaración: herramienta, uso específico y aporte propio.');}
+  var pares=[['p1a','p1b'],['p2a','p2b'],['p3a','p3b'],['p4a','p4b']];
+  for(var n=0;n<4;n++){
+    if(estado.prot[n].ok){
+      visible(el('paso'+(n+1)),true);
+      if(n<3){visible(el('paso'+(n+2)),true);}
+      el(pares[n][0]).setAttribute('aria-pressed',(estado.prot[n].sel===pares[n][0])?'true':'false');
+      el(pares[n][1]).setAttribute('aria-pressed',(estado.prot[n].sel===pares[n][1])?'true':'false');
+      textoFb(el('fbP'+(n+1)),'ok',FB_PROT[n].ok);
+    }
+  }
+  ['tarea','f1','f2','f3'].forEach(function(id){if(estado.campos[id]){el(id).value=estado.campos[id];}});
+  if(estado.salto8){textoFb(el('fbCot'),'neutro','<p>Elegiste continuar sin escribir. Los campos siguen aquí por si vuelves.</p>');}
+  el('predTexto').textContent=estado.pred?PREDS[estado.pred]:'(sin registro)';
+  if(estado.retorno){
+    var rr=document.querySelector('input[name="retorno"][value="'+estado.retorno+'"]');if(rr){rr.checked=true;}
+    textoFb(el('fbRet'),'neutro',estado.retorno==='mant'?'Mantienes tu primera respuesta: el recorrido te dio vocabulario para fundamentarla.':'Cambiaste tu primera respuesta: ahora tienes nombres para lo que antes era intuición.');
+    visible(el('bloqueTest'),true);
+  }
+  ['t1','t2','t3','t4'].forEach(function(id){if(estado.test[id]){el(id).value=estado.test[id];}});
+}
+
+cargar();
+initPred();initTarjetas();initComp();initCasos();initDecl();initProt();initCampos();initCierre();initFin();
+restaurar();
+el('btnAnt').addEventListener('click',function(){if(estado.pantalla>0){mostrar(estado.pantalla-1);}});
+el('btnCont').addEventListener('click',function(){
+  if(completa(estado.pantalla)&&estado.pantalla<9){mostrar(estado.pantalla+1);}
+});
+mostrar(Math.min(estado.pantalla,9),false);
+});
+</script>
+<script src="tracking.js"></script>
+</body>
+</html>

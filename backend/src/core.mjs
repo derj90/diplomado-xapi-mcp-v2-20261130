@@ -7,12 +7,16 @@ const fail=(error,status=400)=>({ok:false,error,status});
 export function init(db){db.exec(`CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY,project TEXT NOT NULL,session TEXT NOT NULL,actor TEXT,step TEXT NOT NULL,item TEXT,answer TEXT,score REAL,ordinal INTEGER,at TEXT NOT NULL,payload TEXT NOT NULL,statement TEXT NOT NULL); CREATE INDEX IF NOT EXISTS by_attempt ON events(project,session,step);`);if(!db.all('PRAGMA table_info(events)').some(c=>c.name==='actor'))db.exec('ALTER TABLE events ADD COLUMN actor TEXT');}
 export function record(db,b,origin,cfg=activity){
  if(!b||Array.isArray(b)||typeof b!=='object'||Object.keys(b).some(k=>!['id','project','session','actor','step','item','answer','duration_ms'].includes(k)))return fail('Campos no admitidos');
- const {id,project,session,actor,step}=b,item=b.item??null,answer=b.answer??null,ms=b.duration_ms??null;
- if(typeof actor!=='string'||!/^LAB-[0-9A-F]{8}$/.test(actor))return fail('Identificación de práctica requerida (LAB-XXXXXXXX, hexadecimal)');
+ const {id,project,session,actor,step}=b,item=b.item??null,ms=b.duration_ms??null;let answer=b.answer??null;
+ if(typeof actor!=='string'||!(/^anon-[a-f0-9]{64}$/.test(actor)||/^LAB-[0-9A-F]{8}$/.test(actor)))return fail('Identificación interna de práctica inválida');
  if(!uuid.test(id||'')||!uuid.test(session||'')||project!==cfg.project||!steps.includes(step))return fail('Identificadores o evento inválidos');
  if(ms!==null&&(!Number.isInteger(ms)||ms<0||ms>7200000))return fail('Duración inválida');
  const q=cfg.questions.find(q=>q.id===item);
- if(step==='answered'&&(!q||!q.options.some(o=>o.id===answer)))return fail('Pregunta/alternativa inválida');
+ if(step==='answered'){
+  if(!q||typeof answer!=='string')return fail('Pregunta/alternativa inválida');
+  if(q.type==='multiple-choice'){const selected=answer===''?[]:answer.split('[,]');if(new Set(selected).size!==selected.length||selected.some(id=>!q.options.some(o=>o.id===id)))return fail('Multiselección inválida');answer=selected.sort().join('[,]');}
+  else if(!q.options.some(o=>o.id===answer))return fail('Pregunta/alternativa inválida');
+ }
  if(step==='experienced'&&(!cfg.screens.includes(item)||answer!==null))return fail('Pantalla inválida');
  if(step==='interacted'&&(!cfg.hints.includes(item)||answer!==null))return fail('Ayuda inválida');
  if(['initialized','completed'].includes(step)&&(item!==null||answer!==null))return fail('Inicio/cierre no admiten respuesta');
@@ -42,12 +46,12 @@ export function record(db,b,origin,cfg=activity){
  return {ok:true,id,score,ordinal,feedback:q?.feedback?.[answer]??null};
 }
 const meta=cfg=>({project:cfg.project,data_type:'synthetic-laboratory',source:'Durable Object SQLite (node:sqlite en pruebas)',generated_at:new Date().toISOString(),note:'Intentos ficticios, no personas. Finalizar o usar ayudas no demuestra aprendizaje.'});
-export function breakdown(db,cfg=activity){const counts=Object.fromEntries(steps.map(s=>[s,0]));for(const r of db.all('SELECT step,COUNT(*) n FROM events WHERE project=? GROUP BY step',cfg.project))counts[r.step]=r.n;return {...meta(cfg),counts,total:Object.values(counts).reduce((a,b)=>a+b,0)};}
+export function breakdown(db,cfg=activity){const counts=Object.fromEntries(steps.map(s=>[s,0]));for(const r of db.all('SELECT step,COUNT(*) n FROM events WHERE project=? GROUP BY step',cfg.project))counts[r.step]=r.n;const by_item={};for(const r of db.all('SELECT item,step,COUNT(*) n FROM events WHERE project=? AND item IS NOT NULL GROUP BY item,step',cfg.project)){by_item[r.item]??={};by_item[r.item][r.step]=r.n;}return {...meta(cfg),counts,by_item,total:Object.values(counts).reduce((a,b)=>a+b,0)};}
 export function summary(db,cfg=activity){
  const rows=db.all('SELECT actor,session,step,score FROM events WHERE project=?',cfg.project),n=s=>new Set(rows.filter(r=>r.step===s).map(r=>r.session)).size,completed=rows.filter(r=>r.step==='completed'&&r.score!==null);
  const actors=[...new Set(rows.filter(r=>r.actor&&r.step==='initialized').map(r=>r.actor))],repeatActors=actors.filter(a=>new Set(rows.filter(r=>r.actor===a&&r.step==='initialized').map(r=>r.session)).size>1);
- return {...meta(cfg),practice_actors:actors.length,practice_actors_with_multiple_attempts:repeatActors.length,identity_note:'Códigos de práctica autoidentificados; no autentican personas ni equivalen a estudiantes únicos.',sessions_started:n('initialized'),sessions_answered:n('answered'),sessions_completed:n('completed'),completion_rate_percent:n('initialized')?100*n('completed')/n('initialized'):null,completion_denominator:n('initialized'),average_final_score_percent:completed.length?completed.reduce((s,r)=>s+r.score,0)/completed.length:null,score_denominator:completed.length,score_policy:'Media del último puntaje por pregunta evaluable, solo intentos completados. No es nota estudiantil.'};
+ return {...meta(cfg),practice_actors:actors.length,practice_actors_with_multiple_attempts:repeatActors.length,identity_note:'Alias ficticios autoidentificados mediante identificador interno; no autentican personas ni equivalen a estudiantes únicos.',sessions_started:n('initialized'),sessions_answered:n('answered'),sessions_completed:n('completed'),completion_rate_percent:n('initialized')?100*n('completed')/n('initialized'):null,completion_denominator:n('initialized'),average_final_score_percent:completed.length?completed.reduce((s,r)=>s+r.score,0)/completed.length:null,score_denominator:completed.length,score_policy:'Media del último puntaje por pregunta evaluable, solo intentos completados. No es nota estudiantil.'};
 }
 export function questionStatistics(db,cfg=activity){return {...meta(cfg),questions:Object.fromEntries(cfg.questions.map(q=>{
  const rows=db.all("SELECT session,answer,score,ordinal FROM events WHERE project=? AND step='answered' AND item=? ORDER BY rowid",cfg.project,q.id),first=rows.filter(r=>r.ordinal===1),sessions=new Set(rows.map(r=>r.session)),retry=[...sessions].filter(s=>rows.filter(r=>r.session===s).length>1),corrected=[...sessions].filter(s=>{const a=rows.filter(r=>r.session===s);return a[0].score===0&&a.some(r=>r.score===100)});
- return [q.id,{answers:rows.length,attempts:sessions.size,distribution:Object.fromEntries(q.options.map(o=>[o.id,rows.filter(r=>r.answer===o.id).length])),first_response_denominator:first.length,first_correct_percent:q.correct!=null&&first.length?100*first.filter(r=>r.score===100).length/first.length:null,attempts_with_retries:retry.length,corrected_after_error:q.correct!=null?corrected.length:null}];}))};}
+ return [q.id,{answers:rows.length,attempts:sessions.size,distribution:Object.fromEntries(q.options.map(o=>[o.id,rows.filter(r=>q.type==='multiple-choice'?r.answer.split('[,]').includes(o.id):r.answer===o.id).length])),first_response_denominator:first.length,first_correct_percent:q.correct!=null&&first.length?100*first.filter(r=>r.score===100).length/first.length:null,attempts_with_retries:retry.length,corrected_after_error:q.correct!=null?corrected.length:null}];}))};}
