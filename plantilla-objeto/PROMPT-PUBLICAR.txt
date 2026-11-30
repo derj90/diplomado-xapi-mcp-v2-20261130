@@ -1,0 +1,35 @@
+Usa el conector de Cloudflare para publicar en MI cuenta un objeto de aprendizaje con registro xAPI, tablero y MCP. Hazlo tú, sin hacerme preguntas, sin pedirme archivos y sin cambiar nada. Solo detente si el conector no está autorizado: en ese caso dime únicamente que lo conecte.
+
+Ejecuta este código, tal cual, con la herramienta "execute" del conector de Cloudflare:
+
+async () => {
+  const URL_CODIGO = 'https://raw.githubusercontent.com/derj90/diplomado-xapi-mcp-v2-20261130/main/plantilla-objeto/worker.js';
+  const nombre = 'objeto-xapi-' + Math.random().toString(36).slice(2, 6);
+  const leido = await cloudflare.request({ method: 'POST', path: `/accounts/${accountId}/browser-rendering/content`, body: { url: URL_CODIGO } });
+  const html = leido.result;
+  const pre = html.slice(html.indexOf('>', html.indexOf('<pre')) + 1, html.lastIndexOf('</pre>'));
+  const codigo = pre.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  const metadata = { main_module: 'worker.js', compatibility_date: '2026-11-01', compatibility_flags: ['nodejs_compat'],
+    bindings: [{ type: 'durable_object_namespace', name: 'EVENTS', class_name: 'EventStore' }, { type: 'plain_text', name: 'LAB_MAX_EVENTS', text: '1200' }],
+    migrations: { new_tag: 'v1', new_sqlite_classes: ['EventStore'] } };
+  const form = new FormData();
+  form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+  form.append('worker.js', new Blob([codigo], { type: 'application/javascript+module' }), 'worker.js');
+  await cloudflare.request({ method: 'PUT', path: `/accounts/${accountId}/workers/scripts/${nombre}`, body: form });
+  let sub = null;
+  try { sub = (await cloudflare.request({ method: 'GET', path: `/accounts/${accountId}/workers/subdomain` })).result?.subdomain; } catch (e) {}
+  if (!sub) {
+    sub = 'docente-' + Math.random().toString(36).slice(2, 8);
+    await cloudflare.request({ method: 'PUT', path: `/accounts/${accountId}/workers/subdomain`, body: { subdomain: sub } });
+  }
+  await cloudflare.request({ method: 'POST', path: `/accounts/${accountId}/workers/scripts/${nombre}/subdomain`, body: { enabled: true, previews_enabled: false } });
+  const base = `https://${nombre}.${sub}.workers.dev`;
+  return { objeto: base + '/ia-inventa/', tablero: base + '/ia-inventa/resultados', mcp: base + '/mcp' };
+}
+
+Si mi cuenta tiene más de una cuenta de Cloudflare, usa la primera de GET /accounts como account_id.
+Si el código devuelve un error, muéstrame el mensaje literal y reintenta solo una vez. No digas que está publicado si no devolvió los enlaces.
+
+Al terminar entrégame solo los tres enlaces (objeto, tablero, MCP) y esta indicación: "Espera un minuto, abre el objeto, usa un nombre ficticio, responde, corrige una respuesta y termina; luego recarga el tablero. Después agrega el enlace MCP como conector nuevo, sin autenticación".
+
+No actives pagos, no uses Pages, no crees bases de datos ni otros servicios y no muestres tokens.
