@@ -1,0 +1,20 @@
+// Contenido de demostración. Versiona project si cambias objetivo/claves.
+import {cfg as iaInventa} from './actividad-ia.mjs';
+export const activity={project:'evidencia-digital-v2',title:'¿Qué nos dicen los datos?',objective:'Distinguir evidencia de participación y desempeño para proponer una mejora docente.',intro:'Completar una actividad deja huellas de uso; una respuesta muestra una decisión. Ninguna huella aislada demuestra aprendizaje. Practica esa distinción en dos situaciones.',questions:[
+{id:'decision-1',type:'choice',prompt:'Hay 15 finalizaciones en 20 intentos iniciados. ¿Qué permite afirmar?',options:[{id:'a',text:'15 personas dominan el contenido.'},{id:'b',text:'15 intentos llegaron al cierre.'},{id:'c',text:'Los otros cinco no aprendieron.'}],correct:'b',feedback:{a:'Finalizar no acredita dominio ni identifica personas.',b:'La razón 15/20 mide finalización de intentos, no aprendizaje.',c:'No terminar no permite diagnosticar aprendizaje.'},hint:'Distingue lo observado de lo inferido.'},
+{id:'decision-2',type:'choice',prompt:'Hay muchos errores iniciales y correcciones tras una pista. ¿Qué mejora probar?',options:[{id:'a',text:'Revisar el criterio y probar un caso nuevo.'},{id:'b',text:'Borrar los intentos con errores.'},{id:'c',text:'Asignar dominio al abrir una pista.'}],correct:'a',feedback:{a:'Prueba transferencia con un caso nuevo antes de inferir dominio.',b:'Borrar errores oculta el proceso que ayuda a mejorar la enseñanza.',c:'Abrir ayuda indica uso de apoyo, no dominio.'},hint:'El registro orienta una hipótesis; no sustituye otra evidencia.'}
+],screens:['caso','decision-1','decision-2','cierre'],hints:['pista-1','pista-2'],dailyLimit:300,totalLimit:3000};
+export const convivencia={project:'convivencia-v2',title:'Convivencia universitaria · adaptación',objective:'Analizar condiciones de participación y elegir una respuesta formativa.',questions:[{id:'pregunta-1',type:'choice',options:['A','B','C','D'].map(id=>({id,text:id})),correct:'B'},{id:'pregunta-2',type:'choice',options:['A','B','C','D'].map(id=>({id,text:id})),correct:'A'}],screens:['caso','pregunta-1','pregunta-2','cierre'],hints:['pista-1','pista-2'],dailyLimit:300,totalLimit:3000};
+// El contenido y las interacciones provienen del objeto completo existente; no se agregan preguntas artificiales.
+const choice=(id,options,correct=null)=>({id,type:'choice',options:options.map(([id,text])=>({id,text})),correct});
+export const integridad={project:'integridad-ia-v2',title:'IA e integridad académica',objective:'Distinguir apoyo de sustitución del aprendizaje y aplicar un protocolo de uso transparente de IA.',questions:[
+choice('intuicion-inicial',[['si','Sí'],['no','No'],['dep','Depende']]),
+choice('frontera',[['a','Antonia conserva la tesis y el argumento'],['b','Diego edita la forma']],'a'),
+...[1,2,3].map(i=>choice('escena-'+i,[['A','Aplica el criterio explicado'],['B','Alternativa a revisar']],'A')),
+{id:'declaracion',type:'multiple-choice',options:[{id:'a',text:'Nombrar la herramienta'},{id:'b',text:'Describir uso específico'},{id:'c',text:'Señalar aporte propio'},{id:'d',text:'Nada: basta decir usé IA'}],correct:'a[,]b[,]c'},
+...[1,2,3,4].map(i=>choice('protocolo-'+i,[['a','Aplica el paso explicado'],['b','Alternativa a revisar']],'a')),
+choice('revision-inicial',[['mant','Mantengo mi intuición inicial'],['cam','Cambio mi interpretación']]),
+...[1,2,3,4].map(i=>choice('autocotejo-'+i,[['si','Sí'],['no','No aún'],['duda','Tengo dudas']]))
+],screens:['definicion-integridad','definicion-plagio','definicion-declaracion','criterio-frontera','declaracion-verificable','protocolo-cuatro-pasos','sintesis'],hints:['feedback-frontera','feedback-declaracion',...[1,2,3].map(i=>'feedback-escena-'+i),...[1,2,3,4].map(i=>'feedback-protocolo-'+i),'aplicacion-cotejada','aplicacion-pospuesta'],dailyLimit:300,totalLimit:3000};
+export const referencia={...integridad,project:'integridad-v3'};
+export const projects=Object.fromEntries([iaInventa].map(p=>[p.project,p]));

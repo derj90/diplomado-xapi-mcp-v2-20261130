@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="derj-ia-inventa-v0.8" version="1.0"
+ xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+ xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="recorrido">
+    <organization identifier="recorrido">
+      <title>¿Por qué la inteligencia artificial inventa respuestas?</title>
+      <item identifier="actividad" identifierref="sco">
+        <title>¿Por qué la inteligencia artificial inventa respuestas?</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="sco" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="styles.css"/>
+      <file href="seguimiento.js"/>
+      <file href="app.js"/>
+      <file href="base-v06.css"/>
+      <file href="direccion.css"/>
+      <file href="recursos/ilustraciones/portada-ancla-v1.webp"/>
+      <file href="recursos/ilustraciones/p02-recurso-perfecto-v1.webp"/>
+      <file href="recursos/ilustraciones/p05-patrones-v1.webp"/>
+      <file href="recursos/ilustraciones/p08-documento-v1.webp"/>
+      <file href="recursos/ilustraciones/p14-lectura-lateral-v2.webp"/>
+      <file href="recursos/ilustraciones/p18-mediacion-v1.webp"/>
+      <file href="recursos/ilustraciones/p22-cierre-v1.webp"/>
+      <file href="vista-ilustraciones.html"/>
+    </resource>
+  </resources>
+</manifest>
