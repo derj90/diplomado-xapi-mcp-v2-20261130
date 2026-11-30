@@ -1,6 +1,6 @@
 Usa el conector de Cloudflare para publicar en MI cuenta un objeto de aprendizaje con registro xAPI, tablero y MCP. Hazlo tú, sin hacerme preguntas, sin pedirme archivos y sin cambiar nada. Solo detente si el conector no está autorizado: en ese caso dime únicamente que lo conecte.
 
-Ejecuta este código, tal cual, con la herramienta "execute" del conector de Cloudflare:
+Ejecuta este código, tal cual, con la herramienta "execute" del conector MCP de Cloudflare (https://mcp.cloudflare.com/mcp):
 
 async () => {
   const URL_CODIGO = 'https://raw.githubusercontent.com/derj90/diplomado-xapi-mcp-v2-20261130/main/plantilla-objeto/worker.js';
