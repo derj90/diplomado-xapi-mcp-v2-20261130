@@ -1,46 +1,19 @@
-import assert from 'node:assert/strict';
-import {chromium} from '@playwright/test';
-import {mkdir} from 'node:fs/promises';
-assert.ok(process.env.BASE_URL&&process.env.PAGES_URL,'Se requieren URLs públicas explícitas');
-const base=process.env.BASE_URL,pagesUrl=process.env.PAGES_URL,pagesOrigin=new URL(pagesUrl).origin,out=new URL('../../evidencias/',import.meta.url);await mkdir(out,{recursive:true});
-const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true});
-const errors=[],results=[];
+import assert from 'node:assert/strict';import {chromium} from '@playwright/test';import {mkdir,writeFile} from 'node:fs/promises';
+assert.ok(process.env.BASE_URL&&process.env.PAGES_URL&&process.env.ALLOW_PUBLIC_WRITE==='1','URLs explícitas y ALLOW_PUBLIC_WRITE=1 requeridos; consume cupo de laboratorio');
+const base=process.env.BASE_URL,pages=process.env.PAGES_URL,out=new URL('../../evidencias/',import.meta.url),project='convivencia-v2';await mkdir(out,{recursive:true});
+const read=async(kind,p=project)=>{const r=await fetch(base+'/api/'+kind+'?project='+p);assert.equal(r.status,200);return r.json()};
+const before=await read('summary'),beforeB=await read('breakdown'),beforeA=await read('breakdown','evidencia-digital-v2'),primaryBefore=await read('breakdown','integridad-ia-v2');
+const browser=await chromium.launch({channel:'chrome',headless:true}),errors=[],payloads=[],statuses=[];
 try{
- const page=await browser.newPage({viewport:{width:1000,height:900}});page.on('pageerror',e=>errors.push(e.message));
- const get=async(kind,p)=>{const r=await fetch(base+'/api/'+kind+'?project='+p);assert.equal(r.status,200);return r.json()};
- const waitEmpty=()=>page.waitForFunction(()=>window.EduTrack?.pending()===0);
- const beforeA=await get('breakdown','evidencia-digital-v2');
- await page.goto(base);await page.getByRole('heading',{name:'Identificación de práctica'}).waitFor();await page.screenshot({path:new URL('publico-ruta-a-identificacion.png',out).pathname,fullPage:true});await page.getByRole('button',{name:'Usar código de práctica'}).click();let failFirst=true;await page.route('**/api/event?*',route=>{if(failFirst){failFirst=false;return route.abort('failed')}return route.continue()});await page.getByRole('button',{name:'Iniciar intento',exact:true}).click();await page.getByText('Registro pendiente (1)',{exact:false}).waitFor();await page.getByRole('button',{name:'Reintentar registro',exact:true}).click();await waitEmpty();await page.locator('[data-response=decision-1]').first().waitFor({state:'visible'});assert.equal(await page.locator('[data-response=decision-1]').first().isEnabled(),true);await page.unroute('**/api/event?*');
- await page.locator('input[name=decision-1][value=a]').check();await page.locator('[data-response=decision-1]').first().click();await waitEmpty();await page.getByText('Finalizar no acredita dominio ni identifica personas.').waitFor();
- await page.getByRole('button',{name:'Ver pista',exact:true}).first().click();await waitEmpty();
- await page.locator('input[name=decision-1][value=b]').check();await page.locator('[data-response=decision-1]').first().click();await waitEmpty();
- await page.locator('input[name=decision-2][value=a]').check();await page.locator('[data-response=decision-2]').first().click();await waitEmpty();
- await page.getByRole('button',{name:'Finalizar intento',exact:true}).click();await page.getByText('Intento finalizado y persistido.',{exact:false}).waitFor();await waitEmpty();
- await page.screenshot({path:new URL('publico-ruta-a-completada.png',out).pathname,fullPage:true});
- const afterA=await get('breakdown','evidencia-digital-v2');assert.equal(afterA.total-beforeA.total,9);assert.equal(afterA.counts.answered-beforeA.counts.answered,3);
- results.push({route:'A',delta_events:9,delta_answers:3});
- const beforeB=await get('breakdown','convivencia-v2'),beforeIdentity=await get('summary','convivencia-v2'),aStable=afterA.total,actorA='LAB-'+crypto.randomUUID().slice(0,8).toUpperCase(),actorB='LAB-'+crypto.randomUUID().slice(0,8).toUpperCase();
- await page.goto(pagesUrl);await page.getByLabel('Código ficticio').fill(actorA);await page.screenshot({path:new URL('publico-ruta-b-identificacion.png',out).pathname,fullPage:true});await page.getByRole('button',{name:'Usar código de práctica'}).click();await page.getByRole('button',{name:'Comenzar',exact:true}).click();await waitEmpty();
- await page.locator('input[name=pregunta-1][value=A]').check();await page.getByRole('button',{name:'Responder',exact:true}).click();await waitEmpty();
- await page.getByRole('button',{name:'Ver pista',exact:true}).click();await waitEmpty();
- await page.locator('input[name=pregunta-1][value=B]').check();await page.getByRole('button',{name:'Responder',exact:true}).click();await waitEmpty();await page.getByRole('button',{name:'Seguir',exact:true}).click();await waitEmpty();
- await page.locator('input[name=pregunta-2][value=A]').check();await page.getByRole('button',{name:'Responder',exact:true}).click();await waitEmpty();await page.getByRole('button',{name:'Terminar',exact:true}).click();await waitEmpty();
- await page.getByRole('heading',{name:'Lo que te llevas'}).waitFor();await page.screenshot({path:new URL('publico-ruta-b-pages-cruzado.png',out).pathname,fullPage:true});
- const afterB=await get('breakdown','convivencia-v2');assert.equal(afterB.total-beforeB.total,9);assert.equal(afterB.counts.answered-beforeB.counts.answered,3);assert.equal((await get('breakdown','evidencia-digital-v2')).total,aStable);
- assert.equal((await get('questions','convivencia-v2')).questions['pregunta-1'].corrected_after_error>=1,true);
- const cors=await fetch(base+'/api/event?project=convivencia-v2',{method:'OPTIONS',headers:{Origin:pagesOrigin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type'}});assert.equal(cors.status,204);assert.equal(cors.headers.get('access-control-allow-origin'),pagesOrigin);
- const bad=await fetch(base+'/api/event?project=convivencia-v2',{method:'OPTIONS',headers:{Origin:'https://evil.example','Access-Control-Request-Method':'POST'}});assert.equal(bad.status,403);
- results.push({route:'B',frontend:pagesUrl,api:base,delta_events:9,delta_answers:3,cors_preflight:204,foreign_origin:403,other_project_unchanged:true});
- for(const actor of [actorA,actorB]){
-  await page.reload();await page.getByLabel('Código ficticio').waitFor();assert.equal(await page.getByLabel('Código ficticio').inputValue(),actorA);await page.getByLabel('Código ficticio').fill(actor);await page.getByRole('button',{name:'Usar código de práctica'}).click();await page.getByRole('button',{name:'Comenzar',exact:true}).click();await waitEmpty();
-  await page.locator('input[name=pregunta-1][value=B]').check();await page.getByRole('button',{name:'Responder',exact:true}).click();await waitEmpty();await page.getByRole('button',{name:'Seguir',exact:true}).click();await waitEmpty();
-  await page.locator('input[name=pregunta-2][value=A]').check();await page.getByRole('button',{name:'Responder',exact:true}).click();await waitEmpty();await page.getByRole('button',{name:'Terminar',exact:true}).click();await waitEmpty();
+ const page=await browser.newPage({viewport:{width:1000,height:850}});page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.method()==='POST'&&r.url().includes('/api/event?'))payloads.push(JSON.parse(r.postData()))});page.on('response',r=>{if(r.request().method()==='POST'&&r.url().includes('/api/event?'))statuses.push(r.status())});
+ for(const [url,alias] of [[pages,'Luna de práctica'],[base+'/convivencia.html','  LUNA de práctica  '],[base+'/convivencia.html','Río de práctica']]){
+  await page.goto(url);await page.getByLabel('Nombre o alias de práctica').fill(alias);assert.equal(await page.locator('#practice-code').count(),0);await page.locator('dialog').getByRole('button',{name:'Comenzar',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('dialog')&&window.EduTrack.pending()===0);
  }
- const identityAfter=await get('summary','convivencia-v2');assert.equal(identityAfter.sessions_started-beforeIdentity.sessions_started,3);assert.equal(identityAfter.sessions_completed-beforeIdentity.sessions_completed,3);assert.equal(identityAfter.practice_actors-beforeIdentity.practice_actors,2);assert.ok(identityAfter.practice_actors_with_multiple_attempts>beforeIdentity.practice_actors_with_multiple_attempts);assert.ok(!JSON.stringify(identityAfter).includes(actorA));assert.ok(!JSON.stringify(identityAfter).includes(actorB));
- results.push({route:'B-identity',new_actors:2,new_attempts:3,completed_attempts:3,same_actor_reused:true,actor_not_in_public_summary:true});
- // Reflujo y teclado, sin declarar auditoría WCAG completa.
- await page.setViewportSize({width:320,height:700});await page.goto(base);await page.getByRole('button',{name:'Usar código de práctica'}).click();await page.getByRole('button',{name:'Iniciar intento',exact:true}).waitFor();
- assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.keyboard.press('Tab');assert.ok(await page.evaluate(()=>document.activeElement.tagName!=='BODY'));
- await page.screenshot({path:new URL('publico-ruta-a-320px.png',out).pathname,fullPage:true});
- assert.deepEqual(errors,[]);console.log(JSON.stringify({ok:true,results,browser_errors:errors,reflow_320px:true,keyboard_focus:true},null,2));
-}finally{await browser.close();}
+ const initializations=payloads.filter(e=>e.step==='initialized');assert.equal(initializations.length,3);assert.equal(initializations[0].actor,initializations[1].actor);assert.notEqual(initializations[0].actor,initializations[2].actor);assert.equal(new Set(initializations.map(e=>e.session)).size,3);assert.ok(initializations.every(e=>/^anon-[a-f0-9]{64}$/.test(e.actor)));assert.ok(!JSON.stringify(payloads).includes('Luna de práctica'));assert.ok(statuses.every(s=>s===200));
+ const after=await read('summary'),afterB=await read('breakdown');assert.equal(after.sessions_started-before.sessions_started,3);assert.equal(after.practice_actors-before.practice_actors,2);assert.equal(after.practice_actors_with_multiple_attempts-before.practice_actors_with_multiple_attempts,1);
+ await page.getByRole('button',{name:'Cambiar participante',exact:true}).click();await page.getByLabel('Nombre o alias de práctica').waitFor();assert.equal(await page.getByLabel('Nombre o alias de práctica').inputValue(),'');await page.screenshot({path:new URL('public-alias-cambiar-participante.png',out).pathname,fullPage:true});
+ await page.goto(base);await page.getByLabel('Nombre o alias de práctica').fill('Aurora de práctica');await page.locator('dialog').getByRole('button',{name:'Comenzar',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('dialog')&&window.EduTrack.pending()===0);const afterA=await read('breakdown','evidencia-digital-v2');assert.ok(statuses.every(s=>s===200));
+ const primaryAfter=await read('breakdown','integridad-ia-v2');assert.equal(primaryAfter.total,primaryBefore.total);assert.ok(afterA.total+afterB.total+primaryAfter.total<=100);
+ const preflight=await fetch(base+'/api/event?project='+project,{method:'OPTIONS',headers:{Origin:new URL(pages).origin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type'}});assert.equal(preflight.status,204);const bad=await fetch(base+'/api/event?project='+project,{method:'OPTIONS',headers:{Origin:'https://evil.example','Access-Control-Request-Method':'POST'}});assert.equal(bad.status,403);assert.deepEqual(errors,[]);
+ const result={ok:true,pages_url:pages,worker_frontend:base+'/convivencia.html',two_normalized_aliases:true,same_alias_same_internal_actor:true,three_distinct_attempts:true,started_delta:3,practice_actors_delta:2,completed_delta:after.sessions_completed-before.sessions_completed,scope:'Alias test starts attempts only; full completion tested separately on the complete object.',change_participant_clears_preference:true,root_frontend_alias_test:true,convi_delta_events:afterB.total-beforeB.total,root_delta_events:afterA.total-beforeA.total,primary_project_unchanged:true,all_projects_total:afterA.total+afterB.total+primaryAfter.total,cors_preflight:204,foreign_origin:403,browser_errors:errors};await writeFile(new URL('public-alias-prueba.json',out),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
+}finally{await browser.close()}

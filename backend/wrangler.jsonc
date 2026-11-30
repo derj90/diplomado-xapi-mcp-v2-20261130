@@ -32,7 +32,7 @@
     "PAGES_ORIGIN": "https://derj90.github.io",
     "PAGES_PROJECTS": "convivencia-v2,integridad-ia-v2",
     "LAB_MAX_EVENTS": "0",
-    "LAB_PROJECT_LIMITS": "{\"evidencia-digital-v2\": 16, \"convivencia-v2\": 32, \"integridad-ia-v2\": 52}",
+    "LAB_PROJECT_LIMITS": "{\"evidencia-digital-v2\": 22, \"convivencia-v2\": 35, \"integridad-ia-v2\": 43}",
     "LAB_READS_PER_MINUTE": "120",
     "LAB_WRITE_UNTIL": "2026-12-01T00:30:00Z"
   },
