@@ -3,6 +3,10 @@
 Esta guía describe la ruta **Cloudflare**. Si el participante eligió Vercel, la referencia es
 [`variantes/vercel/README.md`](../variantes/vercel/README.md) y no se mezclan plataformas.
 
+## Camino rápido prioritario
+
+Si recibiste el ZIP, trabaja directamente desde `plantilla/` en la cuenta Cloudflare del docente: no exijas GitHub, Pages ni repositorio. El Worker sirve assets propios. Publica con Wrangler o herramienta autorizada, verifica un recorrido ficticio y tablero tras recarga; consulta MCP si el cliente lo admite. Las instrucciones de dos orígenes, Inspector, capturas y pruebas integrales siguientes son opcionales o para un fallo específico. Si se eligió Vercel, usa únicamente su README.
+
 ## Para quien ya tiene proyecto
 Empezar con diagnóstico del orquestador y conservar pipeline. El backend de este kit puede vivir separado del frontend Pages. No copiar package.json/archivos de esta referencia encima de un proyecto existente. Mantener los pasos comunicados el 26-nov.
 
